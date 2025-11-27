@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TopbarComponent } from './topbar/topbar.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: '<router-outlet></router-outlet>',
+  imports: [RouterOutlet, TopbarComponent],
+  template: `
+    <app-topbar></app-topbar>
+    <router-outlet></router-outlet>
+  `,
 })
 export class AppComponent {
-  title = 'DPortafolio';
 }

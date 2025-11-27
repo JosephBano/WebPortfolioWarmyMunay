@@ -1,23 +1,49 @@
 <main class="page">
   <header class="hero" id="inicio">
-    <div class="hero__content">
-      <h1>Obstetriz Darla Karely Luje Tamayo</h1>
-      <p class="eyebrow">Salud integral para la mujer</p>
-      <h2>Obstetra · Cuidado de la mujer · Salud sexual y reproductiva</h2>
-      <p class="lead">Prevención, acompañamiento y confianza para la mujer en cada etapa.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#contacto">Reservar / Agendar</a>
-        <a class="btn btn--ghost" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn btn--link" routerLink="/blog">Ver blog</a>
-      </div>
-      <div class="hero__meta">
-        <span>Acompaño a mujeres desde la planificación familiar, durante su embarazo y en el proceso de lactancia y postparto, con un enfoque humano, cercano y basado en evidencia científica.</span>
-        <span>Mi misión es brindarte seguridad, tranquilidad y acompañamiento profesional en cada etapa de tu maternidad o salud sexual, desde la comodidad de tu hogar en Tumbaco y Cumbayá.</span>
-      </div>
-    </div>
-    <div class="hero__photo">
-      <div class="photo-placeholder">
-        <img src="IMG_3033.PNG" alt="foto de Darla Karely Luje Tamayo" />
+    <div class="carousel-container">
+      <ng-container *ngFor="let slide of slides; let i = index">
+        <div class="slide" *ngIf="i === currentSlide" [@slideAnimation]>
+
+          <div class="hero__content">
+            <h1>{{ slide.title }}</h1>
+            <p class="eyebrow">{{ slide.eyebrow }}</p>
+            <h2>{{ slide.subtitle }}</h2>
+            <p class="lead">{{ slide.lead }}</p>
+
+            <div class="hero__actions">
+              <a *ngIf="slide.ctaSecondary.type === 'ghost'" class="btn btn--ghost" [href]="slide.ctaSecondary.link"
+                target="_blank" rel="noopener">{{ slide.ctaSecondary.text }}</a>
+              <a *ngIf="slide.ctaSecondary.type === 'link'" class="btn btn--link"
+                [routerLink]="slide.ctaSecondary.link">{{ slide.ctaSecondary.text }}</a>
+            </div>
+          </div>
+
+          <div class="hero__photo" [ngClass]="slide.imageEffect">
+            <div class="photo-placeholder">
+              <img [src]="slide.image" [alt]="slide.title" />
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <div class="carousel-controls">
+        <button class="control-btn prev" (click)="prev()" aria-label="Previous slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div class="indicators">
+          <button *ngFor="let slide of slides; let i = index" class="indicator" [class.active]="i === currentSlide"
+            (click)="setSlide(i)" [attr.aria-label]="'Go to slide ' + (i + 1)">
+          </button>
+        </div>
+
+        <button class="control-btn next" (click)="next()" aria-label="Next slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -30,7 +56,8 @@
     <div class="who__body">
       <p>
         Soy obstetra con enfoque en salud pública y epidemiología. Me mueve la prevención, la educación y el respeto por
-        cada decisión de la mujer. Trabajo con empatía, información clara y una comunicación constante para que te sientas
+        cada decisión de la mujer. Trabajo con empatía, información clara y una comunicación constante para que te
+        sientas
         acompañada y segura.
       </p>
       <div class="who__pillars">
