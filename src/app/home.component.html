@@ -1,0 +1,160 @@
+<main class="page">
+  <header class="hero" id="inicio">
+    <div class="hero__content">
+      <p class="eyebrow">Salud integral para la mujer</p>
+      <h1>Obs. Darla Karely Luje Tamayo</h1>
+      <h2>Obstetra · Salud Pública · Epidemiología</h2>
+      <p class="lead">Prevención, acompañamiento y confianza para la mujer en cada etapa.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#contacto">Reservar / Agendar</a>
+        <a class="btn btn--ghost" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--link" routerLink="/blog">Ver blog</a>
+      </div>
+      <div class="hero__meta">
+        <span>Atención personalizada a domicilio y virtual</span>
+        <span>Basada en evidencia y con lenguaje cercano</span>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <div class="photo-placeholder">
+        <span>Foto profesional<br />aquí</span>
+      </div>
+      <div class="badge">+Confianza</div>
+    </div>
+  </header>
+
+  <section class="who" id="quien-soy">
+    <div class="section-header">
+      <p class="eyebrow">Acompañamiento humano</p>
+      <h3>¿Quién soy?</h3>
+    </div>
+    <div class="who__body">
+      <p>
+        Soy obstetra con enfoque en salud pública y epidemiología. Me mueve la prevención, la educación y el respeto por
+        cada decisión de la mujer. Trabajo con empatía, información clara y una comunicación constante para que te sientas
+        acompañada y segura.
+      </p>
+      <div class="who__pillars">
+        <span>Escucha activa</span>
+        <span>Seguimiento continuo</span>
+        <span>Red de apoyo confiable</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicios">
+    <div class="section-header">
+      <p class="eyebrow">Lo que puedo hacer por ti</p>
+      <h3>Servicios</h3>
+    </div>
+    <div class="cards-grid">
+      <article class="card" *ngFor="let service of services">
+        <h4>{{ service.title }}</h4>
+        <p>{{ service.description }}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="packages" id="paquetes">
+    <div class="section-header">
+      <p class="eyebrow">Planes claros y flexibles</p>
+      <h3>Paquetes</h3>
+      <p class="section-sub">Desliza para ver las opciones o elige la que mejor se adapte a tu momento.</p>
+    </div>
+    <div class="carousel" role="list">
+      <article class="package-card" *ngFor="let pack of packages" role="listitem">
+        <div class="package-card__head">
+          <p class="eyebrow">{{ pack.summary }}</p>
+          <h4>{{ pack.name }}</h4>
+          <span class="price">{{ pack.price }}</span>
+        </div>
+        <ul>
+          <li *ngFor="let detail of pack.details">{{ detail }}</li>
+        </ul>
+        <p class="why">{{ pack.whyItWorks }}</p>
+        <a class="btn btn--primary" href="#contacto">Agendar este paquete</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonios">
+    <div class="section-header">
+      <p class="eyebrow">La voz de las familias</p>
+      <h3>Testimonios</h3>
+    </div>
+    <div class="cards-grid testimonials__grid">
+      <article class="testimonial" *ngFor="let testimonial of testimonials">
+        <p class="message">“{{ testimonial.message }}”</p>
+        <div class="meta">
+          <strong>{{ testimonial.name }}</strong>
+          <span>{{ testimonial.role }}</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="section-header">
+      <p class="eyebrow">Agenda tu espacio</p>
+      <h3>Contacto y Cobertura</h3>
+    </div>
+    <div class="contact__grid">
+      <div class="contact__card">
+        <h4>Formas de contacto</h4>
+        <p>Escríbeme y coordinamos la mejor opción para ti.</p>
+        <div class="contact__actions">
+          <a class="btn btn--primary" href="mailto:contacto&#64;obsguia.pe">contacto&#64;obsguia.pe</a>
+          <a class="btn btn--ghost" href="tel:+51999999999">+51 999 999 999</a>
+          <a class="btn btn--link" href="https://wa.me/" target="_blank" rel="noopener">Mensaje por WhatsApp</a>
+        </div>
+      </div>
+      <div class="contact__card">
+        <h4>Mi cobertura</h4>
+        <ul>
+          <li *ngFor="let area of coverageAreas">{{ area }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="policies" id="politicas">
+    <div class="section-header">
+      <p class="eyebrow">Transparencia</p>
+      <h3>Políticas básicas</h3>
+    </div>
+    <div class="policies__grid">
+      <article>
+        <h4>Respeto y consentimiento</h4>
+        <p>Todo procedimiento se realiza con tu autorización, lenguaje claro y privacidad garantizada.</p>
+      </article>
+      <article>
+        <h4>Confidencialidad</h4>
+        <p>Tu información se maneja con reserva profesional y respaldo documentado.</p>
+      </article>
+      <article>
+        <h4>Enfoque basado en evidencia</h4>
+        <p>Las recomendaciones siguen guías actualizadas y se adaptan a tu contexto familiar y cultural.</p>
+      </article>
+      <article>
+        <h4>Derivaciones seguras</h4>
+        <p>Si se identifica riesgo, coordino con la red de salud para garantizar continuidad de cuidados.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <strong>Obs. Darla Karely Luje Tamayo</strong>
+      <p>Prevención, acompañamiento y confianza para la mujer.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#paquetes">Paquetes</a>
+      <a routerLink="/blog">Blog</a>
+    </div>
+    <div class="footer__cta">
+      <a class="btn btn--primary" href="#contacto">Agendar ahora</a>
+    </div>
+  </footer>
+</main>
