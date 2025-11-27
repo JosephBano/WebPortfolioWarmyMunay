@@ -1,0 +1,46 @@
+<main class="blog-page">
+  <header class="blog-hero">
+    <div>
+      <p class="eyebrow">Espacio de aprendizaje</p>
+      <h1>Blog de Obs. Darla Karely Luje Tamayo</h1>
+      <p class="lead">Artículos creados para acompañarte con información clara y práctica. Solo yo puedo crear o editar contenidos; tú puedes leerlos y compartirlos libremente.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" routerLink="/">Volver al inicio</a>
+        <a class="btn btn--ghost" href="#posts">Ver publicaciones</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="posts" class="posts">
+    <div class="section-header">
+      <p class="eyebrow">Lecturas recomendadas</p>
+      <h2>Últimas publicaciones</h2>
+    </div>
+    <div class="posts__grid">
+      <article class="post" *ngFor="let post of posts">
+        <header>
+          <p class="badge">{{ post.status }}</p>
+          <h3>{{ post.title }}</h3>
+          <p class="excerpt">{{ post.excerpt }}</p>
+        </header>
+        <div class="post__meta">
+          <div class="tags">
+            <span class="tag" *ngFor="let tag of post.tags">{{ tag }}</span>
+          </div>
+          <span class="time">{{ post.readTime }} de lectura</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta__content">
+      <h3>¿Quieres agendar una sesión?</h3>
+      <p>Regresa a la página principal para coordinar tu control, profilaxis o asesoría.</p>
+    </div>
+    <div class="cta__actions">
+      <a class="btn btn--primary" routerLink="/">Reservar / Agendar</a>
+      <a class="btn btn--link" href="https://wa.me/" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+    </div>
+  </section>
+</main>
