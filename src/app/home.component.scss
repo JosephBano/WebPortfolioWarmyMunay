@@ -68,15 +68,12 @@
 .photo-placeholder {
   width: min(340px, 100%);
   aspect-ratio: 1 / 1.1;
-  border-radius: 24px;
-  border: 2px dashed #f0abc7;
-  background: radial-gradient(circle at 30% 30%, #ffe3f1, #fff);
-  color: #b7688a;
   display: grid;
   place-items: center;
   text-align: center;
-  font-weight: 600;
-  padding: 1rem;
+  img {
+    max-height: 500px;
+  }
 }
 
 .badge {
