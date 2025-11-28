@@ -1,31 +1,28 @@
 <main class="page">
-  <header class="hero" id="inicio">
+  <header class="hero slide-1" id="inicio"
+    [style.--hero-slide-image]="'url(' + (slides[currentSlide]?.bgImage || '/Slide1img.jpg') + ')'">
+    <div class="hero-gradient" aria-hidden="true"></div>
     <div class="carousel-container">
-      <ng-container *ngFor="let slide of slides; let i = index">
-        <div class="slide" *ngIf="i === currentSlide" [@slideAnimation]>
+        <ng-container *ngFor="let slide of slides; let i = index">
+          <div class="slide" *ngIf="i === currentSlide" [@slideAnimation]>
 
-          <div class="hero__content">
-            <h1>{{ slide.title }}</h1>
-            <p class="eyebrow">{{ slide.eyebrow }}</p>
-            <h2>{{ slide.subtitle }}</h2>
-            <p class="lead">{{ slide.lead }}</p>
+            <div class="hero__content">
+              <h1>{{ slide.title }}</h1>
+              <p class="eyebrow">{{ slide.eyebrow }}</p>
+              <h2>{{ slide.subtitle }}</h2>
+              <p class="lead">{{ slide.lead }}</p>
 
-            <div class="hero__actions">
-              <a *ngIf="slide.ctaSecondary.type === 'ghost'" class="btn btn--ghost" [href]="slide.ctaSecondary.link"
-                target="_blank" rel="noopener">{{ slide.ctaSecondary.text }}</a>
-              <a *ngIf="slide.ctaSecondary.type === 'link'" class="btn btn--link"
-                [routerLink]="slide.ctaSecondary.link">{{ slide.ctaSecondary.text }}</a>
+              <div class="hero__actions">
+                <a class="btn btn--primary" [href]="slide.ctaContact.link">{{ slide.ctaContact.text }}</a>
+                <a class="btn btn--ghost btn--whatsapp" [href]="slide.ctaWhatsapp.link" target="_blank" rel="noopener">
+                  <img src="logowpp.png" alt="WhatsApp" />
+                  <span>{{ slide.ctaWhatsapp.text }}</span>
+                </a>
+              </div>
             </div>
           </div>
-
-          <div class="hero__photo" [ngClass]="slide.imageEffect">
-            <div class="photo-placeholder">
-              <img [src]="slide.image" [alt]="slide.title" />
-            </div>
-          </div>
-        </div>
-      </ng-container>
-
+        </ng-container>
+      </div>
       <div class="carousel-controls">
         <button class="control-btn prev" (click)="prev()" aria-label="Previous slide">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -45,36 +42,68 @@
           </svg>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
   <section class="who" id="quien-soy">
     <div class="section-header">
-      <p class="eyebrow">Acompañamiento humano</p>
       <h3>¿Quién soy?</h3>
+      <p class="eyebrow">Acompañamiento humano</p>
     </div>
     <div class="who__body">
-      <p>
-        Soy obstetra con enfoque en salud pública y epidemiología. Me mueve la prevención, la educación y el respeto por
-        cada decisión de la mujer. Trabajo con empatía, información clara y una comunicación constante para que te
-        sientas
-        acompañada y segura.
-      </p>
-      <div class="who__pillars">
-        <span>Escucha activa</span>
-        <span>Seguimiento continuo</span>
-        <span>Red de apoyo confiable</span>
+      <div class="who__info">
+        <p>
+          <strong>Sobre mí</strong>
+          <br>
+          <br>
+          Soy <strong>Darla Karely Luje Tamayo</strong>, Obstetra con Maestría en Salud Pública y Epidemiología,
+          certificada en ecografía obstétrica. Cuento con experiencia en el acompañamiento integral de mujeres en etapa
+          preconcepcional, gestacional, de lactancia y postparto.
+          <br>
+          Mi enfoque combina:
+          <br>
+          <br>
+          • Trato humano y respetuoso
+          <br>
+          • Educación clara y accesible
+          <br>
+          • Prevención y seguimiento continuo
+          <br>
+          • Acompañamiento emocional
+          <br>
+          • Atención a domicilio para comodidad y seguridad
+          <br>
+          <br>
+          Creo profundamente en el poder de una maternidad informada y acompañada. Mi trabajo es ayudarte a vivir un
+          proceso saludable, seguro y tranquilo, respetando tus decisiones y tu ritmo.
+          <br>
+          <br>
+          Trabajo con protocolos actualizados y, cuando es necesario, coordino derivación y alianzas con médicos y
+          clínicas para garantizar que recibas la atención completa que necesitas.
+        </p>
+        <div class="who__pillars">
+          <span>Escucha activa</span>
+          <span>Seguimiento continuo</span>
+          <span>Red de apoyo confiable</span>
+        </div>
+      </div>
+
+      <div class="who__photo">
+        <div class="who__photo-frame">
+          <img src="IMG_3033.PNG" alt="Presentación de Darla" />
+          <span class="who__badge">Obstetra</span>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="services" id="servicios">
     <div class="section-header">
-      <p class="eyebrow">Lo que puedo hacer por ti</p>
       <h3>Servicios</h3>
+      <p class="eyebrow">Lo que puedo hacer por ti</p>
     </div>
     <div class="cards-grid">
-      <article class="card" *ngFor="let service of services">
+      <article class="card service-card" *ngFor="let service of services"
+        [style.--service-img]="'url(' + service.image + ')'">
         <h4>{{ service.title }}</h4>
         <p>{{ service.description }}</p>
       </article>
@@ -83,8 +112,8 @@
 
   <section class="packages" id="paquetes">
     <div class="section-header">
-      <p class="eyebrow">Planes claros y flexibles</p>
       <h3>Paquetes</h3>
+      <p class="eyebrow">Planes claros y flexibles</p>
       <p class="section-sub">Desliza para ver las opciones o elige la que mejor se adapte a tu momento.</p>
     </div>
     <div class="carousel" role="list">
@@ -105,12 +134,12 @@
 
   <section class="testimonials" id="testimonios">
     <div class="section-header">
-      <p class="eyebrow">La voz de las familias</p>
       <h3>Testimonios</h3>
+      <p class="eyebrow">La voz de las familias</p>
     </div>
     <div class="cards-grid testimonials__grid">
       <article class="testimonial" *ngFor="let testimonial of testimonials">
-        <p class="message">“{{ testimonial.message }}”</p>
+        <p class="message">"{{ testimonial.message }}"</p>
         <div class="meta">
           <strong>{{ testimonial.name }}</strong>
           <span>{{ testimonial.role }}</span>
@@ -121,8 +150,8 @@
 
   <section class="contact" id="contacto">
     <div class="section-header">
-      <p class="eyebrow">Agenda tu espacio</p>
       <h3>Contacto y Cobertura</h3>
+      <p class="eyebrow">Agenda tu espacio</p>
     </div>
     <div class="contact__grid">
       <div class="contact__card">
@@ -145,8 +174,8 @@
 
   <section class="policies" id="politicas">
     <div class="section-header">
-      <p class="eyebrow">Transparencia</p>
       <h3>Políticas básicas</h3>
+      <p class="eyebrow">Transparencia</p>
     </div>
     <div class="policies__grid">
       <article>
@@ -171,16 +200,15 @@
   <footer class="footer">
     <div>
       <strong>Obs. Darla Karely Luje Tamayo</strong>
+
       <p>Prevención, acompañamiento y confianza para la mujer.</p>
     </div>
     <div class="footer__links">
       <a href="#inicio">Inicio</a>
       <a href="#servicios">Servicios</a>
       <a href="#paquetes">Paquetes</a>
+
       <a routerLink="/blog">Blog</a>
-    </div>
-    <div class="footer__cta">
-      <a class="btn btn--primary" href="#contacto">Agendar ahora</a>
     </div>
   </footer>
 </main>
