@@ -2,10 +2,13 @@
   min-height: 100vh;
   background: #fff9fb;
   color: #4a3c41;
-  padding: 2rem clamp(1.5rem, 3vw, 3rem) 3rem;
+  padding: 2rem clamp(1.5rem, 4vw, 3.25rem) 3rem;
   font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   display: grid;
   gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .blog-hero {
@@ -160,8 +163,14 @@
   transform: translateY(-2px);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .blog-page {
+    padding: 1.5rem 1.1rem 2.5rem;
+  }
+
+  .hero-actions,
   .cta__actions {
-    justify-content: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
