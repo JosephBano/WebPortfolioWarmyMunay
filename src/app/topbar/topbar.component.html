@@ -1,6 +1,7 @@
 <header class="topbar">
     <div class="topbar__container">
         <div class="topbar__logo">
+            <img src="ginecologia_logo.png" width="30"/>
             <a routerLink="/" (click)="closeMenu()">warmy munai</a>
         </div>
 
@@ -11,28 +12,18 @@
         </button>
 
         <nav class="topbar__nav" [class.open]="isMenuOpen">
-            <a routerLink="/" fragment="inicio" routerLinkActive="active" (click)="closeMenu()">Inicio</a>
-            <a routerLink="/" fragment="servicios" routerLinkActive="active" (click)="closeMenu()">Servicios</a>
+            <a routerLink="/" fragment="inicio" [class.active]="activeSection === 'inicio'" (click)="navigateTo('inicio', $event)">Inicio</a>
+            <a routerLink="/" fragment="quien-soy" [class.active]="activeSection === 'quien-soy'" (click)="navigateTo('quien-soy', $event)">Quién soy</a>
+            <a routerLink="/" fragment="servicios" [class.active]="activeSection === 'servicios'" (click)="navigateTo('servicios', $event)">Servicios</a>
+            <a routerLink="/" fragment="paquetes" [class.active]="activeSection === 'paquetes'" (click)="navigateTo('paquetes', $event)">Paquetes</a>
+            <a routerLink="/" fragment="contacto" [class.active]="activeSection === 'contacto'" (click)="navigateTo('contacto', $event)">Contacto</a>
             <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">Blog</a>
-            <a routerLink="/" fragment="contacto" routerLinkActive="active" (click)="closeMenu()">Contacto</a>
         </nav>
-
-        <div class="topbar__actions">
-            <a class="btn btn--whatsapp desktop-only" href="https://wa.me/" target="_blank" rel="noopener">
-                <span>Reserva por WhatsApp</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c1.009.55 2.126.842 3.265.842 3.18 0 5.767-2.586 5.767-5.766.001-3.18-2.587-5.767-5.767-5.767zm6.392 2.294c-.244-.558-1.735-1.696-2.292-1.938-.559-.245-1.183-.46-3.214-.46-2.033 0-2.656.215-3.213.46-.558.243-2.049 1.381-2.292 1.938-.244.559-.46 1.182-.46 3.213 0 2.033.216 2.656.46 3.213.244.558 1.734 1.696 2.292 1.938.556.241 1.177.46 3.213.46 2.034 0 2.657-.215 3.214-.46.557-.241 2.048-1.38 2.292-1.938.244-.558.46-1.182.46-3.213 0-2.033-.216-2.656-.46-3.213zM12 2C6.486 2 2 6.486 2 12c0 1.846.577 3.557 1.581 4.97L2.002 22l5.233-1.337A9.953 9.953 0 0 0 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z" />
-                </svg>
-            </a>
-        </div>
     </div>
 </header>
 
-<a class="fab-whatsapp mobile-only" href="https://wa.me/" target="_blank" rel="noopener"
+<a *ngIf="showFab" class="fab-whatsapp" href="https://wa.me/" target="_blank" rel="noopener"
     aria-label="Contactar por WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-        <path
-            d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c1.009.55 2.126.842 3.265.842 3.18 0 5.767-2.586 5.767-5.766.001-3.18-2.587-5.767-5.767-5.767zm6.392 2.294c-.244-.558-1.735-1.696-2.292-1.938-.559-.245-1.183-.46-3.214-.46-2.033 0-2.656.215-3.213.46-.558.243-2.049 1.381-2.292 1.938-.244.559-.46 1.182-.46 3.213 0 2.033.216 2.656.46 3.213.244.558 1.734 1.696 2.292 1.938.556.241 1.177.46 3.213.46 2.034 0 2.657-.215 3.214-.46.557-.241 2.048-1.38 2.292-1.938.244-.558.46-1.182.46-3.213 0-2.033-.216-2.656-.46-3.213zM12 2C6.486 2 2 6.486 2 12c0 1.846.577 3.557 1.581 4.97L2.002 22l5.233-1.337A9.953 9.953 0 0 0 12 22c5.514 0 10-4.486 10-10S17.514 2 12 2z" />
-    </svg>
+    <span class="fab-whatsapp__label">Reserva</span>
+    <img src="logowpp.png" alt="wpp" width="30">
 </a>

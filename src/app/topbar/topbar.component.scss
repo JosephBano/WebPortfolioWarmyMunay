@@ -11,7 +11,7 @@
 .topbar__container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 clamp(1rem, 3vw, 2rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -25,8 +25,11 @@
   font-weight: 700;
   font-size: 1.25rem;
   z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
   /* Above mobile menu */
-
   a {
     text-decoration: none;
     color: #cf3f87;
@@ -82,7 +85,7 @@
 
 .topbar__nav {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
 
   @media (max-width: 768px) {
     position: fixed;
@@ -111,9 +114,12 @@
     font-size: 0.95rem;
     transition: color 0.2s ease;
     position: relative;
+    display: inline-flex;
+    padding: 0.35rem 0;
 
     @media (max-width: 768px) {
       font-size: 1.5rem;
+      padding: 0.5rem 0;
     }
 
     &:hover,
@@ -179,21 +185,38 @@
 .fab-whatsapp {
   position: fixed;
   bottom: 2rem;
-  right: 1.5rem;
-  width: 60px;
-  height: 60px;
+  right: 1.25rem;
+  min-width: 60px;
+  height: 56px;
   background: #25D366;
   color: white;
-  border-radius: 50%;
+  border-radius: 999px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
   box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
   z-index: 2000;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  font-weight: 700;
 
   &:hover {
     transform: scale(1.1);
     box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
+  }
+
+  .fab-whatsapp__label {
+    font-size: 0.95rem;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    bottom: 1.25rem;
+    left: 1rem;
+    right: auto;
   }
 }
