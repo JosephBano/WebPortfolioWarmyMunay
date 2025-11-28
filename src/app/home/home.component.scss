@@ -538,9 +538,8 @@
 .who__info {
   display: grid;
   gap: 1rem;
-  padding: clamp(1.1rem, 2vw, 1.6rem);
+  padding: clamp(3rem, 2vw, 1.6rem);
   background: #fff;
-  border: 1px solid #f5d9e8;
   border-radius: 14px;
 }
 

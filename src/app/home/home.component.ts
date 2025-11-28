@@ -1,7 +1,7 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { trigger, transition, style, animate, query } from '@angular/animations';
+import { trigger, transition, style, animate } from '@angular/animations';
 
 interface ServiceItem {
   title: string;
@@ -44,44 +44,23 @@ interface Slide {
   animations: [
     trigger('slideAnimation', [
       transition(':enter', [
-        style({ opacity: 0 }),
-        animate('350ms ease-out', style({ opacity: 1 })),
-        query('.slide-image', [
-          style({ opacity: 0, transform: 'scale(1.05)' }),
-          animate('700ms ease-out', style({ opacity: 1, transform: 'scale(1)' }))
-        ], { optional: true }),
-        query('.hero__content h1', [
-          style({ opacity: 0, transform: 'translateY(24px)' }),
-          animate('400ms 120ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-        ], { optional: true }),
-        query('.hero__content h2', [
-          style({ opacity: 0, transform: 'translateY(20px)' }),
-          animate('380ms 200ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-        ], { optional: true }),
-        query('.hero__content .lead', [
-          style({ opacity: 0, transform: 'translateY(16px)' }),
-          animate('360ms 280ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-        ], { optional: true }),
-        query('.hero__actions', [
-          style({ opacity: 0, transform: 'translateY(12px)' }),
-          animate('340ms 360ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-        ], { optional: true })
+        style({ opacity: 0, transform: 'translateY(12px)' }),
+        animate('650ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
       ]),
       transition(':leave', [
-        animate('400ms ease-in', style({ opacity: 0, transform: 'translateY(-8px)' }))
-      ])
-    ]),
-    trigger('bgFade', [
-      transition('* => *', [
-        style({ opacity: 0 }),
-        animate('700ms ease-out', style({ opacity: 1 }))
+        animate('450ms ease-in', style({ opacity: 0, transform: 'translateY(-8px)' }))
       ])
     ])
   ]
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
+  @ViewChild('whoInfo', { static: true }) whoInfo?: ElementRef<HTMLElement>;
+  @ViewChild('whoSection', { static: true }) whoSection?: ElementRef<HTMLElement>;
   currentSlide = 0;
+  whoLinesVisible = false;
   private intervalId: any;
+  private bgFadeToggle = false;
+  private whoObserver?: IntersectionObserver;
 
   slides: Slide[] = [
 
@@ -206,8 +185,47 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.startAutoPlay();
   }
 
+  ngAfterViewInit() {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    const target = this.whoSection?.nativeElement || this.whoInfo?.nativeElement;
+    if (!target) {
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      this.triggerWhoLines();
+      return;
+    }
+
+    this.whoObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          this.triggerWhoLines();
+        }
+      });
+    }, { threshold: 0.25 });
+
+    this.whoObserver.observe(target);
+  }
+
   ngOnDestroy() {
     this.stopAutoPlay();
+    this.whoObserver?.disconnect();
+  }
+
+  onWhoFocus() {
+    this.triggerWhoLines();
+  }
+
+  private triggerWhoLines() {
+    if (this.whoLinesVisible) {
+      return;
+    }
+    this.whoLinesVisible = true;
+    this.whoObserver?.disconnect();
   }
 
   startAutoPlay() {
@@ -247,6 +265,9 @@ export class HomeComponent implements OnInit, OnDestroy {
     const currentImage = this.slides[this.currentSlide]?.bgImage;
     if (root && currentImage) {
       root.style.setProperty('--hero-slide-image', `url(${currentImage})`);
+      const fadeName = this.bgFadeToggle ? 'heroBgFadeA' : 'heroBgFadeB';
+      root.style.setProperty('--hero-bg-fade', fadeName);
+      this.bgFadeToggle = !this.bgFadeToggle;
     }
   }
 }

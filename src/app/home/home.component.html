@@ -3,25 +3,25 @@
     [style.--hero-slide-image]="'url(' + (slides[currentSlide]?.bgImage || '/Slide1img.jpg') + ')'">
     <div class="hero-gradient" aria-hidden="true"></div>
     <div class="carousel-container">
-        <ng-container *ngFor="let slide of slides; let i = index">
-          <div class="slide" *ngIf="i === currentSlide" [@slideAnimation]>
+      <ng-container *ngFor="let slide of slides; let i = index">
+        <div class="slide" *ngIf="i === currentSlide" [@slideAnimation] [class.is-active]="i === currentSlide">
 
-            <div class="hero__content">
-              <h1>{{ slide.title }}</h1>
-              <p class="eyebrow">{{ slide.eyebrow }}</p>
-              <h2>{{ slide.subtitle }}</h2>
-              <p class="lead">{{ slide.lead }}</p>
+          <div class="hero__content">
+            <h1>{{ slide.title }}</h1>
+            <p class="eyebrow">{{ slide.eyebrow }}</p>
+            <h2>{{ slide.subtitle }}</h2>
+            <p class="lead">{{ slide.lead }}</p>
 
-              <div class="hero__actions">
-                <a class="btn btn--primary" [href]="slide.ctaContact.link">{{ slide.ctaContact.text }}</a>
-                <a class="btn btn--ghost btn--whatsapp" [href]="slide.ctaWhatsapp.link" target="_blank" rel="noopener">
-                  <img src="logowpp.png" alt="WhatsApp" />
-                  <span>{{ slide.ctaWhatsapp.text }}</span>
-                </a>
-              </div>
+            <div class="hero__actions">
+              <a class="btn btn--primary" [href]="slide.ctaContact.link">{{ slide.ctaContact.text }}</a>
+              <a class="btn btn--ghost btn--whatsapp" [href]="slide.ctaWhatsapp.link" target="_blank" rel="noopener">
+                <img src="logowpp.png" alt="WhatsApp" />
+                <span>{{ slide.ctaWhatsapp.text }}</span>
+              </a>
             </div>
           </div>
-        </ng-container>
+        </div>
+      </ng-container>
       </div>
       <div class="carousel-controls">
         <button class="control-btn prev" (click)="prev()" aria-label="Previous slide">
@@ -44,41 +44,24 @@
       </div>
     </header>
 
-  <section class="who" id="quien-soy">
+  <section class="who" id="quien-soy" #whoSection tabindex="-1" (focus)="onWhoFocus()">
     <div class="section-header">
       <h3>¿Quién soy?</h3>
       <p class="eyebrow">Acompañamiento humano</p>
     </div>
     <div class="who__body">
-      <div class="who__info">
-        <p>
-          <strong>Sobre mí</strong>
-          <br>
-          <br>
-          Soy <strong>Darla Karely Luje Tamayo</strong>, Obstetra con Maestría en Salud Pública y Epidemiología,
-          certificada en ecografía obstétrica. Cuento con experiencia en el acompañamiento integral de mujeres en etapa
-          preconcepcional, gestacional, de lactancia y postparto.
-          <br>
-          Mi enfoque combina:
-          <br>
-          <br>
-          • Trato humano y respetuoso
-          <br>
-          • Educación clara y accesible
-          <br>
-          • Prevención y seguimiento continuo
-          <br>
-          • Acompañamiento emocional
-          <br>
-          • Atención a domicilio para comodidad y seguridad
-          <br>
-          <br>
-          Creo profundamente en el poder de una maternidad informada y acompañada. Mi trabajo es ayudarte a vivir un
-          proceso saludable, seguro y tranquilo, respetando tus decisiones y tu ritmo.
-          <br>
-          <br>
-          Trabajo con protocolos actualizados y, cuando es necesario, coordino derivación y alianzas con médicos y
-          clínicas para garantizar que recibas la atención completa que necesitas.
+      <div class="who__info" #whoInfo [class.show-lines]="whoLinesVisible">
+        <p class="who__copy">
+          <span class="who__line" style="--line-index: 0"><strong>Sobre mi</strong></span>
+          <span class="who__line who__line--gap" style="--line-index: 1">Soy <strong>Darla Karely Luje Tamayo</strong>, Obstetra con Maestria en Salud Publica y Epidemiologia, certificada en ecografia obstetrica. Cuento con experiencia en el acompanamiento integral de mujeres en etapa preconcepcional, gestacional, de lactancia y postparto.</span>
+          <span class="who__line who__line--gap" style="--line-index: 2">Mi enfoque combina:</span>
+          <span class="who__line" style="--line-index: 3">- Trato humano y respetuoso</span>
+          <span class="who__line" style="--line-index: 4">- Educacion clara y accesible</span>
+          <span class="who__line" style="--line-index: 5">- Prevencion y seguimiento continuo</span>
+          <span class="who__line" style="--line-index: 6">- Acompanamiento emocional</span>
+          <span class="who__line" style="--line-index: 7">- Atencion a domicilio para comodidad y seguridad</span>
+          <span class="who__line who__line--gap" style="--line-index: 8">Creo profundamente en el poder de una maternidad informada y acompanada. Mi trabajo es ayudarte a vivir un proceso saludable, seguro y tranquilo, respetando tus decisiones y tu ritmo.</span>
+          <span class="who__line who__line--gap" style="--line-index: 9">Trabajo con protocolos actualizados y, cuando es necesario, coordino derivacion y alianzas con medicos y clinicas para garantizar que recibas la atencion completa que necesitas.</span>
         </p>
         <div class="who__pillars">
           <span>Escucha activa</span>
@@ -212,3 +195,5 @@
     </div>
   </footer>
 </main>
+
+
