@@ -174,14 +174,13 @@
           <article class="package-card" *ngFor="let pack of loopedPackages" role="listitem">
             <div class="package-card__head">
               <h4>{{ pack.name }}</h4>
-              <span class="price">{{ pack.price }}</span>
             </div>
             <p class="eyebrow" style="margin: 0;"><strong>{{ pack.summary }}</strong></p>
             <ul>
               <li *ngFor="let detail of pack.details">{{ detail }}</li>
             </ul>
             <p class="why">{{ pack.whyItWorks }}</p>
-            <a class="btn btn--info" href="#contacto">M�s informaci�n</a>
+            <a class="btn btn--info" href="#contacto">Más información</a>
           </article>
         </div>
       </div>
@@ -201,11 +200,14 @@
     </div>
     <div class="cards-grid testimonials__grid">
       <article class="testimonial" *ngFor="let testimonial of testimonials">
-        <p class="message">"{{ testimonial.message }}"</p>
-        <div class="meta">
-          <strong>{{ testimonial.name }}</strong>
-          <span>{{ testimonial.role }}</span>
+        <div class="testimonial__profile">
+          <img class="testimonial__avatar" src="Slide3img.jpg" [attr.alt]="'Foto de ' + testimonial.name" />
+          <div class="meta">
+            <strong>{{ testimonial.name }}</strong>
+            <span>{{ testimonial.role }}</span>
+          </div>
         </div>
+        <p class="message">"{{ testimonial.message }}"</p>
       </article>
     </div>
   </section>
@@ -220,7 +222,7 @@
       <div class="contact__card contact__card--actions">
         <div class="contact__actions" style="display: flex; flex-direction: column; gap: 1rem; justify-content: center;">
           <h4 style="text-align: center;">Formas de contacto</h4>
-          <p>�Tienes dudas o necesitas orientaci�n? Escr�beme y buscaremos juntas la opci�n que te haga sentir tranquila. Estoy aqu� para acompa�arte.</p>
+          <p>¿Tienes dudas o necesitas orientación? Escríbeme y buscaremos juntas la opción que te haga sentir tranquila. Estoy aquí para acompañarte.</p>
           <button type="button" class="btn btn--ghost" (click)="copyToClipboard(contactDetails.email, 'Correo')">
             darlaluje&#64;gmail.com
           </button>
@@ -251,25 +253,25 @@
 
     <section class="policies" id="politicas">
     <div class="section-header">
-      <h3>Pol�ticas b�sicas</h3>
+      <h3>Políticas básicas</h3>
       <p class="eyebrow">Transparencia</p>
     </div>
     <div class="policies__grid">
       <article>
         <h4>Respeto y consentimiento</h4>
-        <p>Cada paso se hace con tu autorizaci�n, un lenguaje claro y tu privacidad cuidada.</p>
+        <p>Cada paso se hace con tu autorización, un lenguaje claro y tu privacidad cuidada.</p>
       </article>
       <article>
         <h4>Confidencialidad</h4>
-        <p>Tu informaci�n se maneja con reserva profesional y respaldo documentado.</p>
+        <p>Tu información se maneja con reserva profesional y respaldo documentado.</p>
       </article>
       <article>
         <h4>Enfoque basado en evidencia</h4>
-        <p>Las recomendaciones siguen gu�as actualizadas y se adaptan a tu contexto familiar y cultural.</p>
+        <p>Las recomendaciones siguen guías actualizadas y se adaptan a tu contexto familiar y cultural.</p>
       </article>
       <article>
         <h4>Derivaciones seguras</h4>
-        <p>Si identificamos alg�n riesgo, coordino con la red de salud para garantizar continuidad de cuidados.</p>
+        <p>Si identificamos algún riesgo, coordino con la red de salud para garantizar continuidad de cuidados.</p>
       </article>
     </div>
   </section>
@@ -278,7 +280,7 @@
     <div>
       <strong>Obs. Darla Karely Luje Tamayo</strong>
 
-      <p>PrevenciA3n, acompaA�amiento y confianza para la mujer.</p>
+      <p>Prevención, acompañamiento y confianza para la mujer.</p>
     </div>
     <div class="footer__links">
       <a href="#inicio">Inicio</a>
@@ -289,7 +291,6 @@
     </div>
   </footer>
 </main>
-
 
 
 
