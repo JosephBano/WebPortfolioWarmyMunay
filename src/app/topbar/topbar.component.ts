@@ -1,6 +1,7 @@
 import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule, ViewportScroller } from '@angular/common';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Subscription, filter } from 'rxjs';
 
 @Component({
     selector: 'app-topbar',
@@ -13,6 +14,8 @@ export class TopbarComponent implements OnInit, OnDestroy {
     isMenuOpen = false;
     activeSection = 'inicio';
     showFab = false;
+    private isHomeRoute = true;
+    private routerEventsSub?: Subscription;
     private readonly sectionIds = [
         'inicio',
         'servicios',
@@ -24,11 +27,12 @@ export class TopbarComponent implements OnInit, OnDestroy {
     private viewportScroller = inject(ViewportScroller);
 
     ngOnInit() {
+        this.watchRouteChanges();
         this.handleScroll();
     }
 
     ngOnDestroy() {
-        // No-op for now, kept for interface completeness.
+        this.routerEventsSub?.unsubscribe();
     }
 
     toggleMenu() {
@@ -53,6 +57,9 @@ export class TopbarComponent implements OnInit, OnDestroy {
     @HostListener('window:scroll')
     @HostListener('window:resize')
     handleScroll() {
+        if (!this.isHomeRoute) {
+            return;
+        }
         this.updateActiveSection();
         this.showFab = this.activeSection !== 'inicio';
     }
@@ -75,5 +82,25 @@ export class TopbarComponent implements OnInit, OnDestroy {
         }
 
         this.activeSection = current;
+    }
+
+    private watchRouteChanges() {
+        const setState = (url: string) => {
+            const cleanUrl = url.split('#')[0];
+            this.isHomeRoute = cleanUrl === '/' || cleanUrl === '';
+            if (!this.isHomeRoute) {
+                this.activeSection = 'blog';
+                this.showFab = false;
+                return;
+            }
+            this.activeSection = 'inicio';
+            this.showFab = false;
+            setTimeout(() => this.handleScroll(), 0);
+        };
+
+        setState(this.router.url);
+        this.routerEventsSub = this.router.events
+            .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+            .subscribe((event) => setState(event.urlAfterRedirects));
     }
 }

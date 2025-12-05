@@ -1,5 +1,5 @@
-﻿import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { trigger, transition, style, animate } from '@angular/animations';
 
@@ -65,6 +65,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   private whoObserver?: IntersectionObserver;
   loopedPackages: PackageItem[] = [];
   copyStatus: string | null = null;
+  private isBrowser: boolean;
   contactDetails = {
     email: 'darlaluje@gmail.com',
     phoneDisplay: '+593 96 111 3999',
@@ -221,6 +222,10 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     'Quito, Ecuador'
   ];
 
+  constructor(@Inject(PLATFORM_ID) platformId: Object) {
+    this.isBrowser = isPlatformBrowser(platformId);
+  }
+
   ngOnInit() {
     this.loopedPackages = [...this.packages, ...this.packages, ...this.packages];
     this.updateHeroImage();
@@ -228,9 +233,11 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    if (typeof window === 'undefined') {
+    if (!this.isBrowser) {
       return;
     }
+
+    this.resetScrollFromFragment();
 
     const target = this.whoSection?.nativeElement || this.whoInfo?.nativeElement;
     if (!target) {
@@ -390,6 +397,17 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
         this.copyStatus = null;
       }
     }, 2200);
+  }
+
+  private resetScrollFromFragment() {
+    const hash = window.location.hash?.replace('#', '');
+    if (!hash) {
+      return;
+    }
+
+    // Force the hero to be visible when reloading on any section fragment (home only).
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    setTimeout(() => window.scrollTo({ top: 0, left: 0 }), 0);
   }
 }
 
