@@ -741,7 +741,7 @@
   z-index: 1;
   transform: translateY(0) scale(1) rotate(0deg);
   transition:
-    transform 900ms ease-in-out,
+    transform 400ms ease-in-out,
     box-shadow 200ms ease,
     color 200ms ease,
     background 200ms ease,
@@ -759,7 +759,7 @@
 
 .service-card:hover .service-card__icon {
   color: #a15572;
-  transform: translateY(-2px) scale(1.03) rotate(1440deg);
+  transform: translateY(-2px) scale(1.03) rotate(360deg);
 }
 
 .packages-carousel {
