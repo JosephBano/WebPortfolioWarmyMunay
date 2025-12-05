@@ -1,5 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@400;600&display=swap');
+
 :root {
   color-scheme: light;
+  --font-heading: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-subtitle: 'Playfair Display', 'Times New Roman', serif;
 }
 
 * {
@@ -12,13 +17,35 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   background: #fff9fb;
   color: #4a3c41;
 }
 
 a {
   color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+.subtitle,
+.section-sub,
+.eyebrow {
+  font-family: var(--font-subtitle);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 main {

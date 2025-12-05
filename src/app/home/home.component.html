@@ -1,4 +1,4 @@
-<main class="page">
+﻿<main class="page">
   <header class="hero slide-1" id="inicio"
     [style.--hero-slide-image]="'url(' + (slides[currentSlide]?.bgImage || '/Slide1img.jpg') + ')'">
     <div class="hero-gradient" aria-hidden="true"></div>
@@ -44,36 +44,44 @@
       </div>
     </header>
 
-  <section class="who" id="quien-soy" #whoSection tabindex="-1" (focus)="onWhoFocus()">
+    <section class="who" id="quien-soy" #whoSection tabindex="-1" (focus)="onWhoFocus()">
     <div class="section-header">
-      <h3>¿Quién soy?</h3>
-      <p class="eyebrow">Acompañamiento humano</p>
+      <h3>&iquest;Qui&eacute;n soy?</h3>
+      <p class="eyebrow">Un lugar seguro para tu historia, tu cuerpo y tu ritmo</p>
     </div>
     <div class="who__body">
       <div class="who__info" #whoInfo [class.show-lines]="whoLinesVisible">
         <p class="who__copy">
-          <span class="who__line" style="--line-index: 0"><strong>Sobre mi</strong></span>
-          <span class="who__line who__line--gap" style="--line-index: 1">Soy <strong>Darla Karely Luje Tamayo</strong>, Obstetra con Maestria en Salud Publica y Epidemiologia, certificada en ecografia obstetrica. Cuento con experiencia en el acompanamiento integral de mujeres en etapa preconcepcional, gestacional, de lactancia y postparto.</span>
-          <span class="who__line who__line--gap" style="--line-index: 2">Mi enfoque combina:</span>
-          <span class="who__line" style="--line-index: 3">- Trato humano y respetuoso</span>
-          <span class="who__line" style="--line-index: 4">- Educacion clara y accesible</span>
-          <span class="who__line" style="--line-index: 5">- Prevencion y seguimiento continuo</span>
-          <span class="who__line" style="--line-index: 6">- Acompanamiento emocional</span>
-          <span class="who__line" style="--line-index: 7">- Atencion a domicilio para comodidad y seguridad</span>
-          <span class="who__line who__line--gap" style="--line-index: 8">Creo profundamente en el poder de una maternidad informada y acompanada. Mi trabajo es ayudarte a vivir un proceso saludable, seguro y tranquilo, respetando tus decisiones y tu ritmo.</span>
-          <span class="who__line who__line--gap" style="--line-index: 9">Trabajo con protocolos actualizados y, cuando es necesario, coordino derivacion y alianzas con medicos y clinicas para garantizar que recibas la atencion completa que necesitas.</span>
+          <!-- <span class="who__line" style="--line-index: 0">Hola, soy <strong>Darla Karely Luje Tamayo</strong>.</span>
+          <span class="who__line who__line--gap" style="--line-index: 2">Soy Obstetra de formaci&oacute;n, con una Maestr&iacute;a en Epidemiolog&iacute;a y Salud Poblacional, con diplomado en Ecograf&iacute;a, Doppler y Colposcop&iacute;a.</span>
+          <span class="who__line who__line--gap" style="--line-index: 3">Más allá de mis estudios, soy una mujer comprometida con acompañar y escuchar a otras mujeres en cada etapa de su vida.</span>
+          <span class="who__line who__line--gap" style="--line-index: 4"><strong>Lo que hago</strong></span>
+          <span class="who__line who__line--gap" style="--line-index: 5">Acompa&ntilde;o y cuido tu salud en:</span>
+          <span class="who__line" style="--line-index: 6">- Salud sexual y reproductiva</span>
+          <span class="who__line" style="--line-index: 7">- Planificación familiar consciente</span>
+          <span class="who__line" style="--line-index: 8">- Control ginecológico y bienestar íntimo</span>
+          <span class="who__line" style="--line-index: 9">- Cuidado prenatal y posparto</span>
+          <span class="who__line" style="--line-index: 10">- Cambios del climaterio y la menopausia</span>
+          <span class="who__line who__line--gap" style="--line-index: 11"><strong>Mi manera de acompa&ntilde;arte</strong></span>
+          <span class="who__line who__line--gap" style="--line-index: 12">Trabajo desde la prevención, la educación y la escucha activa.</span>
+          <span class="who__line who__line--gap" style="--line-index: 13">Te ofrezco un espacio donde hay:</span>
+          <span class="who__line" style="--line-index: 14">&#x2728; Confianza</span>
+          <span class="who__line" style="--line-index: 15">&#x2728; Respeto</span>
+          <span class="who__line" style="--line-index: 16">&#x2728; información clara</span>
+          <span class="who__line" style="--line-index: 17">&#x2728; Un espacio seguro para ti</span>
+          <span class="who__line" style="--line-index: 18"> misión es que tomes decisiones libres e informadas, con el respaldo de la ciencia y una atención humana.</span> -->
+           
+          <span class="who__line" style="--line-index: 0">Soy <strong>Darla Karely Luje Tamayo</strong>.</span>
+          <span class="who__line who__line--gap" style="--line-index: 2">Obstetra con formación en Epidemiología, Salud Poblacional y Ecografía. Acompaño a mujeres en todas las etapas de su salud sexual y reproductiva.</span>
+          <span class="who__line who__line--gap" style="--line-index: 3">Te apoyo en: planificación familiar, control ginecológico, bienestar íntimo, cuidado prenatal y posparto, climaterio y menopausia.</span>
+          <span class="who__line who__line--gap" style="--line-index: 4">Aquí encontraras un espacio de escucha, confianza y privacidad para ti.</span>
+          
         </p>
-        <div class="who__pillars">
-          <span>Escucha activa</span>
-          <span>Seguimiento continuo</span>
-          <span>Red de apoyo confiable</span>
-        </div>
       </div>
 
       <div class="who__photo">
         <div class="who__photo-frame">
-          <img src="IMG_3033.PNG" alt="Presentación de Darla" />
-          <span class="who__badge">Obstetra</span>
+          <img src="IMG_3033.PNG" alt="Presentaci�n de Darla" />
         </div>
       </div>
     </div>
@@ -87,6 +95,61 @@
     <div class="cards-grid">
       <article class="card service-card" *ngFor="let service of services"
         [style.--service-img]="'url(' + service.image + ')'">
+        <div class="service-card__icon" aria-hidden="true">
+          <ng-container [ngSwitch]="service.icon">
+            <svg *ngSwitchCase="'prenatal-home'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 12.5 14 4.5l9.5 8" />
+              <path d="M7.5 11.5v10.5c0 .6.5 1.1 1.1 1.1H13v-6h2v6h4.4c.6 0 1.1-.5 1.1-1.1V11.5" />
+              <path d="M11.5 15.5c-.9 0-1.6.7-1.6 1.7 0 1.8 3.1 3.4 3.1 3.4s3.1-1.6 3.1-3.4c0-1-.7-1.7-1.6-1.7-.8 0-1.5.5-1.5 1.2 0-.7-.7-1.2-1.5-1.2Z" />
+            </svg>
+
+            <svg *ngSwitchCase="'profilaxis'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="6.4" r="2.3" />
+              <path d="M14 8.7v4.8l-4 5.2" />
+              <path d="M14 13.5 18 16.8c.8.6 1 1.7.6 2.5-.4.9-1.4 1.3-2.3 1l-3-1" />
+              <path d="M9.6 12.3 14 11l4-1.3" />
+            </svg>
+
+            <svg *ngSwitchCase="'lactancia'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5h4" />
+              <path d="M11.8 8h4.4c.7 0 1.3.6 1.3 1.3v10.6c0 .9-.7 1.6-1.6 1.6h-4.8c-.9 0-1.6-.7-1.6-1.6V9.3c0-.7.6-1.3 1.3-1.3Z" />
+              <path d="M12.5 11h3.5" />
+              <path d="M12.5 13.5h3.5" />
+              <path d="M12.5 16h3.5" />
+              <path d="M13 5v2.2" />
+              <path d="M15 5v2.2" />
+            </svg>
+
+            <svg *ngSwitchCase="'postparto'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 22s-6.2-3.5-6.2-8.3c0-2.2 1.7-4.1 3.8-4.1 1.2 0 2.3.6 3 1.6.7-1 1.8-1.6 3-1.6 2.1 0 3.8 1.9 3.8 4.1C21.4 18.5 14 22 14 22Z" />
+              <path d="M12 13.8c.6-.9 1.7-1.4 2.7-1.1 1.3.3 2.1 1.6 1.7 2.9-.3 1-1.2 1.7-2.2 1.7h-.8" />
+            </svg>
+
+            <svg *ngSwitchCase="'planificacion'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 4.8 7.4 7.2v6.2c0 3.3 2.5 6.4 6.6 8 4.1-1.6 6.6-4.7 6.6-8V7.2L14 4.8Z" />
+              <path d="M11.4 13.7 13.4 15.7 17.4 11.8" />
+            </svg>
+
+            <svg *ngSwitchCase="'refuerzo'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 6.5 15.5 10l3.8.3-3 2.5.9 3.8-3.2-2.1-3.2 2.1.9-3.8-3-2.5 3.8-.3Z" />
+              <path d="M20.5 8.2 22 7.4" />
+              <path d="M19.2 5.8 19.8 4.2" />
+            </svg>
+
+            <svg *ngSwitchDefault viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 6.5 15.5 10l3.8.3-3 2.5.9 3.8-3.2-2.1-3.2 2.1.9-3.8-3-2.5 3.8-.3Z" />
+              <path d="M20.5 8.2 22 7.4" />
+              <path d="M19.2 5.8 19.8 4.2" />
+            </svg>
+          </ng-container>
+        </div>
         <h4>{{ service.title }}</h4>
         <p>{{ service.description }}</p>
       </article>
@@ -99,19 +162,35 @@
       <p class="eyebrow">Planes claros y flexibles</p>
       <p class="section-sub">Desliza para ver las opciones o elige la que mejor se adapte a tu momento.</p>
     </div>
-    <div class="carousel" role="list">
-      <article class="package-card" *ngFor="let pack of packages" role="listitem">
-        <div class="package-card__head">
-          <p class="eyebrow">{{ pack.summary }}</p>
-          <h4>{{ pack.name }}</h4>
-          <span class="price">{{ pack.price }}</span>
+    <div class="packages-carousel">
+      <button class="packages-control prev" (click)="scrollPackages(-1)" aria-label="Paquete anterior">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <div class="packages-window" #packagesWindow>
+        <div class="packages-track" role="list">
+          <article class="package-card" *ngFor="let pack of loopedPackages" role="listitem">
+            <div class="package-card__head">
+              <h4>{{ pack.name }}</h4>
+              <span class="price">{{ pack.price }}</span>
+            </div>
+            <p class="eyebrow" style="margin: 0;"><strong>{{ pack.summary }}</strong></p>
+            <ul>
+              <li *ngFor="let detail of pack.details">{{ detail }}</li>
+            </ul>
+            <p class="why">{{ pack.whyItWorks }}</p>
+            <a class="btn btn--info" href="#contacto">M�s informaci�n</a>
+          </article>
         </div>
-        <ul>
-          <li *ngFor="let detail of pack.details">{{ detail }}</li>
-        </ul>
-        <p class="why">{{ pack.whyItWorks }}</p>
-        <a class="btn btn--primary" href="#contacto">Agendar este paquete</a>
-      </article>
+      </div>
+
+      <button class="packages-control next" (click)="scrollPackages(1)" aria-label="Paquete siguiente">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
     </div>
   </section>
 
@@ -131,51 +210,66 @@
     </div>
   </section>
 
+  
   <section class="contact" id="contacto">
     <div class="section-header">
       <h3>Contacto y Cobertura</h3>
       <p class="eyebrow">Agenda tu espacio</p>
     </div>
-    <div class="contact__grid">
-      <div class="contact__card">
-        <h4>Formas de contacto</h4>
-        <p>Escríbeme y coordinamos la mejor opción para ti.</p>
-        <div class="contact__actions">
-          <a class="btn btn--primary" href="mailto:contacto&#64;obsguia.pe">contacto&#64;obsguia.pe</a>
-          <a class="btn btn--ghost" href="tel:+51999999999">+51 999 999 999</a>
-          <a class="btn btn--link" href="https://wa.me/" target="_blank" rel="noopener">Mensaje por WhatsApp</a>
+    <div class="contact__grid contact__grid--wide">
+      <div class="contact__card contact__card--actions">
+        <div class="contact__actions" style="display: flex; flex-direction: column; gap: 1rem; justify-content: center;">
+          <h4 style="text-align: center;">Formas de contacto</h4>
+          <p>�Tienes dudas o necesitas orientaci�n? Escr�beme y buscaremos juntas la opci�n que te haga sentir tranquila. Estoy aqu� para acompa�arte.</p>
+          <button type="button" class="btn btn--ghost" (click)="copyToClipboard(contactDetails.email, 'Correo')">
+            darlaluje&#64;gmail.com
+          </button>
+          <a class="btn btn--ghost" [href]="'tel:+' + contactDetails.phoneValue">Llamar {{ contactDetails.phoneDisplay }}</a>
+          <a class="btn btn--whatsapp btn--primary" [href]="contactDetails.whatsappLink" target="_blank" rel="noopener">
+            <img src="logowpp.png" alt="WhatsApp" />
+            <span>WhatsApp directo</span>
+          </a>
         </div>
+        <small *ngIf="copyStatus" class="copy-status">{{ copyStatus }}</small>
       </div>
-      <div class="contact__card">
+
+      <div class="contact__card contact__card--map">
         <h4>Mi cobertura</h4>
+        <p>Atiendo a domicilio y coordino visitas en:</p>
         <ul>
           <li *ngFor="let area of coverageAreas">{{ area }}</li>
         </ul>
+        <div class="map-frame" aria-label="Mapa de cobertura: Tumbaco, Cumbaya y Quito, Ecuador">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-78.54%2C-0.32%2C-78.34%2C-0.11&amp;layer=mapnik&amp;marker=-0.23%2C-78.44"
+            style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="policies" id="politicas">
+
+    <section class="policies" id="politicas">
     <div class="section-header">
-      <h3>Políticas básicas</h3>
+      <h3>Pol�ticas b�sicas</h3>
       <p class="eyebrow">Transparencia</p>
     </div>
     <div class="policies__grid">
       <article>
         <h4>Respeto y consentimiento</h4>
-        <p>Todo procedimiento se realiza con tu autorización, lenguaje claro y privacidad garantizada.</p>
+        <p>Cada paso se hace con tu autorizaci�n, un lenguaje claro y tu privacidad cuidada.</p>
       </article>
       <article>
         <h4>Confidencialidad</h4>
-        <p>Tu información se maneja con reserva profesional y respaldo documentado.</p>
+        <p>Tu informaci�n se maneja con reserva profesional y respaldo documentado.</p>
       </article>
       <article>
         <h4>Enfoque basado en evidencia</h4>
-        <p>Las recomendaciones siguen guías actualizadas y se adaptan a tu contexto familiar y cultural.</p>
+        <p>Las recomendaciones siguen gu�as actualizadas y se adaptan a tu contexto familiar y cultural.</p>
       </article>
       <article>
         <h4>Derivaciones seguras</h4>
-        <p>Si se identifica riesgo, coordino con la red de salud para garantizar continuidad de cuidados.</p>
+        <p>Si identificamos alg�n riesgo, coordino con la red de salud para garantizar continuidad de cuidados.</p>
       </article>
     </div>
   </section>
@@ -184,7 +278,7 @@
     <div>
       <strong>Obs. Darla Karely Luje Tamayo</strong>
 
-      <p>Prevención, acompañamiento y confianza para la mujer.</p>
+      <p>PrevenciA3n, acompaA�amiento y confianza para la mujer.</p>
     </div>
     <div class="footer__links">
       <a href="#inicio">Inicio</a>
@@ -195,5 +289,12 @@
     </div>
   </footer>
 </main>
+
+
+
+
+
+
+
 
 

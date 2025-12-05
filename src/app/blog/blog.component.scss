@@ -3,7 +3,7 @@
   background: #fff9fb;
   color: #4a3c41;
   padding: 2rem clamp(1.5rem, 4vw, 3.25rem) 3rem;
-  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   display: grid;
   gap: 2rem;
   max-width: 1200px;

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
+﻿import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { trigger, transition, style, animate } from '@angular/animations';
@@ -7,6 +7,7 @@ interface ServiceItem {
   title: string;
   description: string;
   image: string;
+  icon: 'prenatal-home' | 'profilaxis' | 'lactancia' | 'postparto' | 'planificacion' | 'refuerzo';
 }
 
 interface PackageItem {
@@ -56,33 +57,43 @@ interface Slide {
 export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('whoInfo', { static: true }) whoInfo?: ElementRef<HTMLElement>;
   @ViewChild('whoSection', { static: true }) whoSection?: ElementRef<HTMLElement>;
+  @ViewChild('packagesWindow', { static: true }) packagesWindow?: ElementRef<HTMLDivElement>;
   currentSlide = 0;
   whoLinesVisible = false;
   private intervalId: any;
   private bgFadeToggle = false;
   private whoObserver?: IntersectionObserver;
+  loopedPackages: PackageItem[] = [];
+  copyStatus: string | null = null;
+  contactDetails = {
+    email: 'darlaluje@gmail.com',
+    phoneDisplay: '+593 96 111 3999',
+    phoneValue: '593961113999',
+    whatsappLink: 'https://wa.me/593961113999',
+    defaultMessage: 'Hola, me gustaría coordinar una atención. Gracias.'
+  };
 
   slides: Slide[] = [
 
     {
       id: 1,
       title: 'Salud sexual y reproductiva',
-      eyebrow: 'Bienestar Femenino',
+      eyebrow: 'Bienestar femenino',
       subtitle: 'Consultas ginecológicas y planificación familiar',
-      lead: 'Un espacio seguro para resolver tus dudas y cuidar de tu salud íntima con total confidencialidad.',
+      lead: 'Un espacio confidencial para resolver tus dudas y cuidar de tu salud íntima con claridad y respeto.',
       ctaContact: { text: 'Contacto', link: '#contacto' },
-      ctaWhatsapp: { text: 'WhatsApp', link: 'https://wa.me/' },
+      ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-3',
       bgImage: '/Slide1img.jpg'
     },
     {
       id: 2,
       title: 'Acompañamiento prenatal personalizado',
-      eyebrow: 'Embarazo Consciente',
+      eyebrow: 'Atención prenatal humanizada',
       subtitle: 'Preparación integral para el parto y la maternidad',
-      lead: 'Disfruta de tu embarazo con la seguridad de estar en las mejores manos. Monitoreo constante y educación.',
+      lead: 'Vive tu embarazo con calma: controles, educación y escucha constante para que te sientas segura.',
       ctaContact: { text: 'Contacto', link: '#contacto' },
-      ctaWhatsapp: { text: 'WhatsApp', link: 'https://wa.me/' },
+      ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-2',
       bgImage: '/Slide2img.jpg'
     },
@@ -91,21 +102,51 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       title: 'Postparto y apoyo a la lactancia',
       eyebrow: 'Salud integral para la mujer',
       subtitle: 'Obstetra · Cuidado de la mujer · Salud sexual y reproductiva',
-      lead: 'Prevención, acompañamiento y confianza para la mujer en cada etapa.',
+      lead: 'Prevención, acompañamiento y confianza para ti en cada etapa.',
       ctaContact: { text: 'Contacto', link: '#contacto' },
-      ctaWhatsapp: { text: 'WhatsApp', link: 'https://wa.me/' },
+      ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-1',
       bgImage: '/Slide3img.jpg'
     },
   ];
 
   services: ServiceItem[] = [
-    { title: 'Control prenatal a domicilio', description: 'Seguimiento clA-nico cercano y humano en la comodidad de tu casa.', image: 'kitimg.png' },
-    { title: 'Profilaxis prenatal', description: 'PreparaciA3n fA-sica y emocional para un parto mA?s seguro y tranquilo.', image: 'ecografia.jpg' },
-    { title: 'Asesoría en lactancia', description: 'TAccnicas prA?cticas y acompaA?amiento para un inicio de lactancia exitoso.', image: 'prenatal.jpg' },
-    { title: 'Control postparto a domicilio', description: 'Chequeos integrales para mamA? y bebAc con enfoque respetuoso.', image: 'postpartoimg.jpg' },
-    { title: 'Planificación familiar y salud sexual', description: 'ConsejerA-a personalizada y basada en evidencia para decidir con libertad.', image: 'womens.jpg' },
-    { title: 'Profilaxis prenatal', description: 'Refuerza tu bienestar con sesiones enfocadas en respiraciA3n, movilidad y calma para el parto.', image: 'pregnantExc.png' }
+    {
+      title: 'Control prenatal a domicilio',
+      description: 'Visitas en casa con seguimiento cercano y humano para que te sientas acompañada.',
+      image: 'kitimg.png',
+      icon: 'prenatal-home'
+    },
+    {
+      title: 'Profilaxis prenatal',
+      description: 'Ejercicios y educación amable para preparar tu cuerpo y mente para el parto.',
+      image: 'ecografia.jpg',
+      icon: 'profilaxis'
+    },
+    {
+      title: 'Asesoría en lactancia',
+      description: 'Guía práctica y apoyo emocional para un inicio de lactancia tranquilo.',
+      image: 'prenatal.jpg',
+      icon: 'lactancia'
+    },
+    {
+      title: 'Control postparto a domicilio',
+      description: 'Chequeos integrales para mamá y bebé con un trato respetuoso y cálido.',
+      image: 'postpartoimg.jpg',
+      icon: 'postparto'
+    },
+    {
+      title: 'Planificación familiar y salud sexual',
+      description: 'Consejería clara y confidencial para elegir lo que mejor se adapte a ti.',
+      image: 'womens.jpg',
+      icon: 'planificacion'
+    },
+    {
+      title: 'Profilaxis prenatal (refuerzo)',
+      description: 'Sesiones de respiración, movilidad y calma para que llegues al parto con confianza.',
+      image: 'pregnantExc.png',
+      icon: 'refuerzo'
+    }
   ];
 
   packages: PackageItem[] = [
@@ -113,36 +154,36 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       name: 'Mamá Segura',
       summary: 'Paquete mensual de seguimiento',
       details: [
-        '4 sesiones en el mes combinando controles y profilaxis',
-        'Apoyo por WhatsApp o llamada en días intermedios'
+        '4 sesiones al mes combinando controles y profilaxis',
+        'Apoyo por WhatsApp o llamada entre citas'
       ],
       price: '$90',
-      whyItWorks: 'Da estructura, hábito y confianza; fácil de comunicar.'
+      whyItWorks: 'Te da ritmo, tranquilidad y acompañamiento constante.'
     },
     {
       name: 'Acompañamiento Premium',
-      summary: 'Paquete completo 1–40 semanas',
+      summary: 'Paquete completo 10-40 semanas',
       details: [
-        '9–10 controles prenatales a lo largo del embarazo',
+        '9-10 controles prenatales a lo largo del embarazo',
         '4 sesiones de profilaxis',
         '2 sesiones de lactancia',
         '1 visita postparto',
-        'Atención por WhatsApp'
+        'Atención por WhatsApp cuando lo necesites'
       ],
       price: '$350',
-      whyItWorks: 'Todo incluido; ideal para familias que buscan seguridad y menos preocupación logística.'
+      whyItWorks: 'Todo en un solo plan para que disfrutes el proceso sin preocuparte por la logística.'
     },
     {
       name: 'Transición y Lactancia',
       summary: 'Paquete parto y postparto',
       details: [
-        '2 sesiones preparatorias finales de profilaxis',
+        '2 sesiones finales de profilaxis',
         'Acompañamiento emocional cercano al parto',
         '2 sesiones de lactancia',
         '1 control postparto'
       ],
       price: '$130',
-      whyItWorks: 'Enfoque en el momento decisivo; apoyo en el nacimiento y la lactancia temprana.'
+      whyItWorks: 'Enfocado en el momento clave: te acompaño en el nacimiento y en la lactancia temprana.'
     },
     {
       name: 'Salud Sexual y Planificación',
@@ -151,8 +192,8 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
         '2 sesiones de consejería',
         'Seguimiento breve para resolver dudas'
       ],
-      price: '$35–40',
-      whyItWorks: 'Acompañamiento confidencial para decidir y cuidarte con tranquilidad.'
+      price: '$35-40',
+      whyItWorks: 'Acompañamiento confidencial y respetuoso para decidir con calma.'
     }
   ];
 
@@ -160,27 +201,28 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       name: 'Mariana y bebé Sofía',
       role: 'Control prenatal + lactancia',
-      message: 'Con Darla sentí calma en cada visita. Me enseñó a respirar y a confiar en mi cuerpo.'
+      message: 'Con Darla me sentí tranquila en cada visita. Me enseñó a respirar y a confiar en mi cuerpo.'
     },
     {
       name: 'Lucía P.',
       role: 'Acompañamiento Premium',
-      message: 'Nunca me sentí sola en el embarazo. Las sesiones y los mensajes entre citas marcaron la diferencia.'
+      message: 'Nunca me sentí sola en el embarazo. Sus sesiones y mensajes entre citas marcaron la diferencia.'
     },
     {
       name: 'Familia Ríos',
       role: 'Planificación familiar',
-      message: 'Explicaciones claras y sin juicios. Ahora tenemos un plan que se adapta a nuestra vida.'
+      message: 'Explicaciones claras y sin juicios. Ahora tenemos un plan que se ajusta a nuestra vida.'
     }
   ];
 
   coverageAreas: string[] = [
-    'Atención presencial a domicilio en zonas urbanas y periurbanas cercanas.',
-    'Consultas virtuales para seguimiento y educación en salud.',
-    'Red de referencias seguras para casos que requieran hospital o especialista.'
+    'Tumbaco',
+    'Cumbaya',
+    'Quito, Ecuador'
   ];
 
   ngOnInit() {
+    this.loopedPackages = [...this.packages, ...this.packages, ...this.packages];
     this.updateHeroImage();
     this.startAutoPlay();
   }
@@ -209,6 +251,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     }, { threshold: 0.25 });
 
     this.whoObserver.observe(target);
+    setTimeout(() => this.centerPackagesWindow(), 0);
   }
 
   ngOnDestroy() {
@@ -270,7 +313,86 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       this.bgFadeToggle = !this.bgFadeToggle;
     }
   }
+
+  private centerPackagesWindow() {
+    const container = this.packagesWindow?.nativeElement;
+    if (!container) {
+      return;
+    }
+    const firstCard = container.querySelector<HTMLElement>('.package-card');
+    const gapValue = getComputedStyle(container).getPropertyValue('--packages-gap').trim();
+    const gap = gapValue ? parseFloat(gapValue) : 16;
+    const cardWidth = firstCard?.offsetWidth ?? 280;
+    const blockWidth = (cardWidth + gap) * this.packages.length;
+    container.scrollLeft = blockWidth;
+  }
+
+  scrollPackages(direction: 1 | -1) {
+    const container = this.packagesWindow?.nativeElement;
+    if (!container) {
+      return;
+    }
+
+    const firstCard = container.querySelector<HTMLElement>('.package-card');
+    const gapValue = getComputedStyle(container).getPropertyValue('--packages-gap').trim();
+    const gap = gapValue ? parseFloat(gapValue) : 16;
+    const cardWidth = firstCard?.offsetWidth ?? 280;
+    const scrollAmount = cardWidth + gap;
+    const blockWidth = (cardWidth + gap) * this.packages.length;
+
+    let target = container.scrollLeft + direction * scrollAmount;
+    const lowerBound = blockWidth * 0.5;
+    const upperBound = blockWidth * 1.5;
+    if (target < lowerBound) {
+      target += blockWidth;
+    } else if (target > upperBound) {
+      target -= blockWidth;
+    }
+
+    container.scrollBy({
+      left: target - container.scrollLeft,
+      behavior: 'smooth'
+    });
+  }
+
+  copyToClipboard(value: string, label: string) {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(value)
+        .then(() => this.setCopyStatus(`${label} copiado`))
+        .catch(() => this.copyFallback(value, label));
+      return;
+    }
+    this.copyFallback(value, label);
+  }
+
+  private copyFallback(value: string, label: string) {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = value;
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      this.setCopyStatus(`${label} copiado`);
+    } catch (error) {
+      this.setCopyStatus(`No se pudo copiar el ${label.toLowerCase()}`);
+    } finally {
+      document.body.removeChild(textarea);
+    }
+  }
+
+  private setCopyStatus(message: string) {
+    this.copyStatus = message;
+    setTimeout(() => {
+      if (this.copyStatus === message) {
+        this.copyStatus = null;
+      }
+    }, 2200);
+  }
 }
+
 
 
 
