@@ -520,7 +520,11 @@
 }
 
 .who__body {
-  background: #fff;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 247, 0.4)),
+    url('/bg_whov2.jpg');
+  background-size: cover;
+  background-position: center;
   border: 1px solid #efe3eb;
   border-radius: 18px;
   padding: 1.5rem;
@@ -529,15 +533,15 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 1.25rem;
+  gap: 1em;
   align-items: center;
 }
 
 .who__info {
   display: grid;
   gap: 1rem;
-  padding: clamp(1.6rem, 2vw, 2.25rem);
-  background: #fffbf8;
+  padding: clamp(2rem, 2.4vw, 3rem);
+  background: transparent;
   border-radius: 14px;
 }
 
@@ -589,7 +593,7 @@
 
 .who__photo-frame {
   position: relative;
-  width: min(440px, 100%);
+  width: min(350px, 100%);
   max-width: 100%;
   aspect-ratio: 3 / 4;
   border-radius: 18px;
@@ -606,19 +610,6 @@
   border-radius: 14px;
   object-fit: cover;
   object-position: 50% 32%;
-}
-
-.who__badge {
-  position: absolute;
-  bottom: 0.8rem;
-  left: 0.8rem;
-  background: #b46b86;
-  color: #fff;
-  padding: 0.4rem 0.75rem;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  box-shadow: 0 10px 24px rgba(179, 107, 134, 0.28);
 }
 
 @media (max-width: 900px) {
@@ -653,11 +644,11 @@
 
 .card {
   background: #fffaf7;
-  border: 1px solid #efe0e9;
+  border: 8px solid #efe0e9;
   border-radius: 16px;
   padding: 1.25rem;
   box-shadow: 0 12px 26px rgba(184, 142, 160, 0.16);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 
 .card:hover {
@@ -672,6 +663,11 @@
   color: #3f3237;
   transition: transform 200ms ease, box-shadow 220ms ease;
   --service-img: none;
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
 
   h4,
   p {
@@ -681,7 +677,12 @@
   }
 
   h4 {
+    margin: 0;
     text-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+
+  p {
+    margin: 0;
   }
 
   &::before,
@@ -708,27 +709,19 @@
 
   &:hover {
     transform: translateY(-6px);
-    box-shadow: 0 18px 32px rgba(155, 120, 136, 0.24);
+    box-shadow: 0 18px 32px rgba(155, 120, 136, 0.1);
     color: #2f2529;
-
-    h4,
-    p {
-      color: #fff;
-      text-shadow:
-        0 0 1px #000,
-        0 0 2px rgba(0, 0, 0, 0.55),
-        0 8px 22px rgba(0, 0, 0, 0.3);
-    }
+    border-color: #c487a3;
   }
 
   &:hover::before {
-    filter: grayscale(25%) contrast(1) brightness(1);
+    filter: grayscale(50%) contrast(1) brightness(1);
     opacity: 0.65;
     transform: scale(1.05);
   }
 
   &:hover::after {
-    opacity: 0.55;
+    opacity: 1;
   }
 }
 
@@ -740,7 +733,7 @@
   border: none;
   display: grid;
   place-items: center;
-  margin: 0 auto 0.05rem;
+  margin: 0 auto 0;
   justify-self: center;
   color: #b46b86;
   box-shadow: none;
@@ -748,7 +741,7 @@
   z-index: 1;
   transform: translateY(0) scale(1) rotate(0deg);
   transition:
-    transform 650ms ease,
+    transform 900ms ease-in-out,
     box-shadow 200ms ease,
     color 200ms ease,
     background 200ms ease,
@@ -760,9 +753,13 @@
   height: 48px;
 }
 
+.service-card h4 {
+  font-size: 1.2rem;
+}
+
 .service-card:hover .service-card__icon {
   color: #a15572;
-  transform: translateY(-2px) scale(1.03) rotate(720deg);
+  transform: translateY(-2px) scale(1.03) rotate(1440deg);
 }
 
 .packages-carousel {
