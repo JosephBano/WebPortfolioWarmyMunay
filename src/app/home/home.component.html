@@ -1,6 +1,6 @@
 ﻿<main class="page">
   <header class="hero slide-1" id="inicio"
-    [style.--hero-slide-image]="'url(' + (slides[currentSlide]?.bgImage || '/Slide1img.jpg') + ')'">
+    [style.--hero-slide-image]="'url(' + (slides[currentSlide].bgImage || '/Slide1img.jpg') + ')'">
     <div class="hero-gradient" aria-hidden="true"></div>
     <div class="carousel-container">
       <ng-container *ngFor="let slide of slides; let i = index">
@@ -251,7 +251,7 @@
   </section>
 
 
-    <section class="policies" id="politicas">
+  <section class="policies" id="politicas">
     <div class="section-header">
       <h3>Políticas básicas</h3>
       <p class="eyebrow">Transparencia</p>
@@ -276,20 +276,7 @@
     </div>
   </section>
 
-  <footer class="footer">
-    <div>
-      <strong>Obs. Darla Karely Luje Tamayo</strong>
-
-      <p>Prevención, acompañamiento y confianza para la mujer.</p>
-    </div>
-    <div class="footer__links">
-      <a href="#inicio">Inicio</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#paquetes">Paquetes</a>
-
-      <a routerLink="/blog">Blog</a>
-    </div>
-  </footer>
+  <app-footer></app-footer>
 </main>
 
 
