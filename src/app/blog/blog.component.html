@@ -1,46 +1,182 @@
-<main class="blog-page">
-  <header class="blog-hero">
-    <div>
-      <p class="eyebrow">Espacio de aprendizaje</p>
-      <h1>Blog de Obs. Darla Karely Luje Tamayo</h1>
-      <p class="lead">Artículos creados para acompañarte con información clara y práctica. Solo yo puedo crear o editar contenidos; tú puedes leerlos y compartirlos libremente.</p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" routerLink="/">Volver al inicio</a>
-        <a class="btn btn--ghost" href="#posts">Ver publicaciones</a>
+<main class="blog-shell">
+  <section class="intro">
+    <div class="intro__meta">
+      <p class="eyebrow">Blog + comunidad</p>
+      <h1>Salud femenina con la Obs. Darla Karely Luje Tamayo</h1>
+      <p class="lead">
+        Una guía viva para acompañarte en salud de la mujer, sexualidad segura, embarazo y más. Explora por bloques o
+        sumérgete en los recomendados de hoy.
+      </p>
+      <div class="chips">
+        <span class="chip">Salud de la mujer</span>
+        <span class="chip">Salud sexual</span>
+        <span class="chip">Prenatal</span>
+        <span class="chip">Postparto</span>
+        <span class="chip">Mujer mayor</span>
       </div>
     </div>
-  </header>
-
-  <section id="posts" class="posts">
-    <div class="section-header">
-      <p class="eyebrow">Lecturas recomendadas</p>
-      <h2>Últimas publicaciones</h2>
+    <div class="intro__cta">
+      <a class="btn btn--primary" routerLink="/">Volver al inicio</a>
+      <a class="btn btn--ghost" href="#recomendados">Ir a recomendados</a>
     </div>
-    <div class="posts__grid">
-      <article class="post" *ngFor="let post of posts">
-        <header>
-          <p class="badge">{{ post.status }}</p>
+  </section>
+
+  <section id="recomendados" class="block">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Recomendados de la semana</p>
+        <h2>Lee esto primero</h2>
+        <p class="section-sub">Solo artículos de salud de la mujer y sexualidad. Nada de postparto o prenatal aquí.</p>
+      </div>
+    </div>
+    <div class="carousel" tabindex="0">
+      <a
+        *ngFor="let post of recommendedPosts()"
+        class="card card--featured"
+        [routerLink]="['/blog', post.slug]"
+        [attr.aria-label]="post.title"
+      >
+        <figure class="card__media">
+          <img [src]="post.image" [alt]="post.title" loading="lazy" />
+          <span class="pill">Recomendado</span>
+        </figure>
+        <div class="card__body">
+          <p class="time">{{ post.readTime }} de lectura</p>
           <h3>{{ post.title }}</h3>
           <p class="excerpt">{{ post.excerpt }}</p>
-        </header>
-        <div class="post__meta">
-          <div class="tags">
-            <span class="tag" *ngFor="let tag of post.tags">{{ tag }}</span>
-          </div>
-          <span class="time">{{ post.readTime }} de lectura</span>
         </div>
-      </article>
+      </a>
     </div>
   </section>
 
-  <section class="cta">
-    <div class="cta__content">
-      <h3>¿Quieres agendar una sesión?</h3>
-      <p>Regresa a la página principal para coordinar tu control, profilaxis o asesoría.</p>
+  <section class="block">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Todo el blog</p>
+        <h2>Catálogo tipo streaming</h2>
+        <p class="section-sub">Desplaza lateralmente como en Netflix y entra al que más te llame.</p>
+      </div>
     </div>
-    <div class="cta__actions">
-      <a class="btn btn--primary" routerLink="/">Reservar / Agendar</a>
-      <a class="btn btn--link" href="https://wa.me/" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+    <div class="rail-wrapper">
+      <button
+        class="rail-btn rail-btn--left"
+        type="button"
+        *ngIf="railState['all']?.canPrev"
+        (click)="scrollRail('all', -1)"
+        aria-label="Anterior"
+      >
+        ‹
+      </button>
+      <div
+        class="rail"
+        #railRef
+        data-rail="all"
+        (scroll)="onRailScroll('all', $event)"
+      >
+      <a
+        *ngFor="let post of posts"
+        class="tile"
+        [routerLink]="['/blog', post.slug]"
+        [attr.aria-label]="post.title"
+      >
+        <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
+        <div class="tile__overlay">
+          <div>
+            <h3>{{ post.title }}</h3>
+            <p class="time">{{ post.readTime }}</p>
+          </div>
+          <span class="tag tag--ghost" [ngClass]="'tag--' + post.category">
+            {{ categoryLabel(post.category) }}
+          </span>
+        </div>
+      </a>
+      <a class="tile tile--more" routerLink="/blog" aria-label="Ver más publicaciones">
+        <div class="tile__more">
+          <span class="more-plus">+</span>
+          <p>Ver más publicaciones</p>
+        </div>
+      </a>
+      </div>
+      <button
+        class="rail-btn rail-btn--right"
+        type="button"
+        *ngIf="railState['all']?.canNext"
+        (click)="scrollRail('all', 1)"
+        aria-label="Siguiente"
+      >
+        ›
+      </button>
     </div>
   </section>
+
+  <section
+    *ngFor="let category of categoriesWithPosts()"
+    class="block block--category"
+    [attr.data-category]="category.key"
+    [id]="category.key"
+  >
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">{{ category.title }}</p>
+        <h3>Catálogo {{ category.title }}</h3>
+        <p class="section-sub">{{ category.description }}</p>
+      </div>
+    </div>
+    <div class="rail-wrapper">
+      <button
+        class="rail-btn rail-btn--left"
+        type="button"
+        *ngIf="railState[category.key]?.canPrev"
+        (click)="scrollRail(category.key, -1)"
+        [attr.aria-label]="'Anterior ' + category.title"
+      >
+        ‹
+      </button>
+      <div
+        class="rail rail--category"
+        #railRef
+        [attr.data-rail]="category.key"
+        (scroll)="onRailScroll(category.key, $event)"
+      >
+      <a
+        *ngFor="let post of category.posts"
+        class="tile tile--category"
+        [routerLink]="['/blog', post.slug]"
+        [attr.aria-label]="post.title"
+      >
+        <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
+        <div class="tile__overlay">
+          <div>
+            <h3>{{ post.title }}</h3>
+            <p class="time">{{ post.readTime }}</p>
+          </div>
+          <span class="tag tag--ghost" [ngClass]="'tag--' + post.category">
+            {{ categoryLabel(post.category) }}
+          </span>
+        </div>
+      </a>
+      <a
+        class="tile tile--more"
+        routerLink="/blog"
+        [attr.aria-label]="'Ver más de ' + category.title"
+      >
+        <div class="tile__more">
+          <span class="more-plus">+</span>
+          <p>Ver más de {{ category.title }}</p>
+        </div>
+      </a>
+      </div>
+      <button
+        class="rail-btn rail-btn--right"
+        type="button"
+        *ngIf="railState[category.key]?.canNext"
+        (click)="scrollRail(category.key, 1)"
+        [attr.aria-label]="'Siguiente ' + category.title"
+      >
+        ›
+      </button>
+    </div>
+  </section>
+
 </main>
+<app-footer></app-footer>

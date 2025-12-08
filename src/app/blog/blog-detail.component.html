@@ -1,0 +1,30 @@
+<main class="detail-shell" *ngIf="post; else notFound">
+  <nav class="detail-nav">
+    <a class="back" routerLink="/blog">← Volver al blog</a>
+    <span class="badge">{{ categoryLabel(post.category) }}</span>
+  </nav>
+
+  <header class="hero">
+    <div class="hero__text">
+      <p class="eyebrow">{{ post.readTime }} de lectura</p>
+      <h1>{{ post.title }}</h1>
+      <p class="excerpt">{{ post.excerpt }}</p>
+    </div>
+      <figure class="hero__media">
+        <img [src]="post.image" [alt]="post.title" loading="lazy" />
+      </figure>
+  </header>
+
+  <article class="content">
+    <p *ngFor="let paragraph of post.content">{{ paragraph }}</p>
+  </article>
+</main>
+
+<ng-template #notFound>
+  <main class="detail-shell detail-shell--empty">
+    <p>Publicación no encontrada.</p>
+    <a class="back" routerLink="/blog">Volver al blog</a>
+  </main>
+</ng-template>
+
+<app-footer></app-footer>
