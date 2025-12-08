@@ -64,6 +64,37 @@
   color: #a02069;
 }
 
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-start;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: #ffe8f3;
+  color: #7c1b53;
+  font-weight: 800;
+  border: 1px solid rgba(207, 63, 135, 0.2);
+}
+
+.pill--date {
+  background: #eef2ff;
+  color: #243b8a;
+  border-color: rgba(36, 59, 138, 0.18);
+}
+
+.pill--recent {
+  background: #e9fff5;
+  color: #1b6b4d;
+  border-color: rgba(27, 107, 77, 0.2);
+}
+
 .hero__text .excerpt {
   margin: 0;
   color: #412c36;

@@ -213,6 +213,7 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  margin: 0;
 }
 
 .card__media img,
@@ -223,19 +224,39 @@
   display: block;
 }
 
-.tile__media {
-  position: relative;
+.card__media--bg {
+  width: 100%;
+  display: block;
   aspect-ratio: 16 / 10;
-  overflow: hidden;
+  min-height: 220px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  background-color: #f7f2f6;
+}
+
+.tile__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
 }
 
 .card__body {
   padding: 0.9rem 1rem 1.1rem;
   display: grid;
   gap: 0.35rem;
+}
+
+.card__meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
 }
 
 .card__body h3 {
@@ -283,10 +304,10 @@
 }
 
 .tile {
-  min-height: 240px;
-  display: grid;
-  grid-template-rows: 1fr;
+  display: block;
   position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
 }
 
 .tile__overlay {
@@ -296,7 +317,15 @@
   background: linear-gradient(180deg, rgba(18, 7, 14, 0.08) 0%, rgba(18, 7, 14, 0.75) 100%);
   display: grid;
   align-content: space-between;
+  gap: 0.45rem;
   color: #fff;
+  z-index: 1;
+}
+
+.tile__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
 
 .tile__overlay h3 {
@@ -341,6 +370,32 @@
 .carousel::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.12);
   border-radius: 999px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  color: #3f2a36;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.status-chip--recent {
+  background: #e9fff5;
+  color: #1b6b4d;
+  border-color: rgba(27, 107, 77, 0.2);
+}
+
+.status-chip--read {
+  background: #f3ecff;
+  color: #4b2f73;
+  border-color: rgba(75, 47, 115, 0.2);
 }
 
 @media (max-width: 900px) {

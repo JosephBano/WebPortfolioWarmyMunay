@@ -1,8 +1,8 @@
-import { AfterViewInit, Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AfterViewInit, Component, ElementRef, Inject, OnInit, PLATFORM_ID, QueryList, ViewChildren } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BLOG_CATEGORIES, BLOG_POSTS } from './blog.data';
-import { BlogCategory, BlogCategoryBlock, BlogPost } from './blog.model';
+import { BlogCategory, BlogCategoryBlock, BlogPost, isRecentlyPublished, slugFromTitle } from './blog.model';
 import { FooterComponent } from '../shared/footer/footer.component';
 
 interface CategoryView {
@@ -19,11 +19,23 @@ interface CategoryView {
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.scss'
 })
-export class BlogComponent implements AfterViewInit {
+export class BlogComponent implements OnInit, AfterViewInit {
   @ViewChildren('railRef') rails!: QueryList<ElementRef<HTMLElement>>;
   posts: BlogPost[] = BLOG_POSTS;
   categories: BlogCategoryBlock[] = BLOG_CATEGORIES;
   railState: Record<string, { canPrev: boolean; canNext: boolean }> = {};
+  readMap: Record<string, boolean> = {};
+  private isBrowser = false;
+
+  constructor(@Inject(PLATFORM_ID) platformId: Object) {
+    this.isBrowser = isPlatformBrowser(platformId);
+  }
+
+  ngOnInit(): void {
+    if (this.isBrowser) {
+      this.readMap = this.readStatusFromCookies();
+    }
+  }
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -34,9 +46,7 @@ export class BlogComponent implements AfterViewInit {
   recommendedPosts(): BlogPost[] {
     return this.posts.filter(
       (post) =>
-        post.featured &&
-        post.category !== 'cuidados-prenatales' &&
-        post.category !== 'cuidados-postparto'
+        post.featured
     );
   }
 
@@ -45,10 +55,23 @@ export class BlogComponent implements AfterViewInit {
     return match ? match.title : 'Blog';
   }
 
+  slugFor(post: BlogPost): string {
+    return slugFromTitle(post.title);
+  }
+
+  isRead(post: BlogPost): boolean {
+    return !!this.readMap[this.slugFor(post)];
+  }
+
+  isRecent(post: BlogPost): boolean {
+    return isRecentlyPublished(post.publishedAt);
+  }
+
   categoriesWithPosts(): CategoryView[] {
     const grouped = this.posts.reduce<Record<string, BlogPost[]>>((acc, post) => {
-      const key = post.category;
-      acc[key] = acc[key] ? [...acc[key], post] : [post];
+      post.categories.forEach((key) => {
+        acc[key] = acc[key] ? [...acc[key], post] : [post];
+      });
       return acc;
     }, {});
 
@@ -67,6 +90,10 @@ export class BlogComponent implements AfterViewInit {
     return key
       .replace(/[-_]/g, ' ')
       .replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  primaryCategory(post: BlogPost): BlogCategory | undefined {
+    return post.categories[0];
   }
 
   onRailScroll(key: string, event: Event): void {
@@ -96,5 +123,20 @@ export class BlogComponent implements AfterViewInit {
       canPrev: scrollLeft > tolerance,
       canNext: scrollLeft + clientWidth < scrollWidth - tolerance
     };
+  }
+
+  private readStatusFromCookies(): Record<string, boolean> {
+    const result: Record<string, boolean> = {};
+    const cookies = (document.cookie || '').split(';');
+    cookies.forEach((raw) => {
+      const [name, value] = raw.split('=').map((part) => part.trim());
+      if (name?.startsWith('blog_read_') && value === 'read') {
+        const slug = name.replace('blog_read_', '');
+        if (slug) {
+          result[slug] = true;
+        }
+      }
+    });
+    return result;
   }
 }

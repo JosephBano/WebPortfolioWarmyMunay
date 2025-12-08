@@ -1,18 +1,21 @@
 export type BlogCategory =
-  | 'salud-mujer'
-  | 'salud-sexual'
-  | 'cuidados-prenatales'
-  | 'cuidados-postparto'
-  | 'salud-mujer-mayor';
+  | 'salud-sexual-reproductiva'
+  | 'embarazo-prenatal'
+  | 'postparto-lactancia'
+  | 'ginecologia-preventiva'
+  | 'menopausia-climaterio'
+  | 'ecografia-diagnostica'
+  | 'bienestar-integral-mujer'
+  | 'historias-y-reflexiones';
 
 export interface BlogPost {
   title: string;
   excerpt: string;
-  slug: string;
   image: string;
-  category: BlogCategory;
+  categories: BlogCategory[];
   readTime: string;
   featured?: boolean;
+  publishedAt: string; // ISO date
   content: string[];
 }
 
@@ -20,4 +23,23 @@ export interface BlogCategoryBlock {
   key: BlogCategory;
   title: string;
   description: string;
+}
+
+export const RECENT_POST_DAYS = 14;
+
+export function slugFromTitle(title: string): string {
+  return title
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)+/g, '')
+    .replace(/-{2,}/g, '-');
+}
+
+export function isRecentlyPublished(date: string, windowInDays: number = RECENT_POST_DAYS): boolean {
+  const published = new Date(date);
+  if (Number.isNaN(published.getTime())) return false;
+  const diffDays = (Date.now() - published.getTime()) / (1000 * 60 * 60 * 24);
+  return diffDays <= windowInDays;
 }

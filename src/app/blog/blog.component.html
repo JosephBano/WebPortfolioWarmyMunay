@@ -33,15 +33,22 @@
       <a
         *ngFor="let post of recommendedPosts()"
         class="card card--featured"
-        [routerLink]="['/blog', post.slug]"
+        [routerLink]="['/blog', slugFor(post)]"
         [attr.aria-label]="post.title"
       >
-        <figure class="card__media">
-          <img [src]="post.image" [alt]="post.title" loading="lazy" />
+        <figure
+          class="card__media card__media--bg"
+          [style.backgroundImage]="'url(' + post.image + ')'"
+          aria-hidden="true"
+        >
           <span class="pill">Recomendado</span>
         </figure>
         <div class="card__body">
-          <p class="time">{{ post.readTime }} de lectura</p>
+          <div class="card__meta-row">
+            <p class="time">{{ post.readTime }} de lectura</p>
+            <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
+            <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
+          </div>
           <h3>{{ post.title }}</h3>
           <p class="excerpt">{{ post.excerpt }}</p>
         </div>
@@ -52,9 +59,8 @@
   <section class="block">
     <div class="section-header">
       <div>
-        <p class="eyebrow">Todo el blog</p>
-        <h2>Catálogo tipo streaming</h2>
-        <p class="section-sub">Desplaza lateralmente como en Netflix y entra al que más te llame.</p>
+        <h2>Todo el contenido</h2>
+        <p class="section-sub">Desplaza lateralmente y disfruta el el contenido que más te guste.</p>
       </div>
     </div>
     <div class="rail-wrapper">
@@ -76,17 +82,21 @@
       <a
         *ngFor="let post of posts"
         class="tile"
-        [routerLink]="['/blog', post.slug]"
+        [routerLink]="['/blog', slugFor(post)]"
         [attr.aria-label]="post.title"
       >
         <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
         <div class="tile__overlay">
+          <div class="tile__badges" *ngIf="isRecent(post) || isRead(post)">
+            <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
+            <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
+          </div>
           <div>
             <h3>{{ post.title }}</h3>
             <p class="time">{{ post.readTime }}</p>
           </div>
-          <span class="tag tag--ghost" [ngClass]="'tag--' + post.category">
-            {{ categoryLabel(post.category) }}
+          <span class="tag tag--ghost" [ngClass]="'tag--' + primaryCategory(post)">
+            {{ categoryLabel(primaryCategory(post)!) }}
           </span>
         </div>
       </a>
@@ -138,33 +148,25 @@
         [attr.data-rail]="category.key"
         (scroll)="onRailScroll(category.key, $event)"
       >
-      <a
-        *ngFor="let post of category.posts"
-        class="tile tile--category"
-        [routerLink]="['/blog', post.slug]"
-        [attr.aria-label]="post.title"
-      >
-        <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
-        <div class="tile__overlay">
-          <div>
-            <h3>{{ post.title }}</h3>
-            <p class="time">{{ post.readTime }}</p>
+      <ng-container *ngFor="let post of category.posts">
+        <a
+          class="tile tile--category"
+          [routerLink]="['/blog', slugFor(post)]"
+          [attr.aria-label]="post.title"
+        >
+          <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
+          <div class="tile__overlay">
+            <div class="tile__badges" *ngIf="isRecent(post) || isRead(post)">
+              <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
+              <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
+            </div>
+            <div>
+              <h3>{{ post.title }}</h3>
+              <p class="time">{{ post.readTime }}</p>
+            </div>
           </div>
-          <span class="tag tag--ghost" [ngClass]="'tag--' + post.category">
-            {{ categoryLabel(post.category) }}
-          </span>
-        </div>
-      </a>
-      <a
-        class="tile tile--more"
-        routerLink="/blog"
-        [attr.aria-label]="'Ver más de ' + category.title"
-      >
-        <div class="tile__more">
-          <span class="more-plus">+</span>
-          <p>Ver más de {{ category.title }}</p>
-        </div>
-      </a>
+        </a>
+      </ng-container>
       </div>
       <button
         class="rail-btn rail-btn--right"
