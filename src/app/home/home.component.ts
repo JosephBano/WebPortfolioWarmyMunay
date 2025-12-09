@@ -23,6 +23,7 @@ interface Testimonial {
   name: string;
   role: string;
   message: string;
+  testimonialImg: string;
 }
 
 interface Slide {
@@ -86,7 +87,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       ctaContact: { text: 'Contacto', link: '#contacto' },
       ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-3',
-      bgImage: '/Slide1img.jpg'
+      bgImage: '/home-header/Slide1img.jpg'
     },
     {
       id: 2,
@@ -97,7 +98,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       ctaContact: { text: 'Contacto', link: '#contacto' },
       ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-2',
-      bgImage: '/Slide2img.jpg'
+      bgImage: '/home-header/Slide2img.jpg'
     },
     {
       id: 3,
@@ -108,7 +109,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       ctaContact: { text: 'Contacto', link: '#contacto' },
       ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-1',
-      bgImage: '/Slide3img.jpg'
+      bgImage: '/home-header/Slide3img.jpg'
     },
   ];
 
@@ -116,37 +117,37 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       title: 'Control prenatal a domicilio',
       description: 'Visitas en casa con seguimiento cercano y humano para que te sientas acompañada.',
-      image: 'kitimg.png',
+      image: 'home-services/kitimg.png',
       icon: 'prenatal-home'
     },
     {
       title: 'Profilaxis prenatal',
       description: 'Ejercicios y educación amable para preparar tu cuerpo y mente para el parto.',
-      image: 'ecografia.jpg',
+      image: 'home-services/ecografia.jpg',
       icon: 'profilaxis'
     },
     {
       title: 'Asesoría en lactancia',
       description: 'Guía práctica y apoyo emocional para un inicio de lactancia tranquilo.',
-      image: 'prenatal.jpg',
+      image: 'home-services/prenatal.jpg',
       icon: 'lactancia'
     },
     {
       title: 'Control postparto a domicilio',
       description: 'Chequeos integrales para mamá y bebé con un trato respetuoso y cálido.',
-      image: 'postpartoimg.jpg',
+      image: 'home-services/postpartoimg.jpg',
       icon: 'postparto'
     },
     {
       title: 'Planificación familiar y salud sexual',
       description: 'Consejería clara y confidencial para elegir lo que mejor se adapte a ti.',
-      image: 'womens.jpg',
+      image: 'home-services/womens.jpg',
       icon: 'planificacion'
     },
     {
       title: 'Profilaxis prenatal (refuerzo)',
       description: 'Sesiones de respiración, movilidad y calma para que llegues al parto con confianza.',
-      image: 'pregnantExc.png',
+      image: 'home-services/pregnantExc.png',
       icon: 'refuerzo'
     }
   ];
@@ -203,16 +204,19 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       name: 'Mariana y bebé Sofía',
       role: 'Control prenatal + lactancia',
+      testimonialImg: 'home-general/testimonial1.jpg',
       message: 'Con Darla me sentí tranquila en cada visita. Me enseñó a respirar y a confiar en mi cuerpo.'
     },
     {
       name: 'Lucía P.',
       role: 'Acompañamiento Premium',
+      testimonialImg: 'home-general/testimonial2.jpg',
       message: 'Nunca me sentí sola en el embarazo. Sus sesiones y mensajes entre citas marcaron la diferencia.'
     },
     {
       name: 'Familia Ríos',
       role: 'Planificación familiar',
+      testimonialImg: 'home-general/testimonial3.jpg',
       message: 'Explicaciones claras y sin juicios. Ahora tenemos un plan que se ajusta a nuestra vida.'
     }
   ];

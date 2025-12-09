@@ -260,7 +260,7 @@
   // Left half - BgSlide.jpg (image only; keep mask to blend)
   &::before {
     left: 0;
-    background-image: url('/BgSlide.jpg');
+    background-image: url('/backgrounds/BgSlide.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center right;
@@ -272,7 +272,7 @@
   // Right half - Slide1img.jpg (image only; keep mask to blend)
   &::after {
     right: 0;
-    background-image: var(--hero-slide-image, url('/Slide1img.jpg'));
+    background-image: var(--hero-slide-image, url('/home-header/Slide1img.jpg'));
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center left;
@@ -522,7 +522,7 @@
 .who__body {
   background:
     linear-gradient(135deg, rgba(255, 250, 247, 0.4)),
-    url('/bg_whov2.jpg');
+    url('/backgrounds/bg_whov2.jpg');
   background-size: cover;
   background-position: center;
   border: 1px solid #efe3eb;
@@ -958,7 +958,7 @@
   content: '';
   position: absolute;
   inset: -12%;
-  background-image: url('/BgSlide.jpg');
+  background-image: url('/backgrounds/BgSlide.jpg');
   background-size: cover;
   background-position: center;
   filter: blur(3px);
