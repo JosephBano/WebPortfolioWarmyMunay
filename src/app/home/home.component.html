@@ -1,6 +1,6 @@
 ﻿<main class="page">
   <header class="hero slide-1" id="inicio"
-    [style.--hero-slide-image]="'url(' + (slides[currentSlide].bgImage || '/home-header/Slide1img.jpg') + ')'">
+    [style.--hero-slide-image]="'url(' + (slides[currentSlide].bgImage || '/home-header/Slide1img.webp') + ')'">
     <div class="hero-gradient" aria-hidden="true"></div>
     <div class="carousel-container">
       <ng-container *ngFor="let slide of slides; let i = index">
@@ -15,7 +15,7 @@
             <div class="hero__actions">
               <a class="btn btn--primary" [href]="slide.ctaContact.link">{{ slide.ctaContact.text }}</a>
               <a class="btn btn--ghost btn--whatsapp" [href]="slide.ctaWhatsapp.link" target="_blank" rel="noopener">
-                <img src="shared/logowpp.png" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
+                <img src="shared/logowpp.webp" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
                 <span>{{ slide.ctaWhatsapp.text }}</span>
               </a>
             </div>
@@ -81,7 +81,7 @@
 
       <div class="who__photo">
         <div class="who__photo-frame">
-          <img src="home-general/who.JPEG" alt="Presentacion de Darla" width="2033" height="3843" loading="lazy" decoding="async" />
+          <img src="home-general/who.webp" alt="Presentacion de Darla" width="2033" height="3843" loading="lazy" decoding="async" />
         </div>
       </div>
     </div>
@@ -228,7 +228,7 @@
           </button>
           <a class="btn btn--ghost" [href]="'tel:+' + contactDetails.phoneValue">Llamar {{ contactDetails.phoneDisplay }}</a>
           <a class="btn btn--whatsapp btn--primary" [href]="contactDetails.whatsappLink" target="_blank" rel="noopener">
-            <img src="shared/logowpp.png" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
+            <img src="shared/logowpp.webp" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
             <span>WhatsApp</span>
           </a>
         </div>
@@ -278,6 +278,7 @@
 
   <app-footer></app-footer>
 </main>
+
 
 
 

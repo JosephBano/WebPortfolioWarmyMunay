@@ -10,7 +10,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Cómo entender tu ciclo menstrual sin confusiones',
     excerpt:
       'Aprende a identificar tus fases, síntomas normales y señales que pueden indicar un desbalance hormonal.',
-    image: 'blog-post/post1.jpg',
+    image: 'blog-post/post1.webp',
     categories: ['salud-sexual-reproductiva'],
     publishedAt: '2025-12-09',
     featured: true,
@@ -24,7 +24,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Métodos anticonceptivos modernos: cómo elegir uno para ti',
     excerpt:
       'Ventajas, desventajas y puntos clave para seleccionar un método seguro y compatible con tu estilo de vida.',
-    image: 'blog-post/post2.jpg',
+    image: 'blog-post/post2.webp',
     categories: ['salud-sexual-reproductiva'],
     publishedAt: '2025-12-09',
     content: [
@@ -37,7 +37,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'ITS más frecuentes en mujeres: síntomas y prevención',
     excerpt:
       'Conoce las infecciones más comunes, cómo detectarlas a tiempo y cuáles son prevenibles con vacunas.',
-    image: 'blog-post/post3.jpg',
+    image: 'blog-post/post3.webp',
     categories: ['salud-sexual-reproductiva'],
     publishedAt: '2025-12-08',
     featured: true,
@@ -56,7 +56,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Primer trimestre: qué esperar y cómo prepararte',
     excerpt:
       'Cambios normales, estudios iniciales y hábitos esenciales para comenzar tu embarazo con seguridad.',
-    image: 'blog-post/post4.jpg',
+    image: 'blog-post/post4.webp',
     categories: ['embarazo-prenatal'],
     publishedAt: '2025-12-08',
     content: [
@@ -69,7 +69,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Signos de alarma durante el embarazo: cuándo consultar',
     excerpt:
       'Reconoce los síntomas que requieren atención inmediata para proteger tu bienestar y el de tu bebé.',
-    image: 'blog-post/post5.jpg',
+    image: 'blog-post/post5.webp',
     categories: ['embarazo-prenatal'],
     publishedAt: '2025-12-08',
     content: [
@@ -82,7 +82,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Nutrición segura durante el embarazo: qué priorizar',
     excerpt:
       'Alimentos recomendados, riesgos comunes y cómo mantener una nutrición equilibrada para ti y tu bebé.',
-    image: 'blog-post/post6.jpg',
+    image: 'blog-post/post6.webp',
     categories: ['embarazo-prenatal'],
     publishedAt: '2025-12-08',
     content: [
@@ -100,7 +100,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Primeras semanas de lactancia: lo que nadie te explica',
     excerpt:
       'Agarre correcto, mitos comunes y cómo evitar dolor en los pezones desde el inicio.',
-    image: 'blog-post/post7.jpg',
+    image: 'blog-post/post7.webp',
     categories: ['postparto-lactancia'],
     publishedAt: '2025-12-08',
     content: [
@@ -113,7 +113,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Recuperación física del posparto: pasos realistas',
     excerpt:
       'Cambios esperados, señales de alerta y cómo apoyar a tu piso pélvico durante las primeras semanas.',
-    image: 'blog-post/post8.jpg',
+    image: 'blog-post/post8.webp',
     categories: ['postparto-lactancia'],
     publishedAt: '2025-12-08',
     content: [
@@ -126,7 +126,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Salud mental posparto: comprender las emociones',
     excerpt:
       'Diferencia entre tristeza posparto, ansiedad y depresión posparto, y cuándo pedir apoyo.',
-    image: 'blog-post/post9.jpg',
+    image: 'blog-post/post9.webp',
     categories: ['postparto-lactancia'],
     publishedAt: '2025-12-08',
     content: [
@@ -143,7 +143,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Papanicolaou y VPH: por qué son esenciales en tu prevención',
     excerpt:
       'Frecuencia recomendada, cómo se realiza y qué significan los resultados para tu salud.',
-    image: 'blog-post/post10.jpg',
+    image: 'blog-post/post10.webp',
     categories: ['ginecologia-preventiva'],
     publishedAt: '2025-12-08',
     featured: true,
@@ -157,7 +157,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Flujo vaginal: lo normal, lo que no y cuándo consultar',
     excerpt:
       'Aprende a identificar variaciones normales según tu ciclo y señales que pueden indicar infección.',
-    image: 'blog-post/post11.jpg',
+    image: 'blog-post/post11.webp',
     categories: ['ginecologia-preventiva'],
     publishedAt: '2025-12-08',
     content: [
@@ -170,7 +170,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Autoexploración mamaria: cómo hacerla correctamente',
     excerpt:
       'Guía paso a paso para conocer tus mamas y detectar cambios importantes a tiempo.',
-    image: 'blog-post/post12.jpg',
+    image: 'blog-post/post12.webp',
     categories: ['ginecologia-preventiva'],
     publishedAt: '2025-12-08',
     content: [
@@ -188,7 +188,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Perimenopausia: primeros signos y cómo manejarlos',
     excerpt:
       'Entiende esta transición hormonal y adopta estrategias que disminuyen molestias como sofocos y cambios de ánimo.',
-    image: 'blog-post/post13.jpg',
+    image: 'blog-post/post13.webp',
     categories: ['menopausia-climaterio'],
     publishedAt: '2025-12-08',
     content: [
@@ -201,7 +201,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Cambios en la sexualidad durante la menopausia',
     excerpt:
       'Sequedad vaginal, deseo fluctuante y cómo mantener una vida sexual plena y cómoda.',
-    image: 'blog-post/post14.jpg',
+    image: 'blog-post/post14.webp',
     categories: ['menopausia-climaterio'],
     publishedAt: '2025-12-08',
     content: [
@@ -214,7 +214,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Salud ósea después de los 45: prevención de osteoporosis',
     excerpt:
       'Ejercicio, nutrición y estrategias médicas para proteger tus huesos en esta etapa.',
-    image: 'blog-post/post15.jpg',
+    image: 'blog-post/post15.webp',
     categories: ['menopausia-climaterio'],
     publishedAt: '2025-12-08',
     content: [
@@ -232,7 +232,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Cómo mejorar tu energía diaria sin recurrir a estimulantes',
     excerpt:
       'Estrategias sostenibles para equilibrar sueño, alimentación y salud emocional.',
-    image: 'blog-post/post16.jpg',
+    image: 'blog-post/post16.webp',
     categories: ['bienestar-integral-mujer'],
     publishedAt: '2025-12-08',
     content: [
@@ -245,7 +245,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Salud emocional femenina: cuándo pedir ayuda',
     excerpt:
       'Ansiedad, estrés y señales de que tu bienestar mental necesita acompañamiento profesional.',
-    image: 'blog-post/post17.jpg',
+    image: 'blog-post/post17.webp',
     categories: ['bienestar-integral-mujer'],
     publishedAt: '2025-12-08',
     content: [
@@ -258,7 +258,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Autocuidado realista: pequeñas acciones que generan impacto',
     excerpt:
       'Una guía práctica para cuidar tu cuerpo y mente sin requerir grandes cambios.',
-    image: 'blog-post/post18.jpg',
+    image: 'blog-post/post18.webp',
     categories: ['bienestar-integral-mujer'],
     publishedAt: '2025-12-08',
     content: [
@@ -276,7 +276,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Cuando una paciente encuentra su voz: una historia real',
     excerpt:
       'Un acompañamiento que transformó el miedo en decisión informada.',
-    image: 'blog-post/post19.jpg',
+    image: 'blog-post/post19.webp',
     categories: ['historias-y-reflexiones'],
     publishedAt: '2025-12-08',
     content: [
@@ -289,7 +289,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'El cuerpo que cambia: reflexión sobre las etapas femeninas',
     excerpt:
       'Cómo cada ciclo de la vida trae fortalezas, aprendizajes y reencuentros.',
-    image: 'blog-post/post20.jpg',
+    image: 'blog-post/post20.webp',
     categories: ['historias-y-reflexiones'],
     publishedAt: '2025-12-08',
     content: [
@@ -302,7 +302,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Ser mujer en el consultorio: lo que aprendí acompañando vidas',
     excerpt:
       'Lecciones humanas detrás de cada encuentro clínico.',
-    image: 'blog-post/post21.jpg',
+    image: 'blog-post/post21.webp',
     categories: ['historias-y-reflexiones'],
     publishedAt: '2025-12-08',
     content: [

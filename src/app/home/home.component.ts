@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
+﻿import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { trigger, transition, style, animate } from '@angular/animations';
@@ -87,7 +87,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       ctaContact: { text: 'Contacto', link: '#contacto' },
       ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-3',
-      bgImage: '/home-header/Slide1img.jpg'
+      bgImage: '/home-header/Slide1img.webp'
     },
     {
       id: 2,
@@ -98,7 +98,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       ctaContact: { text: 'Contacto', link: '#contacto' },
       ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-2',
-      bgImage: '/home-header/Slide2img.jpg'
+      bgImage: '/home-header/Slide2img.webp'
     },
     {
       id: 3,
@@ -109,7 +109,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       ctaContact: { text: 'Contacto', link: '#contacto' },
       ctaWhatsapp: { text: 'WhatsApp', link: this.contactDetails.whatsappLink },
       imageEffect: 'effect-1',
-      bgImage: '/home-header/Slide3img.jpg'
+      bgImage: '/home-header/Slide3img.webp'
     },
   ];
 
@@ -117,37 +117,37 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       title: 'Control prenatal a domicilio',
       description: 'Visitas en casa con seguimiento cercano y humano para que te sientas acompañada.',
-      image: 'home-services/kitimg.png',
+      image: 'home-services/kitimg.webp',
       icon: 'prenatal-home'
     },
     {
       title: 'Profilaxis prenatal',
       description: 'Ejercicios y educación amable para preparar tu cuerpo y mente para el parto.',
-      image: 'home-services/ecografia.jpg',
+      image: 'home-services/ecografia.webp',
       icon: 'profilaxis'
     },
     {
       title: 'Asesoría en lactancia',
       description: 'Guía práctica y apoyo emocional para un inicio de lactancia tranquilo.',
-      image: 'home-services/prenatal.jpg',
+      image: 'home-services/prenatal.webp',
       icon: 'lactancia'
     },
     {
       title: 'Control postparto a domicilio',
       description: 'Chequeos integrales para mamá y bebé con un trato respetuoso y cálido.',
-      image: 'home-services/postpartoimg.jpg',
+      image: 'home-services/postpartoimg.webp',
       icon: 'postparto'
     },
     {
       title: 'Planificación familiar y salud sexual',
       description: 'Consejería clara y confidencial para elegir lo que mejor se adapte a ti.',
-      image: 'home-services/womens.jpg',
+      image: 'home-services/womens.webp',
       icon: 'planificacion'
     },
     {
       title: 'Profilaxis prenatal (refuerzo)',
       description: 'Sesiones de respiración, movilidad y calma para que llegues al parto con confianza.',
-      image: 'home-services/pregnantExc.png',
+      image: 'home-services/pregnantExc.webp',
       icon: 'refuerzo'
     }
   ];
@@ -204,19 +204,19 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       name: 'Mariana y bebé Sofía',
       role: 'Control prenatal + lactancia',
-      testimonialImg: 'home-general/testimonial1.jpg',
+      testimonialImg: 'home-general/testimonial1.webp',
       message: 'Con Darla me sentí tranquila en cada visita. Me enseñó a respirar y a confiar en mi cuerpo.'
     },
     {
       name: 'Lucía P.',
       role: 'Acompañamiento Premium',
-      testimonialImg: 'home-general/testimonial2.jpg',
+      testimonialImg: 'home-general/testimonial2.webp',
       message: 'Nunca me sentí sola en el embarazo. Sus sesiones y mensajes entre citas marcaron la diferencia.'
     },
     {
       name: 'Familia Ríos',
       role: 'Planificación familiar',
-      testimonialImg: 'home-general/testimonial3.jpg',
+      testimonialImg: 'home-general/testimonial3.webp',
       message: 'Explicaciones claras y sin juicios. Ahora tenemos un plan que se ajusta a nuestra vida.'
     }
   ];
@@ -415,7 +415,3 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     setTimeout(() => window.scrollTo({ top: 0, left: 0 }), 0);
   }
 }
-
-
-
-

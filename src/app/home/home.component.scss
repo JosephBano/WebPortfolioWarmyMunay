@@ -1,4 +1,4 @@
-.page {
+﻿.page {
   min-height: 100vh;
   width: 100%;
   background: linear-gradient(180deg, #fffaf7 0%, #fff 32%, #fff6ef 100%);
@@ -257,10 +257,10 @@
     background-position: center;
   }
 
-  // Left half - BgSlide.jpg (image only; keep mask to blend)
+// Left half - BgSlide.webp (image only; keep mask to blend)
   &::before {
     left: 0;
-    background-image: url('/backgrounds/BgSlide.jpg');
+    background-image: url('/backgrounds/BgSlide.webp');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center right;
@@ -269,10 +269,10 @@
     -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
   }
 
-  // Right half - Slide1img.jpg (image only; keep mask to blend)
+  // Right half - Slide1img.webp (image only; keep mask to blend)
   &::after {
     right: 0;
-    background-image: var(--hero-slide-image, url('/home-header/Slide1img.jpg'));
+    background-image: var(--hero-slide-image, url('/home-header/Slide1img.webp'));
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center left;
@@ -522,7 +522,7 @@
 .who__body {
   background:
     linear-gradient(135deg, rgba(255, 250, 247, 0.4)),
-    url('/backgrounds/bg_whov2.jpg');
+    url('/backgrounds/bg_whov2.webp');
   background-size: cover;
   background-position: center;
   border: 1px solid #efe3eb;
@@ -958,7 +958,7 @@
   content: '';
   position: absolute;
   inset: -12%;
-  background-image: url('/backgrounds/BgSlide.jpg');
+  background-image: url('/backgrounds/BgSlide.webp');
   background-size: cover;
   background-position: center;
   filter: blur(3px);
@@ -1180,3 +1180,4 @@
     flex-direction: column;
   }
 }
+
