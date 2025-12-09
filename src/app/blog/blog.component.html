@@ -45,7 +45,7 @@
         </figure>
         <div class="card__body">
           <div class="card__meta-row">
-            <p class="time">{{ post.readTime }} de lectura</p>
+            <p class="time">{{ readTime(post) }} de lectura</p>
             <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
             <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
           </div>
@@ -93,7 +93,7 @@
           </div>
           <div>
             <h3>{{ post.title }}</h3>
-            <p class="time">{{ post.readTime }}</p>
+            <p class="time">{{ readTime(post) }}</p>
           </div>
           <span class="tag tag--ghost" [ngClass]="'tag--' + primaryCategory(post)">
             {{ categoryLabel(primaryCategory(post)!) }}
@@ -128,7 +128,7 @@
     <div class="section-header">
       <div>
         <p class="eyebrow">{{ category.title }}</p>
-        <h3>Catálogo {{ category.title }}</h3>
+        <h3>{{ category.title }}</h3>
         <p class="section-sub">{{ category.description }}</p>
       </div>
     </div>
@@ -162,7 +162,7 @@
             </div>
             <div>
               <h3>{{ post.title }}</h3>
-              <p class="time">{{ post.readTime }}</p>
+              <p class="time">{{ readTime(post) }}</p>
             </div>
           </div>
         </a>

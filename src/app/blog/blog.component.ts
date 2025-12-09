@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ElementRef, Inject, OnInit, PLATFORM_ID, Quer
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BLOG_CATEGORIES, BLOG_POSTS } from './blog.data';
-import { BlogCategory, BlogCategoryBlock, BlogPost, isRecentlyPublished, slugFromTitle } from './blog.model';
+import { BlogCategory, BlogCategoryBlock, BlogPost, computeReadTime, isRecentlyPublished, slugFromTitle } from './blog.model';
 import { FooterComponent } from '../shared/footer/footer.component';
 
 interface CategoryView {
@@ -57,6 +57,10 @@ export class BlogComponent implements OnInit, AfterViewInit {
 
   slugFor(post: BlogPost): string {
     return slugFromTitle(post.title);
+  }
+
+  readTime(post: BlogPost): string {
+    return computeReadTime(post.content);
   }
 
   isRead(post: BlogPost): boolean {

@@ -2,7 +2,7 @@ import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BLOG_CATEGORIES, BLOG_POSTS } from './blog.data';
-import { BlogCategory, BlogCategoryBlock, BlogPost, isRecentlyPublished, slugFromTitle } from './blog.model';
+import { BlogCategory, BlogCategoryBlock, BlogPost, computeReadTime, isRecentlyPublished, slugFromTitle } from './blog.model';
 import { FooterComponent } from '../shared/footer/footer.component';
 
 @Component({
@@ -49,6 +49,11 @@ export class BlogDetailComponent implements OnInit {
     if (!date) return '';
     const d = new Date(date);
     return d.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  readTime(post?: BlogPost): string {
+    if (!post) return '';
+    return computeReadTime(post.content);
   }
 
   isRecent(post?: BlogPost): boolean {
