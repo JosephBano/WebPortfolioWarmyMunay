@@ -114,34 +114,28 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
 
   services: ServiceItem[] = [
     {
-      title: 'Control prenatal',
-      description: 'Visitas en casa con seguimiento cercano y humano para que te sientas acompañada.',
+      title: 'Salud sexual y planificación familiar',
+      description: 'Asesoría en anticoncepción, salud sexual segura y toma de decisiones informadas según cada etapa de vida.',
+      image: 'home-services/womens.webp',
+      icon: 'planificacion'
+    },
+    {
+      title: 'Control Prenatal y Postparto Integral',
+      description: 'Acompañamiento seguro y humanizado durante todo el embarazo, con controles periódicos y educación personalizada.',
       image: 'home-services/prenatal.webp',
       icon: 'prenatal-home'
     },
     {
-      title: 'Profilaxis prenatal',
-      description: 'Ejercicios y educación amable para preparar tu cuerpo y mente para el parto.',
+      title: 'Control Ginecológico y Bienestar Íntimo',
+      description: 'Evaluación integral anual, manejo de síntomas, alteraciones menstruales e infecciones vaginales.',
+      image: 'home-services/ginecologia_general.webp',
+      icon: 'prenatal-home'
+    },
+    {
+      title: 'Menopausia y Climaterio',
+      description: 'Acompañamiento físico y emocional en los cambios hormonales, con enfoque de bienestar y prevención.',
       image: 'home-services/ecografia.webp',
       icon: 'profilaxis'
-    },
-    {
-      title: 'Asesoría en lactancia',
-      description: 'Guía práctica y apoyo emocional para un inicio de lactancia tranquilo.',
-      image: 'home-services/prenatal.webp',
-      icon: 'lactancia'
-    },
-    {
-      title: 'Control postparto',
-      description: 'Chequeos integrales para mamá y bebé con un trato respetuoso y cálido.',
-      image: 'home-services/postpartoimg.webp',
-      icon: 'postparto'
-    },
-    {
-      title: 'Planificación familiar y salud sexual',
-      description: 'Consejería clara y confidencial para elegir lo que mejor se adapte a ti.',
-      image: 'home-services/womens.webp',
-      icon: 'planificacion'
     },
   ];
 

@@ -201,7 +201,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Cambios en la sexualidad durante la menopausia',
     excerpt:
       'Sequedad vaginal, deseo fluctuante y cómo mantener una vida sexual plena y cómoda.',
-    image: 'blog-post/post14.webp',
+    image: 'blog-post/menopausia.webp',
     categories: ['menopausia-climaterio'],
     publishedAt: '2025-12-08',
     content: [
