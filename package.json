@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "convert:webp": "node scripts/convert-to-webp.js",
+    "compress:images": "node scripts/compress-images.js",
     "serve:ssr:DPortafolio": "node dist/dportafolio/server/server.mjs"
   },
   "private": true,
