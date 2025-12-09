@@ -14,6 +14,7 @@ export class TopbarComponent implements OnInit, OnDestroy {
     isMenuOpen = false;
     activeSection = 'inicio';
     showFab = false;
+    readonly whatsappLink = `https://wa.me/593961113999?text=${encodeURIComponent('Me gustaria agendar una cita...')}`;
     private isHomeRoute = true;
     private routerEventsSub?: Subscription;
     private readonly sectionIds = [
