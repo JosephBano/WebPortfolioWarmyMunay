@@ -1,0 +1,29 @@
+﻿<header class="topbar">
+    <div class="topbar__container">
+        <div class="topbar__logo">
+            <img src="shared/ginecologia_logo.webp" alt="Warmy Munai" width="30" height="30" loading="eager" decoding="async"/>
+            <a routerLink="/" (click)="closeMenu()">warmy munai</a>
+        </div>
+
+        <button class="hamburger" [class.active]="isMenuOpen" (click)="toggleMenu()" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="topbar__nav" [class.open]="isMenuOpen">
+            <a routerLink="/" fragment="inicio" [class.active]="activeSection === 'inicio'" (click)="navigateTo('inicio', $event)">Inicio</a>
+            <a routerLink="/" fragment="quien-soy" [class.active]="activeSection === 'quien-soy'" (click)="navigateTo('quien-soy', $event)">Quién soy</a>
+            <a routerLink="/" fragment="servicios" [class.active]="activeSection === 'servicios'" (click)="navigateTo('servicios', $event)">Servicios</a>
+            <a routerLink="/" fragment="paquetes" [class.active]="activeSection === 'paquetes'" (click)="navigateTo('paquetes', $event)">Paquetes</a>
+            <a routerLink="/" fragment="contacto" [class.active]="activeSection === 'contacto'" (click)="navigateTo('contacto', $event)">Contacto</a>
+            <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">Blog</a>
+        </nav>
+    </div>
+</header>
+
+<a *ngIf="showFab" class="fab-whatsapp" [href]="whatsappLink" target="_blank" rel="noopener"
+    aria-label="Contactar por WhatsApp">
+    <span class="fab-whatsapp__label">Reserva</span>
+    <img src="shared/logowpp.webp" alt="wpp" width="30" height="30" loading="lazy" decoding="async">
+</a>

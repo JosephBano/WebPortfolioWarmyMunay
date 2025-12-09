@@ -1,0 +1,184 @@
+<main class="blog-shell">
+  <section class="intro">
+    <div class="intro__meta">
+      <p class="eyebrow">Blog + comunidad</p>
+      <h2>Salud femenina con la Obs. Darla Karely Luje Tamayo</h2>
+      <p class="lead">
+        Una guía viva para acompañarte en salud de la mujer, sexualidad segura, embarazo y más. Explora por bloques o
+        sumérgete en los recomendados de hoy.
+      </p>
+      <div class="chips">
+        <span class="chip">Salud de la mujer</span>
+        <span class="chip">Salud sexual</span>
+        <span class="chip">Prenatal</span>
+        <span class="chip">Postparto</span>
+        <span class="chip">Mujer mayor</span>
+      </div>
+    </div>
+    <div class="intro__cta">
+      <a class="btn btn--primary" routerLink="/">Volver al inicio</a>
+      <a class="btn btn--ghost" href="#recomendados">Ir a recomendados</a>
+    </div>
+  </section>
+
+  <section id="recomendados" class="block">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Recomendados de la semana</p>
+        <h2>Lee esto primero</h2>
+        <p class="section-sub">Solo artículos de salud de la mujer y sexualidad. Nada de postparto o prenatal aquí.</p>
+      </div>
+    </div>
+    <div class="carousel" tabindex="0">
+      <a
+        *ngFor="let post of recommendedPosts()"
+        class="card card--featured"
+        [routerLink]="['/blog', slugFor(post)]"
+        [attr.aria-label]="post.title"
+      >
+        <figure
+          class="card__media card__media--bg"
+          [style.backgroundImage]="'url(' + post.image + ')'"
+          aria-hidden="true"
+        >
+          <span class="pill">Recomendado</span>
+        </figure>
+        <div class="card__body">
+          <div class="card__meta-row">
+            <p class="time">{{ readTime(post) }} de lectura</p>
+            <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
+            <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
+          </div>
+          <h3>{{ post.title }}</h3>
+          <p class="excerpt">{{ post.excerpt }}</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-header">
+      <div>
+        <h2>Todo el contenido</h2>
+        <p class="section-sub">Desplaza lateralmente y disfruta el el contenido que más te guste.</p>
+      </div>
+    </div>
+    <div class="rail-wrapper">
+      <button
+        class="rail-btn rail-btn--left"
+        type="button"
+        *ngIf="railState['all']?.canPrev"
+        (click)="scrollRail('all', -1)"
+        aria-label="Anterior"
+      >
+        ‹
+      </button>
+      <div
+        class="rail"
+        #railRef
+        data-rail="all"
+        (scroll)="onRailScroll('all', $event)"
+      >
+      <a
+        *ngFor="let post of posts"
+        class="tile"
+        [routerLink]="['/blog', slugFor(post)]"
+        [attr.aria-label]="post.title"
+      >
+        <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
+        <div class="tile__overlay">
+          <div class="tile__badges" *ngIf="isRecent(post) || isRead(post)">
+            <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
+            <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
+          </div>
+          <div>
+            <h3>{{ post.title }}</h3>
+            <p class="time">{{ readTime(post) }}</p>
+          </div>
+          <span class="tag tag--ghost" [ngClass]="'tag--' + primaryCategory(post)">
+            {{ categoryLabel(primaryCategory(post)!) }}
+          </span>
+        </div>
+      </a>
+      <a class="tile tile--more" routerLink="/blog" aria-label="Ver más publicaciones">
+        <div class="tile__more">
+          <span class="more-plus">+</span>
+          <p>Ver más publicaciones</p>
+        </div>
+      </a>
+      </div>
+      <button
+        class="rail-btn rail-btn--right"
+        type="button"
+        *ngIf="railState['all']?.canNext"
+        (click)="scrollRail('all', 1)"
+        aria-label="Siguiente"
+      >
+        ›
+      </button>
+    </div>
+  </section>
+
+  <section
+    *ngFor="let category of categoriesWithPosts()"
+    class="block block--category"
+    [attr.data-category]="category.key"
+    [id]="category.key"
+  >
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">{{ category.title }}</p>
+        <h3>{{ category.title }}</h3>
+        <p class="section-sub">{{ category.description }}</p>
+      </div>
+    </div>
+    <div class="rail-wrapper">
+      <button
+        class="rail-btn rail-btn--left"
+        type="button"
+        *ngIf="railState[category.key]?.canPrev"
+        (click)="scrollRail(category.key, -1)"
+        [attr.aria-label]="'Anterior ' + category.title"
+      >
+        ‹
+      </button>
+      <div
+        class="rail rail--category"
+        #railRef
+        [attr.data-rail]="category.key"
+        (scroll)="onRailScroll(category.key, $event)"
+      >
+      <ng-container *ngFor="let post of category.posts">
+        <a
+          class="tile tile--category"
+          [routerLink]="['/blog', slugFor(post)]"
+          [attr.aria-label]="post.title"
+        >
+          <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
+          <div class="tile__overlay">
+            <div class="tile__badges" *ngIf="isRecent(post) || isRead(post)">
+              <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
+              <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
+            </div>
+            <div>
+              <h3>{{ post.title }}</h3>
+              <p class="time">{{ readTime(post) }}</p>
+            </div>
+          </div>
+        </a>
+      </ng-container>
+      </div>
+      <button
+        class="rail-btn rail-btn--right"
+        type="button"
+        *ngIf="railState[category.key]?.canNext"
+        (click)="scrollRail(category.key, 1)"
+        [attr.aria-label]="'Siguiente ' + category.title"
+      >
+        ›
+      </button>
+    </div>
+  </section>
+
+</main>
+<app-footer></app-footer>
