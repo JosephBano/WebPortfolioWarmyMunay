@@ -15,7 +15,6 @@ interface PackageItem {
   name: string;
   summary: string;
   details: string[];
-  price: string;
   whyItWorks: string;
 }
 
@@ -115,9 +114,9 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
 
   services: ServiceItem[] = [
     {
-      title: 'Control prenatal a domicilio',
+      title: 'Control prenatal',
       description: 'Visitas en casa con seguimiento cercano y humano para que te sientas acompañada.',
-      image: 'home-services/kitimg.webp',
+      image: 'home-services/prenatal.webp',
       icon: 'prenatal-home'
     },
     {
@@ -133,7 +132,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       icon: 'lactancia'
     },
     {
-      title: 'Control postparto a domicilio',
+      title: 'Control postparto',
       description: 'Chequeos integrales para mamá y bebé con un trato respetuoso y cálido.',
       image: 'home-services/postpartoimg.webp',
       icon: 'postparto'
@@ -144,12 +143,6 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       image: 'home-services/womens.webp',
       icon: 'planificacion'
     },
-    {
-      title: 'Profilaxis prenatal (refuerzo)',
-      description: 'Sesiones de respiración, movilidad y calma para que llegues al parto con confianza.',
-      image: 'home-services/pregnantExc.webp',
-      icon: 'refuerzo'
-    }
   ];
 
   packages: PackageItem[] = [
@@ -160,7 +153,6 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
         '4 sesiones al mes combinando controles y profilaxis',
         'Apoyo por WhatsApp o llamada entre citas'
       ],
-      price: '$90',
       whyItWorks: 'Te da ritmo, tranquilidad y acompañamiento constante.'
     },
     {
@@ -173,7 +165,6 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
         '1 visita postparto',
         'Atención por WhatsApp cuando lo necesites'
       ],
-      price: '$350',
       whyItWorks: 'Todo en un solo plan para que disfrutes el proceso sin preocuparte por la logística.'
     },
     {
@@ -185,7 +176,6 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
         '2 sesiones de lactancia',
         '1 control postparto'
       ],
-      price: '$130',
       whyItWorks: 'Enfocado en el momento clave: te acompaño en el nacimiento y en la lactancia temprana.'
     },
     {
@@ -195,7 +185,6 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
         '2 sesiones de consejería',
         'Seguimiento breve para resolver dudas'
       ],
-      price: '$35-40',
       whyItWorks: 'Acompañamiento confidencial y respetuoso para decidir con calma.'
     }
   ];

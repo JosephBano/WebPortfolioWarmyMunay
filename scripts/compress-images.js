@@ -20,12 +20,12 @@ const profiles = [
   {
     name: 'blog',
     test: /blog-post[\\/]+/i,
-    maxWidth: 2000,
-    minWidth: 900,
+    maxWidth: 1200,
+    minWidth: 800,
     startQuality: 92,
     minQuality: 60,
-    targetKB: 300,
-    maxKB: 380
+    targetKB: 250,
+    maxKB: 320
   },
   {
     name: 'hero',
@@ -40,18 +40,28 @@ const profiles = [
   {
     name: 'services',
     test: /home-services[\\/]+/i,
-    maxWidth: 1600,
-    minWidth: 1200,
+    maxWidth: 500,
+    minWidth: 375,
     startQuality: 85,
     minQuality: 60,
-    targetKB: 240,
-    maxKB: 300
+    targetKB: 200,
+    maxKB: 250
   },
   {
     name: 'backgrounds',
     test: /backgrounds[\\/]+/i,
     maxWidth: 1920,
     minWidth: 1200,
+    startQuality: 88,
+    minQuality: 60,
+    targetKB: 340,
+    maxKB: 380
+  },
+  {
+    name: 'icons',
+    test: /shared[\\/]+/i,
+    maxWidth: 50,
+    minWidth: 50,
     startQuality: 88,
     minQuality: 60,
     targetKB: 340,
