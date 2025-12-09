@@ -15,7 +15,7 @@
             <div class="hero__actions">
               <a class="btn btn--primary" [href]="slide.ctaContact.link">{{ slide.ctaContact.text }}</a>
               <a class="btn btn--ghost btn--whatsapp" [href]="slide.ctaWhatsapp.link" target="_blank" rel="noopener">
-                <img src="logowpp.png" alt="WhatsApp" />
+                <img src="logowpp.png" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
                 <span>{{ slide.ctaWhatsapp.text }}</span>
               </a>
             </div>
@@ -81,7 +81,7 @@
 
       <div class="who__photo">
         <div class="who__photo-frame">
-          <img src="IMG_3033.PNG" alt="Presentaci�n de Darla" />
+          <img src="IMG_3033.PNG" alt="Presentacion de Darla" width="2033" height="3843" loading="lazy" decoding="async" />
         </div>
       </div>
     </div>
@@ -201,7 +201,7 @@
     <div class="cards-grid testimonials__grid">
       <article class="testimonial" *ngFor="let testimonial of testimonials">
         <div class="testimonial__profile">
-          <img class="testimonial__avatar" src="Slide3img.jpg" [attr.alt]="'Foto de ' + testimonial.name" />
+          <img class="testimonial__avatar" src="Slide3img.jpg" [attr.alt]="'Foto de ' + testimonial.name" width="78" height="78" loading="lazy" decoding="async" />
           <div class="meta">
             <strong>{{ testimonial.name }}</strong>
             <span>{{ testimonial.role }}</span>
@@ -228,7 +228,7 @@
           </button>
           <a class="btn btn--ghost" [href]="'tel:+' + contactDetails.phoneValue">Llamar {{ contactDetails.phoneDisplay }}</a>
           <a class="btn btn--whatsapp btn--primary" [href]="contactDetails.whatsappLink" target="_blank" rel="noopener">
-            <img src="logowpp.png" alt="WhatsApp" />
+            <img src="logowpp.png" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
             <span>WhatsApp directo</span>
           </a>
         </div>

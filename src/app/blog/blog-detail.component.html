@@ -6,7 +6,7 @@
   <header class="hero">
     <div class="hero__text">
       <p class="eyebrow">{{ post.readTime }} de lectura</p>
-      <h1>{{ post.title }}</h1>
+      <h2>{{ post.title }}</h2>
       <p class="excerpt">{{ post.excerpt }}</p>
       <div class="meta">
         <span class="pill pill--date">Publicado: {{ formattedDate(post.publishedAt) }}</span>
@@ -20,7 +20,7 @@
       </div>
     </div>
     <figure class="hero__media">
-      <img [src]="post.image" [alt]="post.title" loading="lazy" />
+      <img [src]="post.image" [alt]="post.title" loading="lazy" decoding="async" />
     </figure>
   </header>
 
