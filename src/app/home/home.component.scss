@@ -14,7 +14,11 @@
 
 @media (max-width: 720px) {
   .page section {
-    padding: 0 0 2rem;
+    padding: clamp(2.25rem, 6vw, 2.75rem) 0 clamp(2.75rem, 7vw, 3.25rem);
+  }
+
+  .section-header {
+    margin: 0 auto 1.4rem;
   }
 }
 
