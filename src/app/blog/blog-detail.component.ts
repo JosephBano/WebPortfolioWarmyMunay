@@ -61,6 +61,10 @@ export class BlogDetailComponent implements OnInit {
     return isRecentlyPublished(post.publishedAt);
   }
 
+  formatParagraph(paragraph: string): string {
+    return paragraph.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+
   private readCookieName(slug: string): string {
     return `blog_read_${slug}`;
   }
