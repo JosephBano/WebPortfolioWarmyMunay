@@ -25,7 +25,7 @@
   </header>
 
   <article class="content">
-    <p *ngFor="let paragraph of post.content">{{ paragraph }}</p>
+    <p *ngFor="let paragraph of post.content" [innerHTML]="formatParagraph(paragraph)"></p>
   </article>
 </main>
 

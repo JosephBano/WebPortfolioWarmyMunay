@@ -7,17 +7,9 @@
         Una guía viva para acompañarte en salud de la mujer, sexualidad segura, embarazo y más. Explora por bloques o
         sumérgete en los recomendados de hoy.
       </p>
-      <div class="chips">
-        <span class="chip">Salud de la mujer</span>
-        <span class="chip">Salud sexual</span>
-        <span class="chip">Prenatal</span>
-        <span class="chip">Postparto</span>
-        <span class="chip">Mujer mayor</span>
-      </div>
     </div>
     <div class="intro__cta">
       <a class="btn btn--primary" routerLink="/">Volver al inicio</a>
-      <a class="btn btn--ghost" href="#recomendados">Ir a recomendados</a>
     </div>
   </section>
 
@@ -31,7 +23,7 @@
     </div>
     <div class="carousel" tabindex="0">
       <a
-        *ngFor="let post of recommendedPosts()"
+        *ngFor="let post of recommended; trackBy: trackByPost"
         class="card card--featured"
         [routerLink]="['/blog', slugFor(post)]"
         [attr.aria-label]="post.title"
@@ -79,33 +71,27 @@
         data-rail="all"
         (scroll)="onRailScroll('all', $event)"
       >
-      <a
-        *ngFor="let post of posts"
-        class="tile"
-        [routerLink]="['/blog', slugFor(post)]"
-        [attr.aria-label]="post.title"
-      >
-        <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
-        <div class="tile__overlay">
-          <div class="tile__badges" *ngIf="isRecent(post) || isRead(post)">
-            <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
-            <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
+        <a
+          *ngFor="let post of posts; trackBy: trackByPost"
+          class="tile"
+          [routerLink]="['/blog', slugFor(post)]"
+          [attr.aria-label]="post.title"
+        >
+          <div class="tile__media" [style.backgroundImage]="'url(' + post.image + ')'"></div>
+          <div class="tile__overlay">
+            <div class="tile__badges" *ngIf="isRecent(post) || isRead(post)">
+              <span class="status-chip status-chip--recent" *ngIf="isRecent(post)">Recien publicado</span>
+              <span class="status-chip status-chip--read" *ngIf="isRead(post)">Leido</span>
+            </div>
+            <div>
+              <h3>{{ post.title }}</h3>
+              <p class="time">{{ readTime(post) }}</p>
+            </div>
+            <span class="tag tag--ghost" [ngClass]="'tag--' + primaryCategory(post)">
+              {{ categoryLabel(primaryCategory(post)!) }}
+            </span>
           </div>
-          <div>
-            <h3>{{ post.title }}</h3>
-            <p class="time">{{ readTime(post) }}</p>
-          </div>
-          <span class="tag tag--ghost" [ngClass]="'tag--' + primaryCategory(post)">
-            {{ categoryLabel(primaryCategory(post)!) }}
-          </span>
-        </div>
-      </a>
-      <a class="tile tile--more" routerLink="/blog" aria-label="Ver más publicaciones">
-        <div class="tile__more">
-          <span class="more-plus">+</span>
-          <p>Ver más publicaciones</p>
-        </div>
-      </a>
+        </a>
       </div>
       <button
         class="rail-btn rail-btn--right"
@@ -120,7 +106,7 @@
   </section>
 
   <section
-    *ngFor="let category of categoriesWithPosts()"
+    *ngFor="let category of categoryViews; trackBy: trackByCategory"
     class="block block--category"
     [attr.data-category]="category.key"
     [id]="category.key"
@@ -148,7 +134,7 @@
         [attr.data-rail]="category.key"
         (scroll)="onRailScroll(category.key, $event)"
       >
-      <ng-container *ngFor="let post of category.posts">
+      <ng-container *ngFor="let post of category.posts; trackBy: trackByPost">
         <a
           class="tile tile--category"
           [routerLink]="['/blog', slugFor(post)]"

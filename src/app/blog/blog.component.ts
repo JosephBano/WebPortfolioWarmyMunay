@@ -22,10 +22,14 @@ interface CategoryView {
 export class BlogComponent implements OnInit, AfterViewInit {
   @ViewChildren('railRef') rails!: QueryList<ElementRef<HTMLElement>>;
   posts: BlogPost[] = BLOG_POSTS;
+  recommended: BlogPost[] = [];
+  categoryViews: CategoryView[] = [];
   categories: BlogCategoryBlock[] = BLOG_CATEGORIES;
   railState: Record<string, { canPrev: boolean; canNext: boolean }> = {};
   readMap: Record<string, boolean> = {};
   private isBrowser = false;
+  trackByPost = (_: number, post: BlogPost) => this.slugFor(post);
+  trackByCategory = (_: number, category: CategoryView) => category.key;
 
   constructor(@Inject(PLATFORM_ID) platformId: Object) {
     this.isBrowser = isPlatformBrowser(platformId);
@@ -35,19 +39,14 @@ export class BlogComponent implements OnInit, AfterViewInit {
     if (this.isBrowser) {
       this.readMap = this.readStatusFromCookies();
     }
+    this.recommended = this.posts.filter((post) => post.featured);
+    this.categoryViews = this.buildCategoryViews();
   }
 
   ngAfterViewInit(): void {
     setTimeout(() => {
       this.rails.forEach((rail) => this.updateRailState(rail.nativeElement.dataset['rail'] || '', rail.nativeElement));
     });
-  }
-
-  recommendedPosts(): BlogPost[] {
-    return this.posts.filter(
-      (post) =>
-        post.featured
-    );
   }
 
   categoryLabel(category: BlogCategory): string {
@@ -71,7 +70,7 @@ export class BlogComponent implements OnInit, AfterViewInit {
     return isRecentlyPublished(post.publishedAt);
   }
 
-  categoriesWithPosts(): CategoryView[] {
+  private buildCategoryViews(): CategoryView[] {
     const grouped = this.posts.reduce<Record<string, BlogPost[]>>((acc, post) => {
       post.categories.forEach((key) => {
         acc[key] = acc[key] ? [...acc[key], post] : [post];
