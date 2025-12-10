@@ -8,7 +8,7 @@ interface ServiceItem {
   title: string;
   description: string;
   image: string;
-  icon: 'prenatal-home' | 'profilaxis' | 'lactancia' | 'postparto' | 'planificacion' | 'refuerzo';
+  icon: 'prenatal-home' | 'profilaxis' | 'planificacion' | 'refuerzo';
 }
 
 interface PackageItem {
@@ -123,7 +123,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       title: 'Control Prenatal y Postparto Integral',
       description: 'Acompañamiento seguro y humanizado durante todo el embarazo, con controles periódicos y educación personalizada.',
       image: 'home-services/prenatal.webp',
-      icon: 'prenatal-home'
+      icon: 'profilaxis'
     },
     {
       title: 'Control Ginecológico y Bienestar Íntimo',
@@ -134,71 +134,87 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     {
       title: 'Menopausia y Climaterio',
       description: 'Acompañamiento físico y emocional en los cambios hormonales, con enfoque de bienestar y prevención.',
-      image: 'home-services/ecografia.webp',
-      icon: 'profilaxis'
+      image: 'home-services/menopausia.webp',
+      icon: 'refuerzo'
     },
   ];
 
   packages: PackageItem[] = [
     {
-      name: 'Mamá Segura',
-      summary: 'Paquete mensual de seguimiento',
+      name: 'Método Anticonceptivo Ideal',
+      summary: 'Asesoria y elección del método anticonceptivo que más se adapte a tí.',
       details: [
-        '4 sesiones al mes combinando controles y profilaxis',
-        'Apoyo por WhatsApp o llamada entre citas'
+        'Sesión inicial de valoración y selección del método',
+        'Control mensual para evaluar efectos secundarios',
+        'Revisión a los 3 meses para control'
       ],
-      whyItWorks: 'Te da ritmo, tranquilidad y acompañamiento constante.'
+      whyItWorks: 'Asegura una elección informada y un seguimiento cercano.'
     },
     {
-      name: 'Acompañamiento Premium',
-      summary: 'Paquete completo 10-40 semanas',
+      name: 'Revisión Anual Integral',
+      summary: 'Control completo para cuidar tu salud ginecológica cada año.',
       details: [
-        '9-10 controles prenatales a lo largo del embarazo',
-        '4 sesiones de profilaxis',
-        '2 sesiones de lactancia',
-        '1 visita postparto',
-        'Atención por WhatsApp cuando lo necesites'
+        'Consulta ginecológica',
+        'Toma de Papanicolaou',
+        'Exploración mamaria',
+        'Evaluación del uso de método anticonceptivo',
+        'Detección de infecciones o cambios hormonales',
       ],
-      whyItWorks: 'Todo en un solo plan para que disfrutes el proceso sin preocuparte por la logística.'
+      whyItWorks: 'Detecta a tiempo cambios importantes y mantiene tu bienestar al día.'
     },
     {
-      name: 'Transición y Lactancia',
-      summary: 'Paquete parto y postparto',
+      name: 'Consulta Preconcepcional',
+      summary: 'Evaluación completa antes del embarazo.',
       details: [
-        '2 sesiones finales de profilaxis',
-        'Acompañamiento emocional cercano al parto',
-        '2 sesiones de lactancia',
-        '1 control postparto'
+        'Historia clínica y revisión ginecológica',
+        'Evaluación de riesgos y hábitos de salud',
+        'Guía sobre suplementos, calendario fértil y preparación del cuerpo',
+        'Plan personalizado para un embarazo seguro'
       ],
-      whyItWorks: 'Enfocado en el momento clave: te acompaño en el nacimiento y en la lactancia temprana.'
+      whyItWorks: 'Planificar un embarazo saludable y seguro desde el inicio.'
     },
     {
-      name: 'Salud Sexual y Planificación',
-      summary: 'Pack especial',
+      name: 'Plan Prenatal',
+      summary: 'Seguimiento completo y cercano durante todo el embarazo.',
       details: [
-        '2 sesiones de consejería',
-        'Seguimiento breve para resolver dudas'
+        'Consulta prenatal mensual',
+        'Evaluación materna y fetal en cada consulta',
+        'Orientación nutricional y manejo de molestias frecuentes',
+        'Acompañamiento por WhatsApp para dudas entre citas',
+        'Revisión de resultados de laboratorios y ecografías'
       ],
-      whyItWorks: 'Acompañamiento confidencial y respetuoso para decidir con calma.'
-    }
+      whyItWorks: 'Ofrece un seguimiento continuo y detallado que optimiza el control del embarazo.'
+    },
+    {
+      name: 'Plan Postparto',
+      summary: 'Acompañamiento para tu recuperación física y emocional después del parto.',
+      details: [
+        'Consulta postparto',
+        'Asesoría en lactancia materna',
+        'Evaluación de piso pélvico y sangrado',
+        'Manejo de molestias comunes: dolor, lactancia, cicatrices',
+        'Orientación en planificación familiar y retorno a tu día a día'
+      ],
+      whyItWorks: 'Brinda un seguimiento integral para una recuperación segura y progresiva.'
+    },
   ];
 
   testimonials: Testimonial[] = [
     {
       name: 'Mariana y bebé Sofía',
-      role: 'Control prenatal + lactancia',
+      role: 'Aventuras en la rural Andina',
       testimonialImg: 'home-general/testimonial1.webp',
       message: 'Con Darla me sentí tranquila en cada visita. Me enseñó a respirar y a confiar en mi cuerpo.'
     },
     {
       name: 'Lucía P.',
-      role: 'Acompañamiento Premium',
+      role: 'Plan prenatal y postparto',
       testimonialImg: 'home-general/testimonial2.webp',
       message: 'Nunca me sentí sola en el embarazo. Sus sesiones y mensajes entre citas marcaron la diferencia.'
     },
     {
       name: 'Familia Ríos',
-      role: 'Planificación familiar',
+      role: 'Método anticonceptivo ideal',
       testimonialImg: 'home-general/testimonial3.webp',
       message: 'Explicaciones claras y sin juicios. Ahora tenemos un plan que se ajusta a nuestra vida.'
     }
@@ -207,7 +223,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   coverageAreas: string[] = [
     'Tumbaco',
     'Cumbaya',
-    'Quito, Ecuador'
+    'Quito'
   ];
 
   constructor(@Inject(PLATFORM_ID) platformId: Object) {
