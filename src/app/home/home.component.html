@@ -4,7 +4,7 @@
     <div class="hero-gradient" aria-hidden="true"></div>
     <div class="carousel-container">
       <ng-container *ngFor="let slide of slides; let i = index">
-        <div class="slide" *ngIf="i === currentSlide" [@slideAnimation] [class.is-active]="i === currentSlide">
+        <div class="slide" *ngIf="i === currentSlide" [class.is-active]="i === currentSlide">
 
           <div class="hero__content">
             <h1>{{ slide.title }}</h1>
