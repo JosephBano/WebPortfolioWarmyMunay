@@ -1,4 +1,55 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:wght@400;600&display=swap');
+// T0054: Deuda técnica documentada. Tailwind v4 usa CSS nativo y no provee un módulo Sass,
+// por lo que @use "tailwindcss" no es válido. Mantenemos @import "tailwindcss" aunque Dart Sass
+// reporte el warning de deprecación, hasta que se decida migrar styles.scss a styles.css puro.
+@import "tailwindcss";
+
+/**
+ * Tailwind v4 design tokens (CSS-first config, no tailwind.config.js).
+ * With the 100-900 scales, every color is usable as:
+ *   bg-primary-500 / text-primary-500 / border-primary-500 / ring-primary-500
+ *   hover:bg-cta-700, focus:border-accent-300, etc.
+ * Background and text use a flat scale (no shade) because they are
+ * surface/text roles, not chromatic palette entries.
+ *
+ * Fonts are intentionally NOT declared here yet. T0011 (spec) defines
+ * --font-heading / --font-body / --font-subtitle as custom properties
+ * (Montserrat / Inter / Playfair Display). The decision of whether to
+ * keep the Google Fonts <link>/@import or migrate to self-hosted /
+ * @fontsource is delegated to a separate task (T0054, Fase 1+2B per
+ * spec 0001) — investigated by @researcher, confirmed current state:
+ * fonts load via src/styles.scss @import + index.html preconnect.
+ */
+@theme {
+  /* Primario — malva */
+  --color-primary-100: #F0EAF0;
+  --color-primary-300: #C4A8BB;
+  --color-primary-500: #8B6F7C;
+  --color-primary-700: #6B4F5C;
+  --color-primary-900: #3D2535;
+
+  /* Acento — arena */
+  --color-accent-100: #F5EDD8;
+  --color-accent-300: #DCC4A0;
+  --color-accent-500: #C4A882;
+  --color-accent-700: #A07E58;
+
+  /* CTA — salvia */
+  --color-cta-100: #E0EDE6;
+  --color-cta-300: #8FB5A0;
+  --color-cta-500: #5C7A6B;
+  --color-cta-700: #3E5C4D;
+  --color-cta-900: #243830;
+
+  /* Fondo — crema */
+  --color-background: #F7F0EA;
+  --color-background-alt: #EDE5DC;
+
+  /* Texto — tierra */
+  --color-text: #2D2A27;
+  --color-text-muted: #6B6560;
+  --color-text-inverse: #F7F0EA;
+}
 
 :root {
   color-scheme: light;
@@ -18,12 +69,20 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: #fff9fb;
-  color: #4a3c41;
+  /* Uses Tailwind v4 @theme tokens instead of the legacy hardcoded hex
+     values (#fff9fb, #4a3c41) that pre-dated the warm palette migration.
+     Referencing the tokens here keeps them alive in the CSS bundle
+     (Tailwind v4 tree-shakes unused custom properties) and also
+     completes the visual migration that started in T0001-T0005. */
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 a {
-  color: inherit;
+  /* Primary color for in-content links. Token reference keeps the
+     @theme custom property alive in the CSS bundle (Tailwind v4
+     tree-shakes unused custom properties). */
+  color: var(--color-primary-500);
 }
 
 h1,

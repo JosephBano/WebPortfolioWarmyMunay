@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://obs-darla-tamayo.netlify.app/sitemap.xml
