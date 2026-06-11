@@ -1,39 +1,49 @@
-<main class="detail-shell" *ngIf="post; else notFound">
-  <nav class="detail-nav">
-    <a class="back" routerLink="/blog">← Volver al blog</a>
-  </nav>
+<main class="min-h-screen max-w-[1180px] mx-auto py-[clamp(1.5rem,3vw,2.5rem)] px-[clamp(1.25rem,4vw,3rem)] pb-[clamp(2rem,5vw,3.5rem)] bg-[radial-gradient(circle_at_30%_20%,var(--color-primary-100),var(--color-background)_32%,white_80%)] text-text">
+  @if (post()) {
+    <div class="grid gap-6">
+      <nav class="flex justify-between items-center gap-3 flex-wrap">
+        <a class="no-underline text-primary-500 font-extrabold" routerLink="/blog">← Volver al blog</a>
+      </nav>
 
-  <header class="hero">
-    <div class="hero__text">
-      <p class="eyebrow">{{ readTime(post) }} de lectura</p>
-      <h2>{{ post.title }}</h2>
-      <p class="excerpt">{{ post.excerpt }}</p>
-      <div class="meta">
-        <span class="pill pill--date">Publicado: {{ formattedDate(post.publishedAt) }}</span>
-        <span class="pill pill--recent" *ngIf="isRecent(post)">Recien publicado</span>
-        <span
-          class="pill"
-          *ngFor="let cat of post.categories"
-        >
-          {{ categoryLabel(cat) }}
-        </span>
-      </div>
+      <header class="flex w-full flex-col gap-4 items-center">
+        <div class="w-full text-left grid gap-1 justify-items-start">
+          <p class="eyebrow uppercase tracking-[0.08em] text-[0.85rem] text-primary-500 m-0 font-extrabold">{{ readTime(post()) }} de lectura</p>
+          <h2 class="w-full text-left mt-1 mb-2 text-primary-700 font-heading">{{ post()!.title }}</h2>
+          <p class="m-0 text-text-muted">{{ post()!.excerpt }}</p>
+          <div class="flex flex-wrap gap-2 justify-start">
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-100 text-primary-900 font-extrabold border border-primary-300/40">Publicado: {{ formattedDate(post()!.publishedAt) }}</span>
+            @if (isRecent(post())) {
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cta-100 text-cta-900 font-extrabold border border-cta-300/40">Recien publicado</span>
+            }
+            @for (cat of post()!.categories; track cat) {
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-100 text-primary-900 font-extrabold border border-primary-300/40">{{ categoryLabel(cat) }}</span>
+            }
+          </div>
+        </div>
+        <figure class="m-0 rounded-[18px] overflow-hidden max-w-[500px] shadow-[0_18px_38px_rgba(139,111,124,0.15)] grid place-items-center">
+          <img [src]="post()!.image" [alt]="post()!.title" loading="lazy" decoding="async" class="w-full h-full object-cover block max-w-[520px]" />
+        </figure>
+      </header>
+
+      <!--
+        Render del cuerpo markdown con ngx-markdown. El service
+        expone el body crudo (sin frontmatter) en `post.markdownBody`.
+        ngx-markdown se encarga de:
+          - **bold** → <strong>
+          - *italic* → <em>
+          - listas, links, blockquotes, etc.
+        Reemplaza al viejo `<p *ngFor [innerHTML]="formatParagraph(...)">`
+        con su regex limitada a **bold**.
+      -->
+      <article class="bg-white rounded-[18px] border border-primary-100/30 p-[clamp(1rem,3vw,1.5rem)] shadow-[0_16px_32px_rgba(139,111,124,0.12)] grid gap-3 leading-[1.7] text-text [&_p]:m-0">
+        <markdown [data]="post()!.markdownBody"></markdown>
+      </article>
     </div>
-    <figure class="hero__media">
-      <img [src]="post.image" [alt]="post.title" loading="lazy" decoding="async" />
-    </figure>
-  </header>
-
-  <article class="content">
-    <p *ngFor="let paragraph of post.content" [innerHTML]="formatParagraph(paragraph)"></p>
-  </article>
-</main>
-
-<ng-template #notFound>
-  <main class="detail-shell detail-shell--empty">
+  } @else if (loading()) {
+    <p>Cargando publicación…</p>
+  } @else {
     <p>Publicación no encontrada.</p>
-    <a class="back" routerLink="/blog">Volver al blog</a>
-  </main>
-</ng-template>
-
+    <a class="no-underline text-primary-500 font-extrabold" routerLink="/blog">Volver al blog</a>
+  }
+</main>
 <app-footer></app-footer>

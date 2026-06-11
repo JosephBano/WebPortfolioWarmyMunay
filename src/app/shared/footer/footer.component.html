@@ -1,12 +1,12 @@
-<footer class="footer">
-  <div class="footer__brand">
+<footer class="bg-gradient-to-br from-primary-700 to-primary-900 text-text-inverse py-7 px-[clamp(1.25rem,4vw,2rem)] w-full mt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+  <div class="grid gap-1">
     <strong>Obs. Darla Karely Luje Tamayo</strong>
     <p>Prevención, acompañamiento y confianza para la mujer.</p>
   </div>
-  <div class="footer__links">
-    <a [routerLink]="'/'" fragment="inicio">Inicio</a>
-    <a [routerLink]="'/'" fragment="servicios">Servicios</a>
-    <a [routerLink]="'/'" fragment="paquetes">Paquetes</a>
-    <a [routerLink]="['/blog']" fragment="recomendados">Blog</a>
-  </div>
+  <nav class="flex flex-wrap gap-3" aria-label="Enlaces del pie de página">
+    <a [routerLink]="'/'" fragment="inicio" class="text-text-inverse no-underline font-semibold hover:underline">Inicio</a>
+    <a [routerLink]="'/'" fragment="servicios" class="text-text-inverse no-underline font-semibold hover:underline">Servicios</a>
+    <a [routerLink]="'/'" fragment="paquetes" class="text-text-inverse no-underline font-semibold hover:underline">Paquetes</a>
+    <a [routerLink]="['/blog']" fragment="recomendados" class="text-text-inverse no-underline font-semibold hover:underline">Blog</a>
+  </nav>
 </footer>

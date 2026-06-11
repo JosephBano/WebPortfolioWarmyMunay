@@ -1,7 +1,9 @@
-﻿import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { afterNextRender, Component, DestroyRef, ElementRef, PLATFORM_ID, inject, signal, viewChild } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { FooterComponent } from '../shared/footer/footer.component';
+import { GsapService } from '../shared/animations/gsap.service';
+import { LottieComponent, AnimationOptions } from 'ngx-lottie';
+import { SeoService } from '../core/seo.service';
 
 interface ServiceItem {
   title: string;
@@ -39,22 +41,66 @@ interface Slide {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, FooterComponent],
+  // PASO B: el template ya no usa directivas estructurales legacy
+  // (*ngIf/*ngFor/[ngSwitch]); todo el control flow es nativo de Angular 19
+  // (@if/@for/@switch). CommonModule sale de imports — sólo conservamos
+  // `isPlatformBrowser` desde @angular/common para el guard del carousel
+  // autoplay (SSR-safe), y FooterComponent para el <app-footer>.
+  imports: [FooterComponent, LottieComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
-  @ViewChild('whoInfo', { static: true }) whoInfo?: ElementRef<HTMLElement>;
-  @ViewChild('whoSection', { static: true }) whoSection?: ElementRef<HTMLElement>;
-  @ViewChild('packagesWindow', { static: true }) packagesWindow?: ElementRef<HTMLDivElement>;
-  currentSlide = 0;
-  whoLinesVisible = false;
-  private intervalId: any;
-  private bgFadeToggle = false;
-  private whoObserver?: IntersectionObserver;
+export class HomeComponent {
+  /**
+   * ViewChild signals (Angular 19). Reemplazan los `@ViewChild(..., { static: true })`
+   * legacy. La API es la misma para el template (`#whoInfo`, `#whoSection`,
+   * `#packagesWindow`); el cambio es que ahora se leen como signals en TS:
+   *   `this.whoInfo()?.nativeElement`
+   * Antes: `this.whoInfo?.nativeElement` (con el campo decorated).
+   *
+   * El `static: true` legacy se omite porque `viewChild()` siempre se
+   * evalúa después del primer render (equivale a `static: false`, que es
+   * la opción correcta para viewChilds usados en callbacks post-render).
+   */
+  readonly whoInfo = viewChild<ElementRef<HTMLElement>>('whoInfo');
+  readonly whoSection = viewChild<ElementRef<HTMLElement>>('whoSection');
+  readonly packagesWindow = viewChild<ElementRef<HTMLDivElement>>('packagesWindow');
+
+  /**
+   * Signals del estado mutable en runtime (PASO B). En PASO A se
+   * exponían como getter/setter (`copyStatus()`, `currentSlide()`, etc.
+   * no eran callable) para preservar la firma plana del template
+   * legacy. En PASO B se quita el wrapper: el template los llama
+   * directamente como función (`currentSlide()`, `whoLinesVisible()`,
+   * `copyStatus()`), que es la firma natural de un signal en
+   * Angular 19. La encapsulación se mantiene usando los `readonly`
+   * + prefijo `_` para el backing signal y exponiendo un alias
+   * `readonly` sin prefijo para uso público (test + template).
+   */
+  private readonly _currentSlide = signal<number>(0);
+  readonly currentSlide = this._currentSlide.asReadonly();
+
+  private readonly _copyStatus = signal<string | null>(null);
+  readonly copyStatus = this._copyStatus.asReadonly();
+
+  /**
+   * `loopedPackages` se calcula una vez en el constructor desde el array
+   * estático `packages`. No es signal (no cambia en runtime post-init) ni
+   * necesita ser computado: se asigna una sola vez durante la construcción
+   * del componente.
+   */
   loopedPackages: PackageItem[] = [];
-  copyStatus: string | null = null;
-  private isBrowser: boolean;
+
+  private intervalId: ReturnType<typeof setInterval> | null = null;
+  private bgFadeToggle = false;
+  private gsap: any;
+
+  lottieOptions: AnimationOptions = {
+    path: '/lottie/hero.json',
+    loop: true,
+    autoplay: true
+  };
+
   contactDetails = {
     email: 'darlaluje@gmail.com',
     phoneDisplay: '+593 96 111 3999',
@@ -214,60 +260,91 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     'Quito'
   ];
 
-  constructor(@Inject(PLATFORM_ID) platformId: Object) {
-    this.isBrowser = isPlatformBrowser(platformId);
-  }
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly gsapService = inject(GsapService);
+  private readonly seoService = inject(SeoService);
 
-  ngOnInit() {
+  constructor() {
+    this.seoService.setPage({
+      title: 'Inicio',
+      description: 'Salud sexual y reproductiva, acompañamiento prenatal personalizado, postparto y apoyo a la lactancia por la Obstetra Darla Luje en Quito y valles.'
+    });
+
+    // Setup one-time equivalente al antiguo ngOnInit. Se ejecuta en SSR
+    // y en browser; las llamadas internas con side-effects sobre
+    // `document` tienen sus propios guards (updateHeroImage, copyFallback).
     this.loopedPackages = [...this.packages, ...this.packages, ...this.packages];
     this.updateHeroImage();
-    this.startAutoPlay();
-  }
 
-  ngAfterViewInit() {
-    if (!this.isBrowser) {
-      return;
+    // The carousel setInterval keeps the Node event loop alive (Zone.js
+    // tracks it as a pending macrotask), which prevents SSR prerender
+    // from reaching `applicationRef.isStable()` and times out at 30s.
+    // Guarding with isPlatformBrowser is a no-op for the existing client
+    // behaviour (autoplay kicks in after hydration completes) and
+    // unblocks the static build of `/`.
+    if (isPlatformBrowser(this.platformId)) {
+      this.startAutoPlay();
     }
 
-    this.resetScrollFromFragment();
+    // Cleanup equivalente al antiguo ngOnDestroy. DestroyRef.onDestroy
+    // se invoca cuando Angular destruye el componente (navegación,
+    // hot-reload, etc.), sin necesidad del lifecycle hook.
+    this.destroyRef.onDestroy(() => {
+      this.stopAutoPlay();
+    });
 
-    const target = this.whoSection?.nativeElement || this.whoInfo?.nativeElement;
-    if (!target) {
-      return;
-    }
+    // Reemplaza ngAfterViewInit. `afterNextRender` corre únicamente
+    // en el browser (SSR-safe por diseño) y se ejecuta después del
+    // primer render, lo que garantiza que los viewChild signals ya
+    // tengan un valor. Centraliza el setup del IntersectionObserver,
+    // el reset de scroll por fragment y el centrado del packages
+    // carousel.
+    afterNextRender(async () => {
+      this.resetScrollFromFragment();
+      this.centerPackagesWindow();
 
-    if (!('IntersectionObserver' in window)) {
-      this.triggerWhoLines();
-      return;
-    }
+      try {
+        const { gsap, ScrollTrigger } = await this.gsapService.getGsap();
+        this.gsap = gsap;
 
-    this.whoObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          this.triggerWhoLines();
-        }
-      });
-    }, { threshold: 0.25 });
+        // Animación inicial del primer slide del hero
+        gsap.from('.hero__content > *', {
+          opacity: 0,
+          y: 40,
+          duration: 0.7,
+          stagger: 0.15,
+          ease: 'power2.out',
+          delay: 0.3
+        });
 
-    this.whoObserver.observe(target);
-    setTimeout(() => this.centerPackagesWindow(), 0);
-  }
+        // Animación ScrollTrigger para la sección de Quién soy
+        ScrollTrigger.batch('.who__line', {
+          onEnter: (elements: any) => gsap.fromTo(elements,
+            { opacity: 0, x: -30 },
+            { opacity: 1, x: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out', overwrite: 'auto' }
+          ),
+          start: 'top 85%'
+        });
 
-  ngOnDestroy() {
-    this.stopAutoPlay();
-    this.whoObserver?.disconnect();
-  }
-
-  onWhoFocus() {
-    this.triggerWhoLines();
-  }
-
-  private triggerWhoLines() {
-    if (this.whoLinesVisible) {
-      return;
-    }
-    this.whoLinesVisible = true;
-    this.whoObserver?.disconnect();
+        // Animaciones ScrollTrigger globales para las secciones con .section-reveal
+        gsap.utils.toArray('.section-reveal').forEach((section: any) => {
+          gsap.from(section, {
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 80%',
+              toggleActions: 'play none none none'
+            },
+            opacity: 0,
+            y: 40,
+            duration: 0.6,
+            ease: 'power2.out'
+          });
+        });
+      } catch (err) {
+        console.warn('GSAP dynamic initialization skipped or failed:', err);
+      }
+    });
   }
 
   startAutoPlay() {
@@ -279,24 +356,63 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   stopAutoPlay() {
     if (this.intervalId) {
       clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
+  }
+
+  private transitionSlide(index: number) {
+    if (!isPlatformBrowser(this.platformId)) {
+      this._currentSlide.set(index);
+      this.updateHeroImage();
+      return;
+    }
+
+    if (this.gsap) {
+      const content = document.querySelector('.hero__content');
+      if (content) {
+        const children = content.children;
+        this.gsap.to(children, {
+          opacity: 0,
+          y: -20,
+          duration: 0.3,
+          onComplete: () => {
+            this._currentSlide.set(index);
+            this.updateHeroImage();
+            setTimeout(() => {
+              const newContent = document.querySelector('.hero__content');
+              if (newContent) {
+                this.gsap.fromTo(newContent.children,
+                  { opacity: 0, y: 30 },
+                  { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' }
+                );
+              }
+            }, 0);
+          }
+        });
+      } else {
+        this._currentSlide.set(index);
+        this.updateHeroImage();
+      }
+    } else {
+      this._currentSlide.set(index);
+      this.updateHeroImage();
     }
   }
 
   next() {
-    this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-    this.updateHeroImage();
+    const nextIndex = (this._currentSlide() + 1) % this.slides.length;
+    this.transitionSlide(nextIndex);
   }
 
   prev() {
-    this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
-    this.updateHeroImage();
+    const prevIndex = (this._currentSlide() - 1 + this.slides.length) % this.slides.length;
+    this.transitionSlide(prevIndex);
   }
 
   setSlide(index: number) {
-    this.currentSlide = index;
     this.stopAutoPlay();
     this.startAutoPlay();
-    this.updateHeroImage();
+    this.transitionSlide(index);
   }
 
   updateHeroImage() {
@@ -304,7 +420,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
       return;
     }
     const root = document.documentElement;
-    const currentImage = this.slides[this.currentSlide]?.bgImage;
+    const currentImage = this.slides[this._currentSlide()]?.bgImage;
     if (root && currentImage) {
       root.style.setProperty('--hero-slide-image', `url(${currentImage})`);
       const fadeName = this.bgFadeToggle ? 'heroBgFadeA' : 'heroBgFadeB';
@@ -314,7 +430,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private centerPackagesWindow() {
-    const container = this.packagesWindow?.nativeElement;
+    const container = this.packagesWindow()?.nativeElement;
     if (!container) {
       return;
     }
@@ -327,7 +443,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   scrollPackages(direction: 1 | -1) {
-    const container = this.packagesWindow?.nativeElement;
+    const container = this.packagesWindow()?.nativeElement;
     if (!container) {
       return;
     }
@@ -383,10 +499,10 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   private setCopyStatus(message: string) {
-    this.copyStatus = message;
+    this._copyStatus.set(message);
     setTimeout(() => {
-      if (this.copyStatus === message) {
-        this.copyStatus = null;
+      if (this._copyStatus() === message) {
+        this._copyStatus.set(null);
       }
     }, 2200);
   }

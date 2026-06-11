@@ -1,289 +1,259 @@
-﻿<main class="page">
-  <header class="hero slide-1" id="inicio"
-    [style.--hero-slide-image]="'url(' + (slides[currentSlide].bgImage || '/home-header/Slide1img.webp') + ')'">
-    <div class="hero-gradient" aria-hidden="true"></div>
-    <div class="carousel-container">
-      <ng-container *ngFor="let slide of slides; let i = index">
-        <div class="slide" *ngIf="i === currentSlide" [class.is-active]="i === currentSlide">
-
-          <div class="hero__content">
-            <h1>{{ slide.title }}</h1>
-            <p class="eyebrow">{{ slide.eyebrow }}</p>
-            <h2>{{ slide.subtitle }}</h2>
-            <p class="lead">{{ slide.lead }}</p>
-
-            <div class="hero__actions">
-              <a class="btn btn--primary" [href]="slide.ctaContact.link">{{ slide.ctaContact.text }}</a>
-              <a class="btn btn--ghost btn--whatsapp" [href]="slide.ctaWhatsapp.link" target="_blank" rel="noopener">
-                <img src="shared/logowpp.webp" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
-                <span>{{ slide.ctaWhatsapp.text }}</span>
-              </a>
+<main class="page min-h-screen w-full bg-[linear-gradient(180deg,#fffaf7_0%,#fff_32%,#fff6ef_100%)] text-text py-0 font-body">
+  <header id="inicio"
+    class="hero slide-1 relative isolate flex flex-col justify-between items-center w-full min-h-screen overflow-hidden px-[clamp(1rem,6vw,4rem)] pb-16 max-[720px]:px-0 max-[720px]:pb-12"
+    [style.--hero-slide-image]="'url(' + (slides[currentSlide()].bgImage || '/home-header/Slide1img.webp') + ')'">
+    <div class="hero-gradient absolute inset-0 w-full h-full bg-[linear-gradient(90deg,rgba(255,248,243,0.95)_0%,rgba(255,248,243,0)_100%)] z-0 pointer-events-none" aria-hidden="true"></div>
+    <div class="carousel-container relative z-[1] overflow-hidden min-h-[520px] w-full max-[720px]:min-h-[460px] max-[720px]:relative">
+      @for (slide of slides; track slide.id; let i = $index) {
+        @if (i === currentSlide()) {
+          <div class="slide absolute inset-0 h-full min-h-[clamp(520px,60vh,720px)] grid grid-cols-[1.2fr_0.8fr] items-center gap-[clamp(1.5rem,3vw,3rem)] px-[clamp(1.5rem,3vw,3rem)] box-border overflow-hidden z-0 max-[900px]:grid-cols-1 max-[900px]:text-center max-[900px]:pt-14 max-[900px]:pb-[4.5rem] max-[900px]:min-h-0 max-[900px]:h-auto max-[720px]:absolute max-[720px]:inset-0 max-[720px]:h-auto max-[720px]:min-h-[460px] max-[720px]:pt-12 max-[720px]:pb-[3.25rem]">
+            <div class="hero__content z-[2] max-w-[680px] pt-8 h-full relative max-[900px]:flex max-[900px]:flex-col max-[900px]:items-center">
+              <h1 class="m-0 text-[clamp(2rem,5vw,4.5rem)] text-primary-500 leading-[1.1] font-heading max-[900px]:text-[2.2rem] max-[540px]:text-[1.9rem]">{{ slide.title }}</h1>
+              <p class="eyebrow m-0 max-[900px]:m-0">{{ slide.eyebrow }}</p>
+              <h2 class="mt-2 mb-6 text-text-muted font-semibold text-[clamp(1.2rem,2vw,1.8rem)] font-subtitle max-[900px]:text-[1.1rem] max-[900px]:mb-4 max-[540px]:text-base">{{ slide.subtitle }}</h2>
+              <p class="lead text-[1.1rem] max-w-[40rem] mb-6 text-text-muted max-[900px]:text-base max-[900px]:mb-6 max-[540px]:text-[0.97rem]">{{ slide.lead }}</p>
+              <div class="hero__actions flex flex-wrap gap-3 items-center max-[900px]:justify-center max-[600px]:flex-col max-[600px]:items-stretch">
+                <a class="btn btn--primary inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3 font-bold no-underline border-none cursor-pointer bg-gradient-to-br from-primary-500 to-primary-700 text-text-inverse shadow-[0_10px_22px_rgba(139,111,124,0.25)] transition-transform duration-150 hover:-translate-y-0.5" [href]="slide.ctaContact.link">{{ slide.ctaContact.text }}</a>
+                <a class="btn btn--ghost btn--whatsapp inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-bold no-underline border border-primary-300/40 bg-background text-primary-700 transition-transform duration-150 hover:-translate-y-0.5" [href]="slide.ctaWhatsapp.link" target="_blank" rel="noopener">
+                  <img src="shared/logowpp.webp" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
+                  <span>{{ slide.ctaWhatsapp.text }}</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </ng-container>
-      </div>
-      <div class="carousel-controls">
-        <button class="control-btn prev" (click)="prev()" aria-label="Previous slide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-
-        <div class="indicators">
-          <button *ngFor="let slide of slides; let i = index" class="indicator" [class.active]="i === currentSlide"
-            (click)="setSlide(i)" [attr.aria-label]="'Go to slide ' + (i + 1)">
-          </button>
-        </div>
-
-        <button class="control-btn next" (click)="next()" aria-label="Next slide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <section class="who" id="quien-soy" #whoSection tabindex="-1" (focus)="onWhoFocus()">
-    <div class="section-header">
-      <h3>&iquest;Qui&eacute;n soy?</h3>
-      <p class="eyebrow">Un lugar seguro para tu historia, tu cuerpo y tu ritmo</p>
+        }
+      }
     </div>
-    <div class="who__body">
-      <div class="who__info" #whoInfo [class.show-lines]="whoLinesVisible">
-        <p class="who__copy">
-          <!-- <span class="who__line" style="--line-index: 0">Hola, soy <strong>Darla Karely Luje Tamayo</strong>.</span>
-          <span class="who__line who__line--gap" style="--line-index: 2">Soy Obstetra de formaci&oacute;n, con una Maestr&iacute;a en Epidemiolog&iacute;a y Salud Poblacional, con diplomado en Ecograf&iacute;a, Doppler y Colposcop&iacute;a.</span>
-          <span class="who__line who__line--gap" style="--line-index: 3">Más allá de mis estudios, soy una mujer comprometida con acompañar y escuchar a otras mujeres en cada etapa de su vida.</span>
-          <span class="who__line who__line--gap" style="--line-index: 4"><strong>Lo que hago</strong></span>
-          <span class="who__line who__line--gap" style="--line-index: 5">Acompa&ntilde;o y cuido tu salud en:</span>
-          <span class="who__line" style="--line-index: 6">- Salud sexual y reproductiva</span>
-          <span class="who__line" style="--line-index: 7">- Planificación familiar consciente</span>
-          <span class="who__line" style="--line-index: 8">- Control ginecológico y bienestar íntimo</span>
-          <span class="who__line" style="--line-index: 9">- Cuidado prenatal y posparto</span>
-          <span class="who__line" style="--line-index: 10">- Cambios del climaterio y la menopausia</span>
-          <span class="who__line who__line--gap" style="--line-index: 11"><strong>Mi manera de acompa&ntilde;arte</strong></span>
-          <span class="who__line who__line--gap" style="--line-index: 12">Trabajo desde la prevención, la educación y la escucha activa.</span>
-          <span class="who__line who__line--gap" style="--line-index: 13">Te ofrezco un espacio donde hay:</span>
-          <span class="who__line" style="--line-index: 14">&#x2728; Confianza</span>
-          <span class="who__line" style="--line-index: 15">&#x2728; Respeto</span>
-          <span class="who__line" style="--line-index: 16">&#x2728; información clara</span>
-          <span class="who__line" style="--line-index: 17">&#x2728; Un espacio seguro para ti</span>
-          <span class="who__line" style="--line-index: 18"> misión es que tomes decisiones libres e informadas, con el respaldo de la ciencia y una atención humana.</span> -->
-           
-          <span class="who__line" style="--line-index: 0">Soy <strong>Darla Karely Luje Tamayo</strong>.</span>
-          <span class="who__line who__line--gap" style="--line-index: 2">Obstetra con formación en Epidemiología, Salud Poblacional y Ecografía. Acompaño a mujeres en todas las etapas de su salud sexual y reproductiva.</span>
-          <span class="who__line who__line--gap" style="--line-index: 3">Te apoyo en: planificación familiar, control ginecológico, bienestar íntimo, cuidado prenatal y posparto, climaterio y menopausia.</span>
-          <span class="who__line who__line--gap" style="--line-index: 4">Aquí encontraras un espacio de escucha, confianza y privacidad para ti.</span>
-          
-        </p>
-      </div>
 
-      <div class="who__photo">
-        <div class="who__photo-frame">
-          <img src="home-general/who.webp" alt="Presentacion de Darla" width="2033" height="3843" loading="lazy" decoding="async" fetchpriority="high" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="services" id="servicios">
-    <div class="section-header">
-      <h3>Servicios</h3>
-      <p class="eyebrow">Lo que puedo hacer por ti</p>
-    </div>
-    <div class="cards-grid">
-      <article class="card service-card" *ngFor="let service of services"
-        [style.--service-img]="'url(' + service.image + ')'">
-        <div class="service-card__icon" aria-hidden="true">
-          <ng-container [ngSwitch]="service.icon">
-            <svg *ngSwitchCase="'prenatal-home'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
-              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 12.5 14 4.5l9.5 8" />
-              <path d="M7.5 11.5v10.5c0 .6.5 1.1 1.1 1.1H13v-6h2v6h4.4c.6 0 1.1-.5 1.1-1.1V11.5" />
-              <path d="M11.5 15.5c-.9 0-1.6.7-1.6 1.7 0 1.8 3.1 3.4 3.1 3.4s3.1-1.6 3.1-3.4c0-1-.7-1.7-1.6-1.7-.8 0-1.5.5-1.5 1.2 0-.7-.7-1.2-1.5-1.2Z" />
-            </svg>
-
-            <svg *ngSwitchCase="'profilaxis'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
-              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="14" cy="6.4" r="2.3" />
-              <path d="M14 8.7v4.8l-4 5.2" />
-              <path d="M14 13.5 18 16.8c.8.6 1 1.7.6 2.5-.4.9-1.4 1.3-2.3 1l-3-1" />
-              <path d="M9.6 12.3 14 11l4-1.3" />
-            </svg>
-
-            <svg *ngSwitchCase="'lactancia'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
-              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5h4" />
-              <path d="M11.8 8h4.4c.7 0 1.3.6 1.3 1.3v10.6c0 .9-.7 1.6-1.6 1.6h-4.8c-.9 0-1.6-.7-1.6-1.6V9.3c0-.7.6-1.3 1.3-1.3Z" />
-              <path d="M12.5 11h3.5" />
-              <path d="M12.5 13.5h3.5" />
-              <path d="M12.5 16h3.5" />
-              <path d="M13 5v2.2" />
-              <path d="M15 5v2.2" />
-            </svg>
-
-            <svg *ngSwitchCase="'postparto'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
-              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 22s-6.2-3.5-6.2-8.3c0-2.2 1.7-4.1 3.8-4.1 1.2 0 2.3.6 3 1.6.7-1 1.8-1.6 3-1.6 2.1 0 3.8 1.9 3.8 4.1C21.4 18.5 14 22 14 22Z" />
-              <path d="M12 13.8c.6-.9 1.7-1.4 2.7-1.1 1.3.3 2.1 1.6 1.7 2.9-.3 1-1.2 1.7-2.2 1.7h-.8" />
-            </svg>
-
-            <svg *ngSwitchCase="'planificacion'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
-              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 4.8 7.4 7.2v6.2c0 3.3 2.5 6.4 6.6 8 4.1-1.6 6.6-4.7 6.6-8V7.2L14 4.8Z" />
-              <path d="M11.4 13.7 13.4 15.7 17.4 11.8" />
-            </svg>
-
-            <svg *ngSwitchCase="'refuerzo'" viewBox="0 0 28 28" fill="none" stroke="currentColor"
-              stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 6.5 15.5 10l3.8.3-3 2.5.9 3.8-3.2-2.1-3.2 2.1.9-3.8-3-2.5 3.8-.3Z" />
-              <path d="M20.5 8.2 22 7.4" />
-              <path d="M19.2 5.8 19.8 4.2" />
-            </svg>
-
-            <svg *ngSwitchDefault viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 6.5 15.5 10l3.8.3-3 2.5.9 3.8-3.2-2.1-3.2 2.1.9-3.8-3-2.5 3.8-.3Z" />
-              <path d="M20.5 8.2 22 7.4" />
-              <path d="M19.2 5.8 19.8 4.2" />
-            </svg>
-          </ng-container>
-        </div>
-        <h4>{{ service.title }}</h4>
-        <p>{{ service.description }}</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="packages" id="paquetes">
-    <div class="section-header">
-      <h3>Paquetes</h3>
-      <p class="eyebrow">Planes claros y flexibles</p>
-      <p class="section-sub">Desliza para ver las opciones o elige la que mejor se adapte a tu momento.</p>
-    </div>
-    <div class="packages-carousel">
-      <button class="packages-control prev" (click)="scrollPackages(-1)" aria-label="Paquete anterior">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <div class="carousel-controls absolute bottom-[clamp(1.25rem,3vw,2rem)] left-1/2 -translate-x-1/2 flex items-center gap-5 z-30 bg-[rgba(255,248,243,0.8)] border border-primary-300/30 backdrop-blur-md py-2 px-6 rounded-full shadow-[0_12px_26px_rgba(191,132,156,0.2)] pointer-events-auto max-[900px]:static max-[900px]:translate-x-0 max-[900px]:mx-auto max-[900px]:mt-4 max-[900px]:w-[calc(100%-2.5rem)] max-[900px]:justify-center max-[720px]:gap-3 max-[720px]:w-[calc(100%-1.5rem)]">
+      <button class="control-btn prev bg-transparent border-none text-primary-700 cursor-pointer p-2 rounded-full grid place-items-center transition-colors duration-200 hover:bg-primary-100/50" (click)="prev()" aria-label="Previous slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M15 18l-6-6 6-6" />
         </svg>
       </button>
 
-      <div class="packages-window" #packagesWindow>
-        <div class="packages-track" role="list">
-          <article class="package-card" *ngFor="let pack of loopedPackages" role="listitem">
-            <div class="package-card__head">
-              <h4>{{ pack.name }}</h4>
-            </div>
-            <p class="eyebrow" style="margin: 0;"><strong>{{ pack.summary }}</strong></p>
-            <ul>
-              <li *ngFor="let detail of pack.details">{{ detail }}</li>
-            </ul>
-            <p class="why">{{ pack.whyItWorks }}</p>
-            <a class="btn btn--info" href="#contacto">Más información</a>
-          </article>
+      <div class="indicators flex gap-2">
+        @for (slide of slides; track slide.id; let i = $index) {
+          <button class="indicator w-2.5 h-2.5 rounded-full bg-primary-300/60 border-none cursor-pointer transition-all duration-300"
+            [class.active]="i === currentSlide()"
+            (click)="setSlide(i)" [attr.aria-label]="'Go to slide ' + (i + 1)">
+          </button>
+        }
+      </div>
+
+      <button class="control-btn next bg-transparent border-none text-primary-700 cursor-pointer p-2 rounded-full grid place-items-center transition-colors duration-200 hover:bg-primary-100/50" (click)="next()" aria-label="Next slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <ng-lottie
+      [options]="lottieOptions"
+      width="200px"
+      height="200px"
+      class="absolute right-8 bottom-8 opacity-70 max-md:hidden">
+    </ng-lottie>
+  </header>
+
+  <section id="quien-soy" class="who py-[clamp(2.5rem,5vw,3.75rem)_0] pt-[clamp(2.5rem,5vw,3.75rem)] scroll-pt-[90px]" #whoSection>
+    <div class="section-header mx-auto max-w-[1200px] px-6 mb-0 max-[720px]:mx-auto max-[720px]:mb-[1.4rem]">
+      <h3 class="m-0 text-[clamp(1.6rem,2.8vw,2.2rem)] text-primary-500 font-heading">¿Quién soy?</h3>
+      <p class="eyebrow m-0">Un lugar seguro para tu historia, tu cuerpo y tu ritmo</p>
+    </div>
+    <div class="who__body bg-[linear-gradient(135deg,rgba(255,250,247,0.4)),url('/backgrounds/bg_whov2.webp')] bg-cover bg-center border border-primary-100/50 rounded-[18px] p-6 shadow-[0_14px_34px_rgba(184,142,160,0.14)] max-w-[1200px] mx-auto grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-4 items-center max-[900px]:grid-cols-1 max-[900px]:text-center">
+      <div class="who__info grid gap-4 p-[clamp(2rem,2.4vw,3rem)] bg-transparent rounded-[14px] max-[900px]:p-4" #whoInfo>
+        <p class="who__copy m-0 grid gap-1">
+          <span class="who__line block" style="--line-index: 0">Soy <strong>Darla Karely Luje Tamayo</strong>.</span>
+          <span class="who__line who__line--gap block mt-1" style="--line-index: 2">Obstetra con formación en Epidemiología, Salud Poblacional y Ecografía. Acompaño a mujeres en todas las etapas de su salud sexual y reproductiva.</span>
+          <span class="who__line who__line--gap block mt-1" style="--line-index: 3">Te apoyo en: planificación familiar, control ginecológico, bienestar íntimo, cuidado prenatal y posparto, climaterio y menopausia.</span>
+          <span class="who__line who__line--gap block mt-1" style="--line-index: 4">Aquí encontraras un espacio de escucha, confianza y privacidad para ti.</span>
+        </p>
+      </div>
+
+      <div class="who__photo grid place-items-center h-full">
+        <div class="who__photo-frame relative w-full max-w-full aspect-[3/4] rounded-[18px] overflow-hidden shadow-[0_18px_40px_rgba(179,107,134,0.22)] bg-[radial-gradient(circle_at_30%_20%,#fff6ef,#fff)] p-[0.6rem]">
+          <img src="home-general/who.webp" alt="Presentacion de Darla" width="2033" height="3843" loading="lazy" decoding="async" fetchpriority="high" class="w-full h-full block rounded-[14px] object-cover object-[50%_32%]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="services section-reveal py-[clamp(2.5rem,5vw,3.75rem)_0] scroll-pt-[90px]">
+    <div class="section-header mx-auto max-w-[1200px] px-6 mb-0 max-[720px]:mb-[1.4rem]">
+      <h3 class="m-0 text-[clamp(1.6rem,2.8vw,2.2rem)] text-primary-500 font-heading">Servicios</h3>
+      <p class="eyebrow m-0">Lo que puedo hacer por ti</p>
+    </div>
+    <div class="cards-grid grid gap-4 max-w-[1200px] mx-auto px-6" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+      @for (service of services; track service.title) {
+        <article class="card service-card relative isolate overflow-hidden rounded-2xl border-2 border-primary-100/40 p-5 bg-background shadow-[0_12px_26px_rgba(184,142,160,0.16)] grid gap-1.5 place-items-center text-center text-text-inverse transition-all duration-200 hover:-translate-y-1"
+          [style.--service-img]="'url(' + service.image + ')'">
+          <div class="service-card__icon w-24 h-24 rounded-[18px] bg-transparent border-none grid place-items-center mx-auto text-text-inverse relative z-[1] transition-transform duration-400">
+            <svg class="w-12 h-12" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              @switch (service.icon) {
+                @case ('prenatal-home') {
+                  <path d="M4.5 12.5 14 4.5l9.5 8" />
+                  <path d="M7.5 11.5v10.5c0 .6.5 1.1 1.1 1.1H13v-6h2v6h4.4c.6 0 1.1-.5 1.1-1.1V11.5" />
+                  <path d="M11.5 15.5c-.9 0-1.6.7-1.6 1.7 0 1.8 3.1 3.4 3.1 3.4s3.1-1.6 3.1-3.4c0-1-.7-1.7-1.6-1.7-.8 0-1.5.5-1.5 1.2 0-.7-.7-1.2-1.5-1.2Z" />
+                }
+                @case ('profilaxis') {
+                  <circle cx="14" cy="6.4" r="2.3" />
+                  <path d="M14 8.7v4.8l-4 5.2" />
+                  <path d="M14 13.5 18 16.8c.8.6 1 1.7.6 2.5-.4.9-1.4 1.3-2.3 1l-3-1" />
+                  <path d="M9.6 12.3 14 11l4-1.3" />
+                }
+                @case ('planificacion') {
+                  <path d="M14 4.8 7.4 7.2v6.2c0 3.3 2.5 6.4 6.6 8 4.1-1.6 6.6-4.7 6.6-8V7.2L14 4.8Z" />
+                  <path d="M11.4 13.7 13.4 15.7 17.4 11.8" />
+                }
+                @case ('refuerzo') {
+                  <path d="M14 6.5 15.5 10l3.8.3-3 2.5.9 3.8-3.2-2.1-3.2 2.1.9-3.8-3-2.5 3.8-.3Z" />
+                  <path d="M20.5 8.2 22 7.4" />
+                  <path d="M19.2 5.8 19.8 4.2" />
+                }
+                @default {
+                  <path d="M14 6.5 15.5 10l3.8.3-3 2.5.9 3.8-3.2-2.1-3.2 2.1.9-3.8-3-2.5 3.8-.3Z" />
+                  <path d="M20.5 8.2 22 7.4" />
+                  <path d="M19.2 5.8 19.8 4.2" />
+                }
+              }
+            </svg>
+          </div>
+          <h4 class="m-0 text-[1.2rem] text-text-inverse font-heading relative z-[1]" style="text-shadow: 0 6px 18px rgba(0,0,0,0.35);">{{ service.title }}</h4>
+          <p class="m-0 text-text-inverse relative z-[1]" style="text-shadow: 0 6px 18px rgba(0,0,0,0.35);">{{ service.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="paquetes" class="packages section-reveal py-[clamp(2.5rem,5vw,3.75rem)_0] scroll-pt-[90px]">
+    <div class="section-header mx-auto max-w-[1200px] px-6 mb-0 max-[720px]:mb-[1.4rem]">
+      <h3 class="m-0 text-[clamp(1.6rem,2.8vw,2.2rem)] text-primary-500 font-heading">Paquetes</h3>
+      <p class="eyebrow m-0">Planes claros y flexibles</p>
+      <p class="section-sub text-text-muted mt-1 font-subtitle">Desliza para ver las opciones o elige la que mejor se adapte a tu momento.</p>
+    </div>
+    <div class="packages-carousel relative max-w-[1200px] mx-auto px-6 grid grid-cols-[auto_1fr_auto] gap-3 items-center max-[720px]:grid-cols-1">
+      <button class="packages-control prev bg-background text-primary-700 border border-primary-100/50 rounded-full w-[42px] h-[42px] grid place-items-center cursor-pointer shadow-[0_10px_24px_rgba(155,120,136,0.2)] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(155,120,136,0.24)] max-[720px]:hidden" (click)="scrollPackages(-1)" aria-label="Paquete anterior">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <div class="packages-window overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none]" #packagesWindow>
+        <div class="packages-track flex gap-4 py-0.5 w-max" role="list">
+          @for (pack of loopedPackages; track $index) {
+            <article class="package-card min-w-[280px] max-w-[320px] shrink-0 snap-center bg-background border border-primary-100/50 rounded-[18px] p-4 shadow-[0_12px_26px_rgba(184,142,160,0.18)] grid gap-2 transition-transform duration-200 hover:-translate-y-1" role="listitem">
+              <div class="package-card__head flex items-baseline justify-between gap-2">
+                <h4 class="m-0 text-primary-700">{{ pack.name }}</h4>
+              </div>
+              <p class="eyebrow m-0 font-bold"><strong>{{ pack.summary }}</strong></p>
+              <ul class="m-0 pl-5 text-text-muted">
+                @for (detail of pack.details; track $index) {
+                  <li>{{ detail }}</li>
+                }
+              </ul>
+              <p class="why text-text-muted font-semibold m-0">{{ pack.whyItWorks }}</p>
+              <a class="btn btn--info inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3 font-bold no-underline bg-background border border-primary-100/50 text-primary-700 shadow-none transition-transform duration-150 hover:-translate-y-0.5" href="#contacto">Más información</a>
+            </article>
+          }
         </div>
       </div>
 
-      <button class="packages-control next" (click)="scrollPackages(1)" aria-label="Paquete siguiente">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="packages-control next bg-background text-primary-700 border border-primary-100/50 rounded-full w-[42px] h-[42px] grid place-items-center cursor-pointer shadow-[0_10px_24px_rgba(155,120,136,0.2)] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(155,120,136,0.24)] max-[720px]:hidden" (click)="scrollPackages(1)" aria-label="Paquete siguiente">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M9 18l6-6-6-6" />
         </svg>
       </button>
     </div>
   </section>
 
-  <section class="testimonials" id="testimonios">
-    <div class="section-header">
-      <h3>Testimonios</h3>
-      <p class="eyebrow">La voz de las familias</p>
+  <section id="testimonios" class="testimonials section-reveal py-[clamp(2.5rem,5vw,3.75rem)_0] scroll-pt-[90px]">
+    <div class="section-header mx-auto max-w-[1200px] px-6 mb-0 max-[720px]:mb-[1.4rem]">
+      <h3 class="m-0 text-[clamp(1.6rem,2.8vw,2.2rem)] text-primary-500 font-heading">Testimonios</h3>
+      <p class="eyebrow m-0">La voz de las familias</p>
     </div>
-    <div class="cards-grid testimonials__grid">
-      <article class="testimonial" *ngFor="let testimonial of testimonials">
-        <div class="testimonial__profile">
-          <img class="testimonial__avatar" [src]="testimonial.testimonialImg" [attr.alt]="'Foto de ' + testimonial.name" width="78" height="78" loading="lazy" decoding="async" />
-          <div class="meta">
-            <strong>{{ testimonial.name }}</strong>
-            <span>{{ testimonial.role }}</span>
+    <div class="cards-grid testimonials__grid grid gap-4 max-w-[1200px] mx-auto px-6" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+      @for (testimonial of testimonials; track testimonial.name) {
+        <article class="testimonial grid gap-2 bg-[linear-gradient(145deg,#fff,#fff4ee)] border border-primary-100/50 rounded-2xl px-5 py-4">
+          <div class="testimonial__profile flex items-center gap-4">
+            <img class="testimonial__avatar w-[78px] h-[78px] rounded-full object-cover border-[3px] border-primary-100/50 shadow-[0_10px_22px_rgba(155,120,136,0.16),0_0_0_6px_rgba(180,107,134,0.08)] bg-white" [src]="testimonial.testimonialImg" [attr.alt]="'Foto de ' + testimonial.name" width="78" height="78" loading="lazy" decoding="async" />
+            <div class="meta flex flex-col gap-0 text-primary-700">
+              <strong>{{ testimonial.name }}</strong>
+              <span>{{ testimonial.role }}</span>
+            </div>
           </div>
-        </div>
-        <p class="message">"{{ testimonial.message }}"</p>
-      </article>
+          <p class="message m-0 italic text-text-muted">"{{ testimonial.message }}"</p>
+        </article>
+      }
     </div>
   </section>
 
-  
-  <section class="contact" id="contacto">
-    <div class="section-header">
-      <h3>Contacto y Cobertura</h3>
-      <p class="eyebrow">Agenda tu espacio</p>
+  <section id="contacto" class="contact section-reveal py-[clamp(2.5rem,5vw,3.75rem)_0] scroll-pt-[90px]">
+    <div class="section-header mx-auto max-w-[1200px] px-6 mb-0 max-[720px]:mb-[1.4rem]">
+      <h3 class="m-0 text-[clamp(1.6rem,2.8vw,2.2rem)] text-primary-500 font-heading">Contacto y Cobertura</h3>
+      <p class="eyebrow m-0">Agenda tu espacio</p>
     </div>
-    <div class="contact__grid contact__grid--wide">
-      <div class="contact__card contact__card--actions">
-        <div class="contact__actions" style="display: flex; flex-direction: column; gap: 1rem; justify-content: center;">
-          <h4 style="text-align: center;">Formas de contacto</h4>
-          <p>¿Tienes dudas o necesitas orientación? Escríbeme y buscaremos juntas la opción que te haga sentir tranquila. Estoy aquí para acompañarte.</p>
-          <button type="button" class="btn btn--ghost" (click)="copyToClipboard(contactDetails.email, 'Correo')">
+    <div class="contact__grid contact__grid--wide grid gap-4 max-w-[1200px] mx-auto px-6" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <div class="contact__card contact__card--actions relative overflow-hidden bg-background border border-primary-100/50 rounded-[18px] p-8 shadow-[0_12px_26px_rgba(184,142,160,0.16)] grid gap-2.5">
+        <div class="contact__actions flex flex-col gap-2 justify-center">
+          <h4 class="m-0 text-center">Formas de contacto</h4>
+          <p class="m-0">¿Tienes dudas o necesitas orientación? Escríbeme y buscaremos juntas la opción que te haga sentir tranquila. Estoy aquí para acompañarte.</p>
+          <button type="button" class="btn btn--ghost inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3 font-bold w-full bg-background border border-primary-100/50 text-primary-700 shadow-none transition-transform duration-150 hover:-translate-y-0.5" (click)="copyToClipboard(contactDetails.email, 'Correo')">
             darlaluje&#64;gmail.com
           </button>
-          <a class="btn btn--ghost" [href]="'tel:+' + contactDetails.phoneValue">Llamar {{ contactDetails.phoneDisplay }}</a>
-          <a class="btn btn--whatsapp btn--primary" [href]="contactDetails.whatsappLink" target="_blank" rel="noopener">
+          <a class="btn btn--ghost inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3 font-bold w-full bg-background border border-primary-100/50 text-primary-700 shadow-none transition-transform duration-150 hover:-translate-y-0.5" [href]="'tel:+' + contactDetails.phoneValue">Llamar {{ contactDetails.phoneDisplay }}</a>
+          <a class="btn btn--whatsapp btn--primary inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3 font-bold w-full bg-gradient-to-br from-primary-500 to-primary-700 text-text-inverse border-none shadow-[0_10px_22px_rgba(139,111,124,0.25)] transition-transform duration-150 hover:-translate-y-0.5" [href]="contactDetails.whatsappLink" target="_blank" rel="noopener">
             <img src="shared/logowpp.webp" alt="WhatsApp" width="22" height="22" loading="lazy" decoding="async" />
             <span>WhatsApp</span>
           </a>
         </div>
-        <small *ngIf="copyStatus" class="copy-status">{{ copyStatus }}</small>
+        @if (copyStatus()) {
+          <small class="copy-status text-primary-700 font-semibold">{{ copyStatus() }}</small>
+        }
       </div>
 
-      <div class="contact__card contact__card--map">
-        <h4>Mi cobertura</h4>
-        <p>Atiendo a domicilio y coordino visitas en:</p>
-        <ul>
-          <li *ngFor="let area of coverageAreas">{{ area }}</li>
+      <div class="contact__card contact__card--map bg-background border border-primary-100/50 rounded-[18px] p-8 shadow-[0_12px_26px_rgba(184,142,160,0.16)] grid gap-2.5">
+        <h4 class="m-0">Mi cobertura</h4>
+        <p class="m-0 mb-1">Atiendo a domicilio y coordino visitas en:</p>
+        <ul class="m-0 pl-5 text-text-muted">
+          @for (area of coverageAreas; track area) {
+            <li>{{ area }}</li>
+          }
         </ul>
-        <div class="map-frame" aria-label="Mapa de cobertura por sectores">
+        <div class="map-frame rounded-[14px] overflow-hidden shadow-[0_10px_22px_rgba(184,142,160,0.18)] border border-primary-100/50 bg-background aspect-[4/3]">
           <iframe
             src="https://www.openstreetmap.org/export/embed.html?bbox=-78.54%2C-0.32%2C-78.34%2C-0.11&amp;layer=mapnik"
-            style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            class="w-full h-full" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa de cobertura por sectores"></iframe>
         </div>
       </div>
     </div>
   </section>
 
-
-  <section class="policies" id="politicas">
-    <div class="section-header">
-      <h3>Políticas básicas</h3>
-      <p class="eyebrow">Transparencia</p>
+  <section id="politicas" class="policies py-[clamp(2.5rem,5vw,3.75rem)_0] scroll-pt-[90px]">
+    <div class="section-header mx-auto max-w-[1200px] px-6 mb-0 max-[720px]:mb-[1.4rem]">
+      <h3 class="m-0 text-[clamp(1.6rem,2.8vw,2.2rem)] text-primary-500 font-heading">Políticas básicas</h3>
+      <p class="eyebrow m-0">Transparencia</p>
     </div>
-    <div class="policies__grid">
-      <article>
-        <h4>Respeto y consentimiento</h4>
-        <p>Cada paso se hace con tu autorización, un lenguaje claro y tu privacidad cuidada.</p>
+    <div class="policies__grid grid gap-4 max-w-[1200px] mx-auto px-6" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+      <article class="bg-background border border-primary-100/50 rounded-[14px] p-4 shadow-[0_10px_24px_rgba(184,142,160,0.16)]">
+        <h4 class="m-0">Respeto y consentimiento</h4>
+        <p class="m-0">Cada paso se hace con tu autorización, un lenguaje claro y tu privacidad cuidada.</p>
       </article>
-      <article>
-        <h4>Confidencialidad</h4>
-        <p>Tu información se maneja con reserva profesional y respaldo documentado.</p>
+      <article class="bg-background border border-primary-100/50 rounded-[14px] p-4 shadow-[0_10px_24px_rgba(184,142,160,0.16)]">
+        <h4 class="m-0">Confidencialidad</h4>
+        <p class="m-0">Tu información se maneja con reserva profesional y respaldo documentado.</p>
       </article>
-      <article>
-        <h4>Enfoque basado en evidencia</h4>
-        <p>Las recomendaciones siguen guías actualizadas y se adaptan a tu contexto familiar y cultural.</p>
+      <article class="bg-background border border-primary-100/50 rounded-[14px] p-4 shadow-[0_10px_24px_rgba(184,142,160,0.16)]">
+        <h4 class="m-0">Enfoque basado en evidencia</h4>
+        <p class="m-0">Las recomendaciones siguen guías actualizadas y se adaptan a tu contexto familiar y cultural.</p>
       </article>
-      <article>
-        <h4>Derivaciones seguras</h4>
-        <p>Si identificamos algún riesgo, coordino con la red de salud para garantizar continuidad de cuidados.</p>
+      <article class="bg-background border border-primary-100/50 rounded-[14px] p-4 shadow-[0_10px_24px_rgba(184,142,160,0.16)]">
+        <h4 class="m-0">Derivaciones seguras</h4>
+        <p class="m-0">Si identificamos algún riesgo, coordino con la red de salud para garantizar continuidad de cuidados.</p>
       </article>
     </div>
   </section>
 
   <app-footer></app-footer>
 </main>
-
-
-
-
-
-
-
-
-
