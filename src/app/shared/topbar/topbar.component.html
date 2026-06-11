@@ -1,29 +1,55 @@
-﻿<header class="topbar">
-    <div class="topbar__container">
-        <div class="topbar__logo">
-            <img src="shared/ginecologia_logo.webp" alt="Warmy Munai" width="30" height="30" loading="eager" decoding="async"/>
-            <a routerLink="/" (click)="closeMenu()">warmy munai</a>
+﻿<header class="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-primary-100/50 py-1">
+    <div class="max-w-7xl mx-auto px-[clamp(1rem,3vw,2rem)] flex items-center justify-between gap-4 w-full box-border">
+        <div class="font-heading font-bold text-xl z-[1002] flex items-center justify-center gap-2">
+            <img src="shared/ginecologia_logo.webp" alt="Warmy Munai" width="30" height="30" loading="eager" decoding="async" />
+            <a routerLink="/" (click)="closeMenu()" class="no-underline text-primary-500 transition-colors duration-200 hover:text-primary-700">warmy munai</a>
         </div>
 
-        <button class="hamburger" [class.active]="isMenuOpen" (click)="toggleMenu()" aria-label="Menu">
-            <span></span>
-            <span></span>
-            <span></span>
+        <button class="hidden max-md:flex max-md:flex-col max-md:justify-between max-md:w-[30px] max-md:h-[21px] max-md:bg-transparent max-md:border-none max-md:cursor-pointer max-md:p-0 max-md:z-[1002] max-md:ml-auto"
+                [class.active]="isMenuOpen()"
+                (click)="toggleMenu()"
+                aria-label="Menu"
+                [attr.aria-expanded]="isMenuOpen()">
+            <span class="block w-full h-[3px] bg-primary-500 rounded-[3px] transition-all duration-300 ease-in-out"
+                  [class.translate-y-[9px]]="isMenuOpen()"
+                  [class.rotate-45]="isMenuOpen()"></span>
+            <span class="block w-full h-[3px] bg-primary-500 rounded-[3px] transition-all duration-300 ease-in-out"
+                  [class.opacity-0]="isMenuOpen()"></span>
+            <span class="block w-full h-[3px] bg-primary-500 rounded-[3px] transition-all duration-300 ease-in-out"
+                  [class.-translate-y-[9px]]="isMenuOpen()"
+                  [class.-rotate-45]="isMenuOpen()"></span>
         </button>
 
-        <nav class="topbar__nav" [class.open]="isMenuOpen">
-            <a routerLink="/" fragment="inicio" [class.active]="activeSection === 'inicio'" (click)="navigateTo('inicio', $event)">Inicio</a>
-            <a routerLink="/" fragment="quien-soy" [class.active]="activeSection === 'quien-soy'" (click)="navigateTo('quien-soy', $event)">Quién soy</a>
-            <a routerLink="/" fragment="servicios" [class.active]="activeSection === 'servicios'" (click)="navigateTo('servicios', $event)">Servicios</a>
-            <a routerLink="/" fragment="paquetes" [class.active]="activeSection === 'paquetes'" (click)="navigateTo('paquetes', $event)">Paquetes</a>
-            <a routerLink="/" fragment="contacto" [class.active]="activeSection === 'contacto'" (click)="navigateTo('contacto', $event)">Contacto</a>
-            <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">Blog</a>
+        <nav class="topbar__nav flex gap-6 max-md:fixed max-md:inset-0 max-md:bg-background max-md:flex-col max-md:items-center max-md:justify-center max-md:gap-8 max-md:translate-x-full max-md:transition-transform max-md:duration-300 max-md:ease-in-out max-md:z-[1001]"
+             [class.open]="isMenuOpen()">
+            <a routerLink="/" fragment="inicio" class="topbar__nav-link no-underline text-text-muted font-medium text-[0.95rem] transition-colors duration-200 relative inline-flex py-[0.35rem] max-md:text-2xl max-md:py-2 hover:text-primary-500"
+               [class.active]="activeSection() === 'inicio'"
+               (click)="navigateTo('inicio', $event)">Inicio</a>
+            <a routerLink="/" fragment="quien-soy" class="topbar__nav-link no-underline text-text-muted font-medium text-[0.95rem] transition-colors duration-200 relative inline-flex py-[0.35rem] max-md:text-2xl max-md:py-2 hover:text-primary-500"
+               [class.active]="activeSection() === 'quien-soy'"
+               (click)="navigateTo('quien-soy', $event)">Quién soy</a>
+            <a routerLink="/" fragment="servicios" class="topbar__nav-link no-underline text-text-muted font-medium text-[0.95rem] transition-colors duration-200 relative inline-flex py-[0.35rem] max-md:text-2xl max-md:py-2 hover:text-primary-500"
+               [class.active]="activeSection() === 'servicios'"
+               (click)="navigateTo('servicios', $event)">Servicios</a>
+            <a routerLink="/" fragment="paquetes" class="topbar__nav-link no-underline text-text-muted font-medium text-[0.95rem] transition-colors duration-200 relative inline-flex py-[0.35rem] max-md:text-2xl max-md:py-2 hover:text-primary-500"
+               [class.active]="activeSection() === 'paquetes'"
+               (click)="navigateTo('paquetes', $event)">Paquetes</a>
+            <a routerLink="/" fragment="contacto" class="topbar__nav-link no-underline text-text-muted font-medium text-[0.95rem] transition-colors duration-200 relative inline-flex py-[0.35rem] max-md:text-2xl max-md:py-2 hover:text-primary-500"
+               [class.active]="activeSection() === 'contacto'"
+               (click)="navigateTo('contacto', $event)">Contacto</a>
+            <a routerLink="/blog" routerLinkActive="active" class="topbar__nav-link no-underline text-text-muted font-medium text-[0.95rem] transition-colors duration-200 relative inline-flex py-[0.35rem] max-md:text-2xl max-md:py-2 hover:text-primary-500"
+               (click)="closeMenu()">Blog</a>
         </nav>
     </div>
 </header>
 
-<a *ngIf="showFab" class="fab-whatsapp" [href]="whatsappLink" target="_blank" rel="noopener"
-    aria-label="Contactar por WhatsApp">
-    <span class="fab-whatsapp__label">Reserva</span>
-    <img src="shared/logowpp.webp" alt="wpp" width="30" height="30" loading="lazy" decoding="async">
-</a>
+@if (showFab()) {
+    <a class="fab-whatsapp fixed bottom-8 right-5 min-w-[60px] h-14 bg-[#25D366] text-white rounded-full flex items-center gap-2 px-4 shadow-[0_4px_20px_rgba(37,211,102,0.4)] z-[2000] transition-all duration-200 no-underline font-bold hover:scale-110 hover:shadow-[0_6px_24px_rgba(37,211,102,0.5)] max-[640px]:bottom-5 max-[640px]:left-4 max-[640px]:right-auto"
+       [href]="whatsappLink"
+       target="_blank"
+       rel="noopener"
+       aria-label="Contactar por WhatsApp">
+        <span class="text-[0.95rem]">Reserva</span>
+        <img src="shared/logowpp.webp" alt="wpp" width="30" height="30" loading="lazy" decoding="async" />
+    </a>
+}

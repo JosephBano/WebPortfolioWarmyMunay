@@ -1,39 +1,95 @@
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { BLOG_CATEGORIES, BLOG_POSTS } from './blog.data';
-import { BlogCategory, BlogCategoryBlock, BlogPost, computeReadTime, isRecentlyPublished, slugFromTitle } from './blog.model';
+import { MarkdownComponent } from 'ngx-markdown';
+import { map, switchMap } from 'rxjs/operators';
+import { BLOG_CATEGORIES, BlogCategory, BlogCategoryBlock, BlogPost, isRecentlyPublished, slugFromTitle } from './blog.model';
+import { BlogContentService } from './blog-content.service';
 import { FooterComponent } from '../shared/footer/footer.component';
+import { DOCUMENT } from '@angular/common';
+import { SeoService } from '../core/seo.service';
 
 @Component({
   selector: 'app-blog-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink, FooterComponent],
+  imports: [RouterLink, FooterComponent, MarkdownComponent],
   templateUrl: './blog-detail.component.html',
   styleUrl: './blog-detail.component.scss'
 })
-export class BlogDetailComponent implements OnInit {
-  post?: BlogPost;
-  categories: BlogCategoryBlock[] = BLOG_CATEGORIES;
-  private isBrowser = false;
-  private currentSlug: string | null = null;
+export class BlogDetailComponent {
+  /**
+   * Post cargado vía `BlogContentService.getPost(slug)`. `null` mientras
+   * el fetch está en curso o cuando el slug no existe. El template usa
+   * `@if (post()) { … } @else if (loading()) { … } @else { … }` para
+   * mostrar contenido, loading o 404 según corresponda.
+   */
+  readonly post = signal<BlogPost | null>(null);
+  /**
+   * `true` hasta que el `getPost()` resuelve (sea con datos o null).
+   * En SSR/prerender la app no se considera estable hasta que todos
+   * los fetches completen, así que el HTML capturado ya muestra el
+   * post (o el 404) — no llega a verse "Cargando..." en producción.
+   */
+  readonly loading = signal<boolean>(true);
+  readonly categories: BlogCategoryBlock[] = BLOG_CATEGORIES;
 
-  constructor(
-    private route: ActivatedRoute,
-    @Inject(PLATFORM_ID) platformId: Object
-  ) {
-    this.isBrowser = isPlatformBrowser(platformId);
+  private readonly route = inject(ActivatedRoute);
+  private readonly blogService = inject(BlogContentService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly seoService = inject(SeoService);
+  private readonly document = inject(DOCUMENT);
+
+  constructor() {
+    this.route.paramMap.pipe(
+      map((params) => params.get('slug') ?? ''),
+      switchMap((slug) => this.blogService.getPost(slug)),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((post) => {
+      this.post.set(post ?? null);
+      this.loading.set(false);
+
+      if (post) {
+        this.seoService.setPage({
+          title: post.title,
+          description: post.excerpt || '',
+          image: post.image ? `https://obs-darla-tamayo.netlify.app/${post.image}` : undefined
+        });
+        this.setJsonLd(post);
+      }
+    });
+
+    this.destroyRef.onDestroy(() => {
+      const script = this.document.getElementById('json-ld-article');
+      if (script) {
+        script.remove();
+      }
+    });
   }
 
-  ngOnInit(): void {
-    const slug = this.route.snapshot.paramMap.get('slug');
-    this.post = BLOG_POSTS.find((item) => this.slugFor(item) === slug);
-    this.currentSlug = slug ?? (this.post ? this.slugFor(this.post) : null);
-    if (this.isBrowser && this.currentSlug) {
-      if (this.post) {
-        this.markPostAsRead(this.currentSlug);
-      }
+  private setJsonLd(post: BlogPost) {
+    let script = this.document.getElementById('json-ld-article') as HTMLScriptElement;
+    if (!script) {
+      script = this.document.createElement('script');
+      script.type = 'application/ld+json';
+      script.id = 'json-ld-article';
+      this.document.head.appendChild(script);
     }
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": post.title,
+      "datePublished": post.publishedAt || '2026-06-11',
+      "author": { "@type": "Person", "name": "Darla Karely Luje Tamayo" },
+      "publisher": { 
+        "@type": "Organization",
+        "name": "Obs. Darla Karely Luje Tamayo",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://obs-darla-tamayo.netlify.app/shared/ginecologia_logo.webp"
+        }
+      }
+    };
+    script.text = JSON.stringify(jsonLd);
   }
 
   categoryLabel(category: BlogCategory): string {
@@ -51,32 +107,16 @@ export class BlogDetailComponent implements OnInit {
     return d.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
   }
 
-  readTime(post?: BlogPost): string {
+  readTime(post?: BlogPost | null): string {
     if (!post) return '';
-    return computeReadTime(post.content);
+    // El service pre-computa `readTime` en el metadata con la
+    // misma función que en el listado, así que el valor es
+    // consistente entre la card de /blog y el detail.
+    return post.readTime ?? '';
   }
 
-  isRecent(post?: BlogPost): boolean {
+  isRecent(post?: BlogPost | null): boolean {
     if (!post?.publishedAt) return false;
     return isRecentlyPublished(post.publishedAt);
   }
-
-  formatParagraph(paragraph: string): string {
-    return paragraph.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  }
-
-  private readCookieName(slug: string): string {
-    return `blog_read_${slug}`;
-  }
-
-  private markPostAsRead(slug: string): void {
-    this.setCookie(this.readCookieName(slug), 'read', 180);
-  }
-
-  private setCookie(name: string, value: string, days: number): void {
-    const date = new Date();
-    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-    document.cookie = `${name}=${value}; expires=${date.toUTCString()}; path=/`;
-  }
-
 }
