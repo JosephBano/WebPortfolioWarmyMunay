@@ -1,15 +1,208 @@
-/* BlogDetailComponent — SCSS residual.
- *
- * El componente tiene layout completamente basado en Tailwind v4
- * utilities inline en blog-detail.component.html (palette tokens,
- * gradientes, grid, espaciado, sombras, scrollbar). Este archivo
- * sólo contiene `:host` porque Angular aplica view encapsulation
- * y no hay utility class para el host element del componente.
- *
- * Si en el futuro se agrega un `::after` decorativo, keyframe
- * animation o scrollbar styling que no tenga equivalente Tailwind,
- * agregarlo aquí usando `var(--color-*)` del @theme.
+/* BlogDetailComponent — vista de un post individual.
+ * Mismo lenguaje visual que BlogComponent (blog.component.scss).
+ * Tokens consumidos: --color-primary-*, --color-cta-*, --color-text-*
+ * y --font-heading (definidos en el @theme de styles.scss).
  */
 :host {
   display: block;
+}
+
+.blog-detail {
+  min-height: 100vh;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(circle at 30% 0%, var(--color-primary-100), transparent 55%),
+    var(--color-background);
+  color: var(--color-text);
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.blog-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-primary-500);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.blog-detail__back:hover {
+  color: var(--color-primary-700);
+}
+
+.blog-detail__head {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.blog-detail__meta {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.blog-detail__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-primary-700);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.blog-detail__excerpt {
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 65ch;
+}
+
+.blog-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.blog-detail__cover {
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--color-primary-100);
+  box-shadow: 0 24px 50px -20px rgba(139, 111, 124, 0.3);
+  background: #f7f2f6;
+  aspect-ratio: 16/9;
+}
+
+.blog-detail__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.blog-detail__body {
+  background: white;
+  border-radius: 22px;
+  border: 1px solid var(--color-primary-100);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: 0 16px 32px -12px rgba(139, 111, 124, 0.12);
+  line-height: 1.75;
+  color: var(--color-text);
+  font-size: 1.02rem;
+}
+
+.blog-detail__body :is(p, ul, ol, blockquote) {
+  margin: 0 0 1.1em;
+}
+
+.blog-detail__body :is(h2, h3, h4) {
+  font-family: var(--font-display);
+  color: var(--color-primary-700);
+  margin: 1.5em 0 0.5em;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.blog-detail__body h2 { font-size: 1.6rem; }
+.blog-detail__body h3 { font-size: 1.3rem; }
+.blog-detail__body h4 { font-size: 1.1rem; }
+
+.blog-detail__body a {
+  color: var(--color-primary-500);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.blog-detail__body a:hover {
+  color: var(--color-primary-700);
+}
+
+.blog-detail__body strong {
+  color: var(--color-primary-900);
+  font-weight: 700;
+}
+
+.blog-detail__body em {
+  color: var(--color-primary-700);
+  font-style: italic;
+}
+
+.blog-detail__body blockquote {
+  border-left: 3px solid var(--color-primary-500);
+  padding: 0.5em 0 0.5em 1.2em;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.blog-detail__body ul,
+.blog-detail__body ol {
+  padding-left: 1.5rem;
+}
+
+.blog-detail__body li {
+  margin-bottom: 0.4em;
+}
+
+.blog-detail__body code {
+  background: var(--color-primary-100);
+  color: var(--color-primary-900);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.blog-detail__body pre {
+  background: #2d2a27;
+  color: #f7f0ea;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.blog-detail__body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* CHIPS (reusar las del blog.component.scss vía :host-context) */
+:host ::ng-deep .blog-chip--neutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--color-primary-300) 50%, transparent);
+  background: var(--color-primary-100);
+  color: var(--color-primary-900);
+  white-space: nowrap;
+}
+
+.blog-detail__status {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-text-muted);
+}
+
+.blog-detail__status p {
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 680px) {
+  .blog-detail__cover {
+    aspect-ratio: 4/3;
+  }
 }
