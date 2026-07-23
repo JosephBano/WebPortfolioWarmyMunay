@@ -1,3 +1,38 @@
+/* Tailwind v4 — solo lo usa el blog (BlogComponent + BlogDetailComponent)
+   que expresan el layout completo en utility classes. Home / footer /
+   topbar siguen con el design system propio de :root más abajo. */
+@source "./src/**/*.{html,ts}";
+@source not "./src/**/*.spec.ts";
+@import "tailwindcss";
+
+/* Design tokens consumidos por las utility classes del blog.
+   Mapeamos la paleta semántica (malva / arena / cream / tierra) al
+   namespace `--color-*` de Tailwind para mantener una sola fuente de
+   verdad: cambiar un token aquí (o en :root) actualiza a la vez el
+   CSS custom y las utilities que el blog usa inline. */
+@theme {
+  /* Surface */
+  --color-background: var(--cream);
+  --color-text: var(--tierra);
+  --color-text-muted: var(--tierra-muted);
+  --color-text-inverse: var(--inverse);
+
+  /* Primary (malva) */
+  --color-primary-100: #EFE4EA;
+  --color-primary-300: #C4A8BB;
+  --color-primary-500: #8B6F7C;
+  --color-primary-700: #6B4F5C;
+  --color-primary-900: #3F2D34;
+
+  /* Call-to-action (arena) */
+  --color-cta-100: #F5EDE0;
+  --color-cta-300: #CFB786;
+  --color-cta-900: #7A5E36;
+
+  /* Display font utility (consumido por `class="font-heading"`) */
+  --font-heading: var(--font-display);
+}
+
 :root{
   --malva-500:#8B6F7C; --malva-700:#6B4F5C;
   --arena:#B5915A; --arena-soft:#CFB786; --arena-text:#7A5E36;
@@ -46,7 +81,7 @@ html[data-font="cormorant"]{ --font-display:"Cormorant Garamond", Georgia, serif
 html[data-accent="malva"]{ --accent:var(--malva-500); --accent-700:var(--malva-700); }
 
 *{ box-sizing:border-box; margin:0; padding:0; }
-html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; scroll-padding-top:90px; }
 body{
   font-family:var(--font-body);
   background:var(--cream);
