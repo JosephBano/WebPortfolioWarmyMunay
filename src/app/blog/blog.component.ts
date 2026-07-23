@@ -4,7 +4,6 @@ import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BLOG_CATEGORIES, BlogCategory, BlogCategoryBlock, BlogPost, isRecentlyPublished, slugFromTitle } from './blog.model';
 import { BlogContentService } from './blog-content.service';
-import { FooterComponent } from '../shared/footer/footer.component';
 import { SeoService } from '../core/seo.service';
 
 interface CategoryView {
@@ -17,7 +16,7 @@ interface CategoryView {
 @Component({
   selector: 'app-blog',
   standalone: true,
-  imports: [RouterLink, FooterComponent],
+  imports: [RouterLink],
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.scss'
 })

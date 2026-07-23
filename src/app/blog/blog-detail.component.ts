@@ -5,14 +5,13 @@ import { MarkdownComponent, provideMarkdown } from 'ngx-markdown';
 import { map, switchMap } from 'rxjs/operators';
 import { BLOG_CATEGORIES, BlogCategory, BlogCategoryBlock, BlogPost, isRecentlyPublished, slugFromTitle } from './blog.model';
 import { BlogContentService } from './blog-content.service';
-import { FooterComponent } from '../shared/footer/footer.component';
 import { DOCUMENT } from '@angular/common';
 import { SeoService } from '../core/seo.service';
 
 @Component({
   selector: 'app-blog-detail',
   standalone: true,
-  imports: [RouterLink, FooterComponent, MarkdownComponent],
+  imports: [RouterLink, MarkdownComponent],
   // Wave 2 — T0014: provideMarkdown() is scoped here so the marked
   // dependency is only bundled when the blog detail route is loaded.
   providers: [provideMarkdown()],
