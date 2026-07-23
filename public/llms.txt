@@ -1,0 +1,61 @@
+# Warmi Munay — llms.txt
+
+> Sitio oficial de la Obstetra Darla Karely Luje Tamayo. Acompañamiento en salud sexual y reproductiva, control prenatal, posparto, climaterio y bienestar íntimo en Quito, Tumbaco y Cumbayá, Ecuador.
+
+## Sitio
+- [Inicio](https://obs-darla-tamayo.netlify.app/): Presentación, servicios y contacto.
+- [Blog](https://obs-darla-tamayo.netlify.app/blog): Artículos sobre salud femenina, embarazo, lactancia y bienestar íntimo.
+- [Contacto](https://obs-darla-tamayo.netlify.app/#contacto): WhatsApp +593 96 111 3999, correo darla.luje@gmail.com.
+
+## Servicios principales
+- Salud sexual y planificación familiar
+- Control prenatal y posparto integral
+- Control ginecológico y bienestar íntimo
+- Menopausia y climaterio
+
+## Paquetes
+- Método Anticonceptivo Ideal
+- Revisión Anual Integral
+- Consulta Preconcepcional
+- Plan Prenatal (más elegido)
+- Plan Postparto
+
+## Posts del blog (26)
+- [Autocuidado realista: pequeñas acciones que generan impacto](https://obs-darla-tamayo.netlify.app/blog/autocuidado-realista-pequenas-acciones-que-generan-impacto)
+- [Autoexploración mamaria: cómo hacerla correctamente](https://obs-darla-tamayo.netlify.app/blog/autoexploracion-mamaria-como-hacerla-correctamente)
+- [Cambios en la sexualidad durante la menopausia](https://obs-darla-tamayo.netlify.app/blog/cambios-en-la-sexualidad-durante-la-menopausia)
+- [Ciclo menstrual: cómo entenderlo sin confusiones](https://obs-darla-tamayo.netlify.app/blog/como-entender-tu-ciclo-menstrual-sin-confusiones)
+- [Energía diaria sin estimulantes](https://obs-darla-tamayo.netlify.app/blog/como-mejorar-tu-energia-diaria-sin-recurrir-a-estimulantes)
+- [Bolsa de maternidad: cómo prepararla](https://obs-darla-tamayo.netlify.app/blog/como-preparar-bolsa-de-maternidad)
+- [Control prenatal a domicilio en Quito](https://obs-darla-tamayo.netlify.app/blog/control-prenatal-a-domicilio-quito)
+- [Acompañamiento: cuando una paciente encuentra su voz](https://obs-darla-tamayo.netlify.app/blog/cuando-una-paciente-encuentra-su-voz-una-historia-real)
+- [El cuerpo que cambia: reflexión sobre las etapas femeninas](https://obs-darla-tamayo.netlify.app/blog/el-cuerpo-que-cambia-reflexion-sobre-las-etapas-femeninas)
+- [Flujo vaginal: lo normal, lo que no, y cuándo consultar](https://obs-darla-tamayo.netlify.app/blog/flujo-vaginal-lo-normal-lo-que-no-y-cuando-consultar)
+- [ITS más frecuentes en mujeres: síntomas y prevención](https://obs-darla-tamayo.netlify.app/blog/its-mas-frecuentes-en-mujeres-sintomas-y-prevencion)
+- [Lactancia materna: primeras 72 horas](https://obs-darla-tamayo.netlify.app/blog/lactancia-materna-primeras-72-horas)
+- [Métodos anticonceptivos modernos: cómo elegir uno para ti](https://obs-darla-tamayo.netlify.app/blog/metodos-anticonceptivos-modernos-como-elegir-uno-para-ti)
+- [Nutrición segura durante el embarazo: qué priorizar](https://obs-darla-tamayo.netlify.app/blog/nutricion-segura-durante-el-embarazo-que-priorizar)
+- [Papanicolaou y VPH: por qué son esenciales en tu prevención](https://obs-darla-tamayo.netlify.app/blog/papanicolaou-y-vph-por-que-son-esenciales-en-tu-prevencion)
+- [Perimenopausia: primeros signos y cómo manejarlos](https://obs-darla-tamayo.netlify.app/blog/perimenopausia-primeros-signos-y-como-manejarlos)
+- [Primeras semanas de lactancia: lo que nadie te explica](https://obs-darla-tamayo.netlify.app/blog/primeras-semanas-de-lactancia-lo-que-nadie-te-explica)
+- [Primer trimestre: qué esperar y cómo prepararte](https://obs-darla-tamayo.netlify.app/blog/primer-trimestre-que-esperar-y-como-prepararte)
+- [Plan de parto: qué es y cómo hacerlo](https://obs-darla-tamayo.netlify.app/blog/que-es-el-plan-de-parto-y-como-hacerlo)
+- [Recuperación física del posparto: pasos realistas](https://obs-darla-tamayo.netlify.app/blog/recuperacion-fisica-del-posparto-pasos-realistas)
+- [Salud emocional femenina: cuándo pedir ayuda](https://obs-darla-tamayo.netlify.app/blog/salud-emocional-femenina-cuando-pedir-ayuda)
+- [Salud mental posparto: comprender las emociones](https://obs-darla-tamayo.netlify.app/blog/salud-mental-posparto-comprender-las-emociones)
+- [Salud ósea después de los 45: prevención de osteoporosis](https://obs-darla-tamayo.netlify.app/blog/salud-osea-despues-de-los-45-prevencion-de-osteoporosis)
+- [Señales de alarma en el embarazo](https://obs-darla-tamayo.netlify.app/blog/senales-de-alarma-en-el-embarazo)
+- [Ser mujer en el consultorio: lo que aprendí acompañando vidas](https://obs-darla-tamayo.netlify.app/blog/ser-mujer-en-el-consultorio-lo-que-aprendi-acompanando-vidas)
+- [Signos de alarma durante el embarazo: cuándo consultar](https://obs-darla-tamayo.netlify.app/blog/signos-de-alarma-durante-el-embarazo-cuando-consultar)
+
+## Cobertura
+- Quito (Cumbayá, Tumbaco y valles de los Chillos)
+- Modalidad: consulta presencial y visitas a domicilio.
+
+## Contacto
+- WhatsApp: https://wa.me/593961113999
+- Teléfono: +593 96 111 3999
+- Correo: darla.luje@gmail.com
+
+## Idioma
+- Español (es-EC).
