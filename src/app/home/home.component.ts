@@ -1,12 +1,13 @@
-import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList, Inject, PLATFORM_ID, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, ViewChildren, QueryList, Inject, PLATFORM_ID, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { SeoService } from '../core/seo.service';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent implements AfterViewInit, OnDestroy {
+export class HomeComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChildren('reveal') revealElements!: QueryList<ElementRef>;
 
   bgImages = [
@@ -19,8 +20,16 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private seo: SeoService
   ) {}
+
+  ngOnInit(): void {
+    this.seo.setPage({
+      title: 'Inicio',
+      description: 'Acompañamiento obstétrico humano y basado en evidencia en Quito y valles: control prenatal, plan de parto, postparto y lactancia con la Obs. Darla Luje.'
+    });
+  }
 
   ngAfterViewInit() {
     if (!isPlatformBrowser(this.platformId)) {
