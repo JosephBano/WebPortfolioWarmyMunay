@@ -1,38 +1,513 @@
-/* BlogComponent — SCSS residual.
+/* BlogComponent — Magazine-style layout (T-BLOG-REDESIGN).
  *
- * El layout completo (grid del shell, intro, sección headers,
- * cards, tiles, carrusel con scroll-snap, status-chips, pills,
- * rail buttons, hover states, responsive breakpoints) está
- * expresado con utilities Tailwind v4 inline en blog.component.html.
- * Se eligió Tailwind para el carrusel (en lugar de SCSS) porque v4
- * trae soporte nativo para `grid-flow-col` + `auto-cols-[…]` +
- * `snap-x snap-mandatory` + `overflow-x-auto` + `snap-start` en
- * los hijos — la combinación completa que necesita un rail
- * horizontal con scroll-snap sale en una sola línea de utilities
- * sin generar un SCSS auxiliar.
+ * El layout completo (hero, sections, cards, tiles, rail) está
+ * expresado con SCSS local usando los design tokens del @theme en
+ * styles.scss. Esta hoja es específica del BlogComponent y se carga
+ * con view encapsulation de Angular (los selectores se reescriben
+ * con [_ngcontent-...] automáticamente, por eso los estilos
+ * estructurales no chocan con el resto de la app).
  *
- * Este archivo sólo contiene lo que no tiene equivalente Tailwind
- * directo:
- *   - `:host` (Angular aplica view encapsulation, no hay utility
- *     class para el host element del componente).
- *   - `::-webkit-scrollbar*` para customizar la altura y el thumb
- *     del rail/carousel (vendor-prefixed pseudo-element sin
- *     utility equivalente en Tailwind v4).
- *
- * Si en el futuro se agregan keyframe animations o pseudo-elementos
- * decorativos, agregarlos aquí usando `var(--color-*)` del @theme.
+ * Decisiones de diseño:
+ *  - Hero centrado con blobs decorativos y CTA pill malva-700.
+ *  - Sección "Recomendados" en grid asimétrico 1.4fr/1fr/1fr: la
+ *    primera card ocupa 2 filas (featured) con aspect 4/5, las otras
+ *    dos con aspect 16/10. En <1000px colapsa a 2 cols, en <680px a 1.
+ *  - Cards (Recomendados): imagen arriba, badge "Recomendado"
+ *    flotante, body con meta + título serif + excerpt.
+ *  - Tiles (Todo el contenido + categorías): la imagen es el fondo
+ *    completo, overlay oscuro abajo con título y meta. Hover hace
+ *    zoom-in de la imagen (transform scale 1.05) + lift de la card.
+ *  - Rail: scroll-snap horizontal con botones prev/next circulares
+ *    flotantes que aparecen sólo si hay más contenido. Scrollbar
+ *    oculta (vendor-prefix + scrollbar-width: none).
+ *  - Chips "Recién publicado" / "Leído" se mantienen del diseño
+ *    original (mismas clases para no romper familiaridad).
+ *  - Responsive mobile-first: <1000px y <680px son los cortes usados
+ *    en el resto de la app (alineados con home.component.scss).
  */
+
 :host {
   display: block;
 }
 
-.rail::-webkit-scrollbar,
-.carousel::-webkit-scrollbar {
-  height: 10px;
+/* ========== SHELL ========== */
+.blog-shell {
+  /* Sin min-height: 100vh — antes provocaba que el grid estirara
+   * automáticamente los gaps para llenar el viewport cuando el
+   * contenido era corto, dejando ~200-250px de aire raro entre
+   * categorías. El body tiene background cream así que el área
+   * por debajo del shell (si lo hay) sigue siendo del color de
+   * fondo sin corte visual. */
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  background:
+    radial-gradient(circle at 20% 0%, var(--color-primary-100), transparent 55%),
+    var(--color-background);
+  color: var(--color-text);
+  display: grid;
+  /* align-content: start evita que el grid estire las filas cuando
+   * el contenedor sea más alto que la suma del contenido + gaps. */
+  align-content: start;
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-.rail::-webkit-scrollbar-thumb,
-.carousel::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.12);
+/* ========== HERO ========== */
+.blog-hero {
+  position: relative;
+  text-align: center;
+  /* Top padding reserva espacio para el topbar fijo (≈80px) + 30-40px
+     de aire. El home hace lo mismo con 150px; acá con clamp 6-7.5rem
+     (96-120px) alcanza porque el topbar en estado scrolled se
+     compacta a 60px. Antes el topbar tapaba el eyebrow y el inicio
+     del título (T-BLOG-TOPBAR-FIX). */
+  padding: clamp(6rem, 9vw, 7.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2rem, 4.5vw, 3.25rem);
+  background: linear-gradient(135deg, rgba(139, 111, 124, 0.10), rgba(196, 168, 187, 0.06));
+  border: 1px solid color-mix(in srgb, var(--color-primary-300) 50%, transparent);
+  border-radius: clamp(20px, 3vw, 28px);
+  box-shadow: 0 24px 60px -20px rgba(139, 111, 124, 0.25);
+  overflow: hidden;
+  isolation: isolate;
+  /* scroll-margin-top empuja el destino del anchor para que no quede
+     debajo del topbar si el usuario navega con #fragment. */
+  scroll-margin-top: 100px;
+}
+
+.blog-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+}
+
+.blog-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--color-primary-700);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.blog-hero__lead {
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  color: var(--color-text-muted);
+  max-width: 60ch;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.blog-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  background: var(--color-primary-700);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
   border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 24px -8px var(--color-primary-700);
+}
+
+.blog-hero__cta:hover {
+  transform: translateY(-2px);
+  background: var(--color-primary-900);
+  box-shadow: 0 16px 32px -8px var(--color-primary-900);
+}
+
+.blog-hero__arrow {
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.blog-hero__cta:hover .blog-hero__arrow {
+  transform: translateX(-3px);
+}
+
+.blog-hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.blog-hero__blob--1 {
+  width: 38%;
+  aspect-ratio: 1;
+  background: var(--color-primary-300);
+  opacity: 0.35;
+  top: -12%;
+  right: -8%;
+}
+
+.blog-hero__blob--2 {
+  width: 30%;
+  aspect-ratio: 1;
+  background: var(--color-cta-100);
+  opacity: 0.5;
+  bottom: -10%;
+  left: -6%;
+}
+
+/* ========== EYEBROW (override local) ========== */
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary-500);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0;
+}
+
+.eyebrow__line {
+  display: inline-block;
+  width: 26px;
+  height: 1.5px;
+  background: var(--color-primary-500);
+}
+
+/* ========== SECTION HEAD ========== */
+.blog-section {
+  display: grid;
+  gap: clamp(0.6rem, 1.2vw, 0.85rem);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) 0;
+}
+
+.blog-section__head {
+  display: grid;
+  gap: 0.25rem;
+  text-align: center;
+  justify-items: center;
+}
+
+.blog-section__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+  font-weight: 400;
+  color: var(--color-primary-700);
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+.blog-section__sub {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  max-width: 60ch;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ========== RECOMMEND GRID (3 cards iguales) ========== */
+.blog-recommend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* ========== CARD (Recomendados) ========== */
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 18px;
+  border: 1px solid var(--color-primary-100);
+  box-shadow: 0 16px 36px -12px rgba(139, 111, 124, 0.15);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 42px -10px rgba(139, 111, 124, 0.25);
+  border-color: var(--color-primary-300);
+}
+
+.blog-card__media {
+  position: relative;
+  aspect-ratio: 16/10;
+  background-size: cover;
+  background-position: center;
+  background-color: #f7f2f6;
+  overflow: hidden;
+}
+
+.blog-card__badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-primary-700);
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1;
+}
+
+.blog-card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.05) 100%);
+  pointer-events: none;
+}
+
+.blog-card__body {
+  padding: 1.25rem 1.4rem 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.blog-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary-700);
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.blog-card__time {
+  letter-spacing: 0.02em;
+}
+
+.blog-card__title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-primary-900);
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.blog-card__excerpt {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ========== CHIPS ========== */
+.blog-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.blog-chip--recent {
+  background: var(--color-cta-100);
+  color: var(--color-cta-900);
+  border-color: color-mix(in srgb, var(--color-cta-300) 50%, transparent);
+}
+
+.blog-chip--read {
+  background: #f3ecff;
+  color: #4b2f73;
+  border-color: rgba(75, 47, 115, 0.2);
+}
+
+/* ========== RAIL (carousel horizontal) ========== */
+.blog-rail {
+  position: relative;
+}
+
+/* Fade sutil a la derecha del rail para insinuar scroll horizontal.
+   Solo visible cuando el track está cerca del borde derecho (no cuando
+   ya se scrolleó al final — el mask-image hace el truco). */
+.blog-rail::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0.5rem;
+  bottom: 1rem;
+  width: 48px;
+  background: linear-gradient(to right, transparent, var(--color-background));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.blog-rail__track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.25rem 0 0.35rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* El track empieza desde el inicio (los cards no se centran) para
+     que la sombra del fade de la derecha indique consistentemente
+     "hay más a la derecha". */
+  justify-content: flex-start;
+}
+
+.blog-rail__track::-webkit-scrollbar {
+  display: none;
+}
+
+.blog-rail__track > * {
+  flex: 0 0 min(360px, 78%);
+  scroll-snap-align: start;
+}
+
+.blog-rail__btn {
+  position: absolute;
+  top: 38%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--color-primary-700);
+  font-size: 1.5rem;
+  font-weight: 900;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  line-height: 1;
+  font-family: var(--font-body);
+}
+
+.blog-rail__btn:hover {
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+.blog-rail__btn--prev { left: -18px; }
+.blog-rail__btn--next { right: -18px; }
+
+/* ========== TILE (rail cards con overlay) ========== */
+.blog-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 16/10;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--color-primary-100);
+  box-shadow: 0 16px 36px -12px rgba(139, 111, 124, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  color: inherit;
+  background: #f7f2f6;
+}
+
+.blog-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 42px -10px rgba(139, 111, 124, 0.25);
+}
+
+.blog-tile__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.blog-tile:hover .blog-tile__bg {
+  transform: scale(1.06);
+}
+
+.blog-tile__overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1.25rem;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.0) 30%, rgba(0, 0, 0, 0.78) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: white;
+}
+
+.blog-tile__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.blog-tile__body {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.blog-tile__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: white;
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 400;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.blog-tile__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.blog-tile__dot {
+  opacity: 0.6;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1000px) {
+  .blog-recommend {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .blog-recommend {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-rail__btn {
+    display: none;
+  }
+
+  .blog-rail__track > * {
+    flex-basis: 85%;
+  }
 }

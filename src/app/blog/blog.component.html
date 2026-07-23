@@ -1,145 +1,129 @@
-<main class="blog-shell min-h-screen max-w-[1180px] mx-auto py-[clamp(1.5rem,3vw,2.5rem)] px-[clamp(1.25rem,4vw,3rem)] pb-[clamp(2rem,5vw,3.5rem)] bg-[radial-gradient(circle_at_20%_20%,var(--color-primary-100),var(--color-background)_32%,white_80%)] text-text grid gap-8 max-sm:py-5 max-sm:px-4 max-sm:pb-8">
-  <section class="intro bg-[linear-gradient(135deg,rgba(139,111,124,0.08),rgba(196,168,187,0.06))] border border-primary-300/30 rounded-[22px] p-[clamp(1.25rem,3vw,2rem)] grid gap-4 grid-cols-[1.6fr_0.8fr] items-center shadow-[0_20px_48px_rgba(139,111,124,0.12)] max-md:grid-cols-1">
-    <div class="intro__meta">
-      <p class="eyebrow uppercase tracking-[0.08em] text-[0.8rem] text-primary-500 m-0 font-extrabold">Blog + comunidad</p>
-      <h2 class="font-heading mt-1 mb-3 text-primary-500">Salud femenina con la Obs. Darla Karely Luje Tamayo</h2>
-      <p class="lead mt-1 mb-4 max-w-[70ch] text-text-muted">
-        Una guía viva para acompañarte en salud de la mujer, sexualidad segura, embarazo y más. Explora por bloques o
-        sumérgete en los recomendados de hoy.
-      </p>
+<main class="blog-shell">
+  <!-- ==================== HERO ==================== -->
+  <section class="blog-hero">
+    <div class="blog-hero__inner">
+      <p class="eyebrow"><span class="eyebrow__line"></span>Blog + comunidad</p>
+      <h1 class="blog-hero__title">Salud femenina con la Obs. Darla Karely Luje Tamayo</h1>
+      <p class="blog-hero__lead">Una guía viva para acompañarte en salud de la mujer, sexualidad segura, embarazo y más. Explora por bloques o sumérgete en los recomendados de hoy.</p>
+      <a routerLink="/" class="blog-hero__cta">
+        <span class="blog-hero__arrow">←</span> Volver al inicio
+      </a>
     </div>
-    <div class="intro__cta flex justify-end gap-2 flex-wrap max-md:justify-start">
-      <a class="inline-flex items-center justify-center gap-1 rounded-full px-5 py-3 font-extrabold no-underline border border-transparent cursor-pointer transition-transform duration-150 bg-gradient-to-br from-primary-500 to-primary-700 text-text-inverse shadow-[0_14px_30px_rgba(139,111,124,0.25)] hover:-translate-y-0.5" routerLink="/">Volver al inicio</a>
-    </div>
+    <span class="blog-hero__blob blog-hero__blob--1" aria-hidden="true"></span>
+    <span class="blog-hero__blob blog-hero__blob--2" aria-hidden="true"></span>
   </section>
 
-  <section id="recomendados" class="block grid gap-4">
-    <div class="section-header flex justify-between gap-3 items-center flex-wrap">
-      <div>
-        <p class="eyebrow uppercase tracking-[0.08em] text-[0.8rem] text-primary-500 m-0 font-extrabold">Recomendados de la semana</p>
-        <h2 class="m-0 text-primary-700 font-heading">Lee esto primero</h2>
-        <p class="section-sub m-0 text-text-muted">Solo artículos de salud de la mujer y sexualidad. Nada de postparto o prenatal aquí.</p>
-      </div>
-    </div>
-    <div class="grid grid-flow-col auto-cols-[minmax(280px,1fr)] gap-4 overflow-x-auto snap-x snap-mandatory pb-1 max-md:auto-cols-[80%] max-sm:auto-cols-[88%]" tabindex="0">
+  <!-- ==================== RECOMENDADOS ==================== -->
+  <section class="blog-section" id="recomendados">
+    <header class="blog-section__head">
+      <p class="eyebrow"><span class="eyebrow__line"></span>Recomendados de la semana</p>
+      <h2 class="blog-section__title">Lee esto primero</h2>
+      <p class="blog-section__sub">Solo artículos de salud de la mujer y sexualidad. Nada de postparto o prenatal aquí.</p>
+    </header>
+    <div class="blog-recommend">
       @for (post of recommended(); track post.title) {
         <a [routerLink]="['/blog', slugFor(post)]" [attr.aria-label]="post.title"
-           class="snap-start no-underline text-inherit min-w-[300px] bg-white rounded-[18px] border border-primary-100/30 shadow-[0_16px_36px_rgba(139,111,124,0.15)] overflow-hidden relative transition-all duration-150 hover:-translate-y-1 hover:shadow-[0_24px_42px_rgba(139,111,124,0.18)] hover:border-primary-300/50">
-          <figure class="relative aspect-[16/10] overflow-hidden m-0 w-full block bg-cover bg-center bg-no-repeat bg-[#f7f2f6] min-h-[220px]"
-                  [style.backgroundImage]="'url(' + post.image + ')'"
-                  aria-hidden="true">
-            <span class="absolute top-3 left-3 bg-white/85 text-primary-500 px-3 py-1 rounded-full font-extrabold text-[0.85rem]">Recomendado</span>
-          </figure>
-          <div class="px-4 py-4 grid gap-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <p class="text-primary-700 font-bold m-0">{{ readTime(post) }} de lectura</p>
+           class="blog-card">
+          <div class="blog-card__media" [style.backgroundImage]="'url(' + post.image + ')'">
+            <span class="blog-card__badge">Recomendado</span>
+            <span class="blog-card__shade" aria-hidden="true"></span>
+          </div>
+          <div class="blog-card__body">
+            <p class="blog-card__meta">
+              <span class="blog-card__time">{{ readTime(post) }} de lectura</span>
               @if (isRecent(post)) {
-                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[0.82rem] font-extrabold border bg-cta-100 text-cta-900 border-cta-300/40">Recien publicado</span>
+                <span class="blog-chip blog-chip--recent">Recién publicado</span>
               }
               @if (isRead(post)) {
-                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[0.82rem] font-extrabold border bg-[#f3ecff] text-[#4b2f73] border-[rgba(75,47,115,0.2)]">Leido</span>
+                <span class="blog-chip blog-chip--read">Leído</span>
               }
-            </div>
-            <h3 class="m-0 text-primary-900 font-heading">{{ post.title }}</h3>
-            <p class="excerpt m-0 text-text-muted">{{ post.excerpt }}</p>
+            </p>
+            <h3 class="blog-card__title">{{ post.title }}</h3>
+            <p class="blog-card__excerpt">{{ post.excerpt }}</p>
           </div>
         </a>
       }
     </div>
   </section>
 
-  <section class="block grid gap-4">
-    <div class="section-header flex justify-between gap-3 items-center flex-wrap">
-      <div>
-        <h2 class="m-0 text-primary-700 font-heading">Todo el contenido</h2>
-        <p class="section-sub m-0 text-text-muted">Desplaza lateralmente y disfruta el el contenido que más te guste.</p>
-      </div>
-    </div>
-    <div class="rail-wrapper relative grid items-center">
+  <!-- ==================== TODO EL CONTENIDO ==================== -->
+  <section class="blog-section">
+    <header class="blog-section__head">
+      <h2 class="blog-section__title">Todo el contenido</h2>
+      <p class="blog-section__sub">Desplaza lateralmente y encuentra lo que más te interesa.</p>
+    </header>
+    <div class="blog-rail">
       @if (canPrev('all')) {
-        <button class="rail-btn absolute z-[2] top-1/2 -translate-y-1/2 w-[42px] h-[42px] rounded-full border-none bg-white/90 text-primary-700 font-black text-[1.2rem] shadow-[0_10px_24px_rgba(0,0,0,0.12)] cursor-pointer grid place-items-center transition-transform duration-150 hover:scale-105 hover:shadow-[0_14px_30px_rgba(0,0,0,0.16)] max-md:hidden -left-[18px]" type="button" (click)="scrollRail('all', -1)" aria-label="Anterior">‹</button>
+        <button class="blog-rail__btn blog-rail__btn--prev" type="button" (click)="scrollRail('all', -1)" aria-label="Anterior">‹</button>
       }
-      <div class="rail grid grid-flow-col auto-cols-[minmax(300px,1fr)] gap-4 overflow-x-auto snap-x snap-mandatory pb-1 max-md:auto-cols-[80%] max-sm:auto-cols-[88%]"
-           #railRef
-           data-rail="all"
-           (scroll)="onRailScroll('all', $event)">
+      <div class="blog-rail__track" #railRef data-rail="all" (scroll)="onRailScroll('all', $event)">
         @for (post of posts(); track post.title) {
-          <a [routerLink]="['/blog', slugFor(post)]" [attr.aria-label]="post.title"
-             class="snap-start no-underline text-inherit block relative overflow-hidden aspect-[16/10] min-w-[300px] rounded-[18px] border border-primary-100/30 shadow-[0_16px_36px_rgba(139,111,124,0.15)] transition-all duration-150 hover:-translate-y-1 hover:shadow-[0_24px_42px_rgba(139,111,124,0.18)] hover:border-primary-300/50">
-            <div class="tile__media absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat z-0" [style.backgroundImage]="'url(' + post.image + ')'"></div>
-            <div class="tile__overlay absolute inset-0 p-4 bg-gradient-to-b from-black/[0.08] to-black/75 grid content-between gap-2 text-white z-[1] max-sm:p-3">
-              @if (isRecent(post) || isRead(post)) {
-                <div class="flex flex-wrap gap-1">
-                  @if (isRecent(post)) {
-                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[0.82rem] font-extrabold border bg-cta-100 text-cta-900 border-cta-300/40">Recien publicado</span>
-                  }
-                  @if (isRead(post)) {
-                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[0.82rem] font-extrabold border bg-[#f3ecff] text-[#4b2f73] border-[rgba(75,47,115,0.2)]">Leido</span>
-                  }
-                </div>
-              }
-              <div>
-                <h3 class="m-1 text-white font-heading">{{ post.title }}</h3>
-                <p class="text-primary-100 font-bold m-0">{{ readTime(post) }}</p>
+          <a [routerLink]="['/blog', slugFor(post)]" [attr.aria-label]="post.title" class="blog-tile">
+            <div class="blog-tile__bg" [style.backgroundImage]="'url(' + post.image + ')'"></div>
+            <div class="blog-tile__overlay">
+              <div class="blog-tile__chips">
+                @if (isRecent(post)) {
+                  <span class="blog-chip blog-chip--recent">Recién publicado</span>
+                }
+                @if (isRead(post)) {
+                  <span class="blog-chip blog-chip--read">Leído</span>
+                }
               </div>
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/80 text-primary-700 font-extrabold border-[3px] border-primary-300/40 self-start">
-                {{ categoryLabel(primaryCategory(post)!) }}
-              </span>
+              <div class="blog-tile__body">
+                <h3 class="blog-tile__title">{{ post.title }}</h3>
+                <p class="blog-tile__meta">
+                  <span>{{ readTime(post) }}</span>
+                  <span class="blog-tile__dot">·</span>
+                  <span>{{ categoryLabel(primaryCategory(post)!) }}</span>
+                </p>
+              </div>
             </div>
           </a>
         }
       </div>
       @if (canNext('all')) {
-        <button class="rail-btn absolute z-[2] top-1/2 -translate-y-1/2 w-[42px] h-[42px] rounded-full border-none bg-white/90 text-primary-700 font-black text-[1.2rem] shadow-[0_10px_24px_rgba(0,0,0,0.12)] cursor-pointer grid place-items-center transition-transform duration-150 hover:scale-105 hover:shadow-[0_14px_30px_rgba(0,0,0,0.16)] max-md:hidden -right-[18px]" type="button" (click)="scrollRail('all', 1)" aria-label="Siguiente">›</button>
+        <button class="blog-rail__btn blog-rail__btn--next" type="button" (click)="scrollRail('all', 1)" aria-label="Siguiente">›</button>
       }
     </div>
   </section>
 
+  <!-- ==================== CATEGORÍAS ==================== -->
   @for (category of categoryViews(); track category.key) {
-    <section class="block block--category grid gap-4 pt-1 pb-2" [attr.data-category]="category.key" [id]="category.key">
-      <div class="section-header flex justify-between gap-3 items-center flex-wrap">
-        <div>
-          <p class="eyebrow uppercase tracking-[0.08em] text-[0.8rem] text-primary-500 m-0 font-extrabold">{{ category.title }}</p>
-          <h3 class="m-0 text-primary-700 font-heading">{{ category.title }}</h3>
-          <p class="section-sub m-0 text-text-muted">{{ category.description }}</p>
-        </div>
-      </div>
-      <div class="rail-wrapper relative grid items-center">
+    <section class="blog-section" [id]="category.key" [attr.data-category]="category.key">
+      <header class="blog-section__head">
+        <p class="eyebrow"><span class="eyebrow__line"></span>{{ category.title }}</p>
+        <h3 class="blog-section__title">{{ category.title }}</h3>
+        <p class="blog-section__sub">{{ category.description }}</p>
+      </header>
+      <div class="blog-rail">
         @if (canPrev(category.key)) {
-          <button class="rail-btn absolute z-[2] top-1/2 -translate-y-1/2 w-[42px] h-[42px] rounded-full border-none bg-white/90 text-primary-700 font-black text-[1.2rem] shadow-[0_10px_24px_rgba(0,0,0,0.12)] cursor-pointer grid place-items-center transition-transform duration-150 hover:scale-105 hover:shadow-[0_14px_30px_rgba(0,0,0,0.16)] max-md:hidden -left-[18px]" type="button" (click)="scrollRail(category.key, -1)" [attr.aria-label]="'Anterior ' + category.title">‹</button>
+          <button class="blog-rail__btn blog-rail__btn--prev" type="button" (click)="scrollRail(category.key, -1)" [attr.aria-label]="'Anterior ' + category.title">‹</button>
         }
-        <div class="rail rail--category grid grid-flow-col auto-cols-[minmax(300px,1fr)] gap-4 overflow-x-auto snap-x snap-mandatory pb-1 max-md:auto-cols-[80%] max-sm:auto-cols-[88%]"
-             #railRef
-             [attr.data-rail]="category.key"
-             (scroll)="onRailScroll(category.key, $event)">
+        <div class="blog-rail__track" #railRef [attr.data-rail]="category.key" (scroll)="onRailScroll(category.key, $event)">
           @for (post of category.posts; track post.title) {
-            <a [routerLink]="['/blog', slugFor(post)]" [attr.aria-label]="post.title"
-               class="snap-start no-underline text-inherit block relative overflow-hidden aspect-[16/10] min-w-[300px] rounded-[18px] border border-primary-100/30 shadow-[0_16px_36px_rgba(139,111,124,0.15)] transition-all duration-150 hover:-translate-y-1 hover:shadow-[0_24px_42px_rgba(139,111,124,0.18)] hover:border-primary-300/50">
-              <div class="tile__media absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat z-0" [style.backgroundImage]="'url(' + post.image + ')'"></div>
-              <div class="tile__overlay absolute inset-0 p-4 bg-gradient-to-b from-black/[0.08] to-black/75 grid content-between gap-2 text-white z-[1] max-sm:p-3">
-                @if (isRecent(post) || isRead(post)) {
-                  <div class="flex flex-wrap gap-1">
-                    @if (isRecent(post)) {
-                      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[0.82rem] font-extrabold border bg-cta-100 text-cta-900 border-cta-300/40">Recien publicado</span>
-                    }
-                    @if (isRead(post)) {
-                      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[0.82rem] font-extrabold border bg-[#f3ecff] text-[#4b2f73] border-[rgba(75,47,115,0.2)]">Leido</span>
-                    }
-                  </div>
-                }
-                <div>
-                  <h3 class="m-1 text-white font-heading">{{ post.title }}</h3>
-                  <p class="text-primary-100 font-bold m-0">{{ readTime(post) }}</p>
+            <a [routerLink]="['/blog', slugFor(post)]" [attr.aria-label]="post.title" class="blog-tile">
+              <div class="blog-tile__bg" [style.backgroundImage]="'url(' + post.image + ')'"></div>
+              <div class="blog-tile__overlay">
+                <div class="blog-tile__chips">
+                  @if (isRecent(post)) {
+                    <span class="blog-chip blog-chip--recent">Recién publicado</span>
+                  }
+                  @if (isRead(post)) {
+                    <span class="blog-chip blog-chip--read">Leído</span>
+                  }
+                </div>
+                <div class="blog-tile__body">
+                  <h3 class="blog-tile__title">{{ post.title }}</h3>
+                  <p class="blog-tile__meta">{{ readTime(post) }}</p>
                 </div>
               </div>
             </a>
           }
         </div>
         @if (canNext(category.key)) {
-          <button class="rail-btn absolute z-[2] top-1/2 -translate-y-1/2 w-[42px] h-[42px] rounded-full border-none bg-white/90 text-primary-700 font-black text-[1.2rem] shadow-[0_10px_24px_rgba(0,0,0,0.12)] cursor-pointer grid place-items-center transition-transform duration-150 hover:scale-105 hover:shadow-[0_14px_30px_rgba(0,0,0,0.16)] max-md:hidden -right-[18px]" type="button" (click)="scrollRail(category.key, 1)" [attr.aria-label]="'Siguiente ' + category.title">›</button>
+          <button class="blog-rail__btn blog-rail__btn--next" type="button" (click)="scrollRail(category.key, 1)" [attr.aria-label]="'Siguiente ' + category.title">›</button>
         }
       </div>
     </section>
   }
 </main>
-<app-footer></app-footer>
