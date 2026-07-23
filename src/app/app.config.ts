@@ -1,26 +1,24 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { provideMarkdown } from 'ngx-markdown';
-import { provideLottieOptions } from 'ngx-lottie';
 
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
 /**
- * App providers (Fase 1+2A, T0021).
+ * App providers (Fase 1+2A, T0021 + Wave 2 hardening 0002).
  *
- * Note: provideHttpClient uses withFetch() because the prerender pipeline
+ * provideHttpClient uses withFetch() because the prerender pipeline
  * (RenderMode.Prerender) needs fetch-based HttpClient for SSR — XHR isn't
- * available in the Node prerender context. This also lets the future
- * BlogContentService use the same HttpClient uniformly for build-time and
- * runtime fetches.
+ * available in the Node prerender context. This also lets BlogContentService
+ * use the same HttpClient uniformly for build-time and runtime fetches.
  *
- * provideMarkdown is wired WITHOUT `loader: HttpClient` because we will
- * load .md content via our own BlogContentService (which injects
- * HttpClient directly). That gives us full control over frontmatter
- * parsing, slug-based paths, and caching strategy — none of which the
- * default loader handles.
+ * Wave 2 — T0014: `provideMarkdown()` was moved out of root into the
+ * `providers` array of `BlogDetailComponent` so the markdown engine is
+ * only loaded on the blog detail route (T0014).
+ *
+ * Wave 2 — T0015: the Lottie animation stack was removed; the hero uses
+ * a static background-image carousel implemented in `HomeComponent`.
  */
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -34,10 +32,6 @@ export const appConfig: ApplicationConfig = {
       withRouterConfig({ onSameUrlNavigation: 'reload' })
     ),
     provideHttpClient(withFetch()),
-    provideMarkdown(),
-    provideClientHydration(withEventReplay()),
-    provideLottieOptions({
-      player: () => import('lottie-web')
-    })
+    provideClientHydration(withEventReplay())
   ]
 };
