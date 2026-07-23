@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { MarkdownComponent } from 'ngx-markdown';
+import { MarkdownComponent, provideMarkdown } from 'ngx-markdown';
 import { map, switchMap } from 'rxjs/operators';
 import { BLOG_CATEGORIES, BlogCategory, BlogCategoryBlock, BlogPost, isRecentlyPublished, slugFromTitle } from './blog.model';
 import { BlogContentService } from './blog-content.service';
@@ -13,6 +13,9 @@ import { SeoService } from '../core/seo.service';
   selector: 'app-blog-detail',
   standalone: true,
   imports: [RouterLink, FooterComponent, MarkdownComponent],
+  // Wave 2 — T0014: provideMarkdown() is scoped here so the marked
+  // dependency is only bundled when the blog detail route is loaded.
+  providers: [provideMarkdown()],
   templateUrl: './blog-detail.component.html',
   styleUrl: './blog-detail.component.scss'
 })

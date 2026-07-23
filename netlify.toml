@@ -9,3 +9,39 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Spec 0002 / T0009 — Cabeceras de seguridad.
+# La CSP va en modo Report-Only a propósito: T0010 la promueve a enforce
+# solo tras 24 h de telemetría sin violaciones propias.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    # style-src necesita 'unsafe-inline': Angular inlinea el critical CSS y las
+    # plantillas usan atributos style= (home.component.html:217, 287) y
+    # [style.background-image] en el carrusel del hero.
+    # frame-src: solo el mapa embebido de OpenStreetMap (home.component.html:284).
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.openstreetmap.org; form-action 'self' mailto: https://wa.me tel:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+
+# El build de Angular emite los bundles con hash en la raíz del publish dir,
+# no bajo /assets, así que las reglas de cache van por extensión.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

@@ -57,3 +57,14 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Post-despliegue manual
+
+Tras cada deploy a Netlify, verificar en [Cloudflare dashboard](https://dash.cloudflare.com/) → **Scrape Shield** → **Email Address Obfuscation** que esté en **OFF**. Si Cloudflare la reactiva, el email del footer vuelve a quedar roto (apunta a `/cdn-cgi/l/email-protection#...` en lugar de `mailto:`).
+
+Comando de verificación rápida:
+
+```bash
+curl -s https://obs-darla-tamayo.netlify.app/ | grep -c "__cf_email__"
+# Debe retornar 0
+```
