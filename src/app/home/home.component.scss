@@ -75,101 +75,64 @@
   display: block;
 }
 
-/* ── Hero split-background (.slide-1) ─────────────────────────────
- * El <header> tiene position:relative + isolate (en Tailwind, en el
- * HTML). Los pseudo-elementos pintan dos mitades con masks para
- * fundir el borde central. Sin animation en esta fase.
- */
-.slide-1::before,
-.slide-1::after {
-  content: '';
+// Hero — reglas residuales (Tailwind no cubre estos casos)
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero__bg {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
+  inset: 0;
   z-index: -1;
-  background-size: cover;
-  background-position: center;
-  pointer-events: none;
-  z-index: 0;
+  overflow: hidden;
 }
 
-.slide-1::before {
-  left: 0;
-  background-image: url('/backgrounds/BgSlide.webp');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center right;
-  mask-image: linear-gradient(to right, black 80%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
-}
-
-.slide-1::after {
-  right: 0;
-  background-image: var(--hero-slide-image, url('/home-header/Slide1img.webp'));
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center left;
-  mask-image: linear-gradient(to left, black 80%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to left, black 80%, transparent 100%);
-}
-
-@media (max-width: 720px) {
-  .slide-1::before {
-    width: 100%;
-    right: 0;
-    left: 0;
-    mask-image: none;
-    -webkit-mask-image: none;
-    background-position: center;
-  }
-
-  .slide-1::after {
-    display: none;
-  }
-}
-
-/* ── Service card overlay (::before + ::after) ────────────────────
- * Foto del servicio (grayscale + opacity 0.18) y degradado rosado
- * (opacity 0.45) sobre la card. El color del degradado usa el token
- * @theme `--color-primary-500` para mantener la migración; el stop
- * final se mezcla contra `--color-background` (crema) en lugar del
- * blanco original para que la transición con el bg de la página sea
- * coherente con la paleta warm malva.
- */
-.service-card::before,
-.service-card::after {
-  content: '';
+.hero__bg-slide {
   position: absolute;
-  inset: -8%;
-  z-index: 0;
-  transition: opacity 450ms ease, transform 500ms ease, filter 500ms ease;
-  pointer-events: none;
-}
-
-.service-card::before {
-  background-image: var(--service-img);
+  inset: 0;
   background-size: cover;
   background-position: center;
-  filter: grayscale(65%) contrast(0.9) brightness(0.85);
-  opacity: 0.18;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
 }
 
-.service-card::after {
-  background: linear-gradient(135deg,
-      color-mix(in srgb, var(--color-primary-500) 55%, transparent) 0%,
-      color-mix(in srgb, var(--color-background) 75%, transparent) 100%);
-  opacity: 0.45;
+.hero__bg-slide.active {
+  opacity: 0.18; /* Soft background visibility */
 }
 
-.service-card:hover::before {
-  filter: grayscale(50%) contrast(1) brightness(1);
-  opacity: 0.65;
-  transform: scale(1.05);
+.hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--cream) 0%, rgba(247,240,234,0.75) 50%, rgba(247,240,234,0.2) 100%);
 }
 
-.service-card:hover::after {
-  opacity: 1;
+@media (max-width: 1000px) {
+  .hero__bg-overlay {
+    background: linear-gradient(180deg, var(--cream) 0%, rgba(247,240,234,0.85) 100%);
+  }
+}
+
+// Dot indicator — clase dinámica con color de variable CSS
+.hero__dot--active {
+  background-color: var(--color-primary-500);
+  width: 1.5rem;
+}
+
+.hero__dot--inactive {
+  background-color: color-mix(in srgb, var(--color-text-muted) 40%, transparent);
+  width: 0.5rem;
+}
+
+// Servicios — grid con separadores tipo gap-px
+// El bg-white/[0.06] en el grid actúa como borde entre cards
+// No se necesita SCSS adicional salvo este edge case:
+
+// Si el grid de 3 columnas no corta correctamente en el último row
+// (cards impares), forzar que la última card no tenga borde derecho
+#servicios .grid > article:last-child {
+  // Solo necesario si visualmente hay un artefacto en el borde
+  // Dejarlo vacío por ahora, activar si hay problema visual
 }
 
 /* ── Contact actions card background blur ────────────────────────

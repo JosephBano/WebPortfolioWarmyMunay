@@ -1,12 +1,33 @@
-<footer class="bg-gradient-to-br from-primary-700 to-primary-900 text-text-inverse py-7 px-[clamp(1.25rem,4vw,2rem)] w-full mt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-  <div class="grid gap-1">
-    <strong>Obs. Darla Karely Luje Tamayo</strong>
-    <p>Prevención, acompañamiento y confianza para la mujer.</p>
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <b>Warmi Munay</b>
+        <p>Prevención, acompañamiento y confianza para la mujer, en cada etapa de su salud sexual y reproductiva.</p>
+      </div>
+      <div class="foot">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#paquetes">Paquetes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="https://wa.me/593961113999" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+593961113999">+593 96 111 3999</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#620603100e030e17080722050f030b0e4c010d0f"><span class="__cf_email__" data-cfemail="82e6e3f0eee3eef7e8e7c2e5efe3ebeeace1edef">darla.luje&#64;gmail.com</span></a></li>
+          <li><span style="color:color-mix(in oklab,var(--inverse) 80%, transparent)">Quito · Tumbaco · Cumbayá</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bot">
+      <span>© {{ currentYear }} Obs. Darla Karely Luje Tamayo. Todos los derechos reservados.</span>
+      <span>Salud sexual y reproductiva · Bienestar femenino</span>
+    </div>
   </div>
-  <nav class="flex flex-wrap gap-3" aria-label="Enlaces del pie de página">
-    <a [routerLink]="'/'" fragment="inicio" class="text-text-inverse no-underline font-semibold hover:underline">Inicio</a>
-    <a [routerLink]="'/'" fragment="servicios" class="text-text-inverse no-underline font-semibold hover:underline">Servicios</a>
-    <a [routerLink]="'/'" fragment="paquetes" class="text-text-inverse no-underline font-semibold hover:underline">Paquetes</a>
-    <a [routerLink]="['/blog']" fragment="recomendados" class="text-text-inverse no-underline font-semibold hover:underline">Blog</a>
-  </nav>
 </footer>

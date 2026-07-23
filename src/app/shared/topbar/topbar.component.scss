@@ -1,37 +1,22 @@
-/* TopbarComponent — SCSS residual.
- *
- * Most of the visual rules were migrated to Tailwind v4 utilities
- * inline in topbar.component.html (gradient/background, layout,
- * typography, color tokens). This file only contains the cases that
- * have no clean Tailwind equivalent: compound class selectors, an
- * `::after` pseudo-element, and the active-state transforms for the
- * three hamburger spans.
- *
- * Color values reference the @theme custom properties declared in
- * src/styles.scss (e.g. var(--color-primary-500)) so the warm malva
- * palette stays in one place.
- */
-
-/* Mobile nav: when the parent gets the .open class (bound to the
- * isMenuOpen signal), slide the panel in from the right. The base
- * translate-x-full / transition / position / background / flex column
- * setup is already applied via Tailwind utilities on the <nav>. */
-@media (max-width: 768px) {
-  .topbar__nav.open {
-    transform: translateX(0);
-  }
+:host {
+  display: block;
 }
 
-/* Active link underline — `::after` pseudo-element with no Tailwind
- * equivalent. bottom/left/width/height are layout primitives; the
- * background uses the @theme primary token. */
-.topbar__nav-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--color-primary-500);
-  border-radius: 2px;
+// Backdrop para estado scrolled — la clase .scrolled
+// debe ser manejada por el TS (si ya existe, perfecto;
+// si no, esto queda preparado para el futuro)
+header.scrolled {
+  background-color: color-mix(in srgb, var(--color-background) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+// Active state del nav link
+nav a.active {
+  color: var(--color-primary-500);
+
+  &::after {
+    width: 100%;
+  }
 }
